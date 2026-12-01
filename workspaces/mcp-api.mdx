@@ -465,7 +465,7 @@ Manage recurring schedules for a project's deployed edge functions. See [Schedul
 
 ### Project Prompt Queue
 
-When a follow-up prompt arrives for a project that's already building, Genie queues it instead of refusing it — see [Genie AI queues a busy project's prompt](/workspaces/overview#genie-ai-queues-a-busy-projects-prompt). These tools let an external AI client inspect and manage that queue directly.
+When a follow-up prompt arrives for a project that's already building, Genie queues it instead of refusing it — see [Genie AI queues a busy project's prompt](/workspaces/overview#genie-ai-queues-a-busy-projects-prompt). These tools let an external AI client inspect and manage that queue directly. Anyone who can view the project can read the queue with `list_prompt_queue`; every other tool here needs the right to build it (project owner, or Edit access) and returns an error otherwise.
 
 | Tool | What it does |
 |---|---|
@@ -760,7 +760,8 @@ Role-based access is enforced on every tool call.
 | Delete a chat a teammate started | Members with the permission to delete chats (owners and admins) |
 | Check what a project is doing right now (build, autofix, queue) | Any member (who can view the project) |
 | See who else has a project open right now | Any member (who can view the project) |
-| View or manage a project's prompt queue | Any member |
+| View a project's prompt queue | Any member (who can view the project) |
+| Manage a project's prompt queue (pause, resume, reorder, remove, clear, change the delay, send now) | Project owner, or Edit access on the project |
 | Generate, view, or give feedback on a project's design mock-ups | Any member |
 | Roll back a project or view its version history | Project owner, or Edit access on the project |
 | Stop a project's running build | Project owner, or Edit access on the project |
