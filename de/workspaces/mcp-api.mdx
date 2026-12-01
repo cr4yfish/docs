@@ -465,7 +465,7 @@ Verwalte wiederkehrende Zeitpläne für die bereitgestellten Edge Functions eine
 
 ### Projekt-Prompt-Warteschlange
 
-Trifft ein Folge-Prompt für ein Projekt ein, das bereits baut, reiht Genie ihn ein, statt ihn abzulehnen — siehe [Genie AI reiht den Prompt eines beschäftigten Projekts ein](/de/workspaces/overview#genie-ai-reiht-den-prompt-eines-beschäftigten-projekts-ein). Diese Tools lassen einen externen KI-Client diese Warteschlange direkt einsehen und verwalten.
+Trifft ein Folge-Prompt für ein Projekt ein, das bereits baut, reiht Genie ihn ein, statt ihn abzulehnen — siehe [Genie AI reiht den Prompt eines beschäftigten Projekts ein](/de/workspaces/overview#genie-ai-reiht-den-prompt-eines-beschäftigten-projekts-ein). Diese Tools lassen einen externen KI-Client diese Warteschlange direkt einsehen und verwalten. Wer das Projekt ansehen kann, liest die Warteschlange mit `list_prompt_queue`; jedes andere Tool hier erfordert das Recht, das Projekt zu bauen (Projektinhaber:in oder Bearbeitungszugriff), und gibt sonst einen Fehler zurück.
 
 | Tool | Was es tut |
 |---|---|
@@ -760,7 +760,8 @@ Rollenbasierter Zugriff wird bei jedem Tool-Aufruf durchgesetzt.
 | Einen Chat löschen, den ein Teammitglied begonnen hat | Mitglieder mit der Berechtigung zum Löschen von Chats (Owner und Admins) |
 | Prüfen, was ein Projekt gerade tut (Build, automatische Korrektur, Warteschlange) | Jedes Mitglied (das das Projekt einsehen kann) |
 | Sehen, wer sonst gerade ein Projekt geöffnet hat | Jedes Mitglied (das das Projekt einsehen kann) |
-| Die Prompt-Warteschlange eines Projekts einsehen oder verwalten | Jedes Mitglied |
+| Die Prompt-Warteschlange eines Projekts einsehen | Jedes Mitglied (das das Projekt ansehen kann) |
+| Die Prompt-Warteschlange eines Projekts verwalten (pausieren, fortsetzen, neu ordnen, entfernen, leeren, Verzögerung ändern, sofort senden) | Projektinhaber:in oder Bearbeitungszugriff auf das Projekt |
 | Design-Mockups eines Projekts erzeugen, ansehen oder mit Feedback versehen | Jedes Mitglied |
 | Ein Projekt zurücksetzen oder seinen Versionsverlauf einsehen | Projektinhaber:in oder Bearbeitungszugriff auf das Projekt |
 | Den laufenden Build eines Projekts anhalten | Projektinhaber:in oder Bearbeitungszugriff auf das Projekt |
