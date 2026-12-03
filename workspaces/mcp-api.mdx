@@ -222,7 +222,7 @@ Material a team wants every build to respect — brand guidelines, tone of voice
 |---|---|
 | `list_workspace_documents` | List knowledge documents, paginated and filterable by title/description/filename. Narrows by `source` (uploaded, or from a drive or mailbox), `type`, `changed` (7d, 30d or 365d), `source_type` (`original`, `secondary`, `ai_compiled`, `third_party`) and, with `folder`, `include_subfolders`. A [secondary source](/workspaces/overview#knowledge-base) carries its kind as `sourceType` |
 | `search_workspace_documents` | Search inside documents' text (hybrid semantic + keyword) and get back matching passages. A secondary source's hit is marked with its kind and the documents it was built from; `source_type` narrows the search, e.g. to `original` |
-| `read_workspace_document` | Read one document's full text in bounded, pageable slices; a truncated page returns `nextOffset`, where the next page starts |
+| `read_workspace_document` | Read one document's full text in bounded, pageable slices; a truncated page returns `nextOffset`, where the next page starts. Also returns the file's stable Library `link`. Given the id of a linked source's document from a search hit, it reads that document by page instead (`from_page`, with `nextPage` where the next read starts) |
 | `add_workspace_documents` | File one or more documents (up to 10 per call) for the workspace |
 | `update_workspace_document` | Retitle, re-describe, move a document between folders via `folder`, or rewrite its full text in place via `text` (re-indexed immediately; refused on a document mirrored in from a connected cloud drive — edit it at the source instead). `source_type` (with optional `source_document_ids`) marks it original or secondary |
 | `mark_workspace_documents` | Mark up to 100 documents, or a folder's own documents a chunk at a time, as original, AI-compiled or third-party. Needs permission to upload documents; documents you may read but not change are counted and left as they are |
@@ -543,7 +543,7 @@ Check where you personally stand with each of the workspace's integrations — s
 | Tool | What it does |
 |---|---|
 | `list_my_connections` | Every workspace integration, and whether you've personally connected your own account to it |
-| `get_connection_status` | Detailed status for one integration — connected or not, and whether it's shared or per-member |
+| `get_connection_status` | Detailed status for one integration — connected or not, and whether it's shared or per-member. A shared integration counts as connected only once its sign-in is finished; until then it reports `needsWorkspaceSetup`, a fix for an admin rather than for you |
 
 ### Workspace chat channels
 

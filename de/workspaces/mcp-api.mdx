@@ -222,7 +222,7 @@ Material, das ein Team von jedem Build respektiert haben will — Markenrichtlin
 |---|---|
 | `list_workspace_documents` | Liste Wissensdokumente, paginiert und filterbar nach Titel/Beschreibung/Dateiname. Lässt sich eingrenzen mit `source` (hochgeladen oder aus einem Laufwerk bzw. Postfach), `type`, `changed` (7d, 30d oder 365d), `source_type` (`original`, `secondary`, `ai_compiled`, `third_party`) sowie, mit `folder`, `include_subfolders`. Eine [Sekundärquelle](/de/workspaces/overview#wissensdatenbank) trägt ihre Art als `sourceType` |
 | `search_workspace_documents` | Durchsuche den Text der Dokumente (hybrid, semantisch + Stichwort) und erhalte passende Textstellen zurück. Der Treffer einer Sekundärquelle ist mit ihrer Art und den Dokumenten markiert, aus denen sie entstand; `source_type` grenzt die Suche ein, z. B. auf `original` |
-| `read_workspace_document` | Lies den vollständigen Text eines Dokuments in begrenzten, seitenweise abrufbaren Abschnitten; eine gekürzte Seite liefert `nextOffset`, den Start der nächsten Seite |
+| `read_workspace_document` | Lies den vollständigen Text eines Dokuments in begrenzten, seitenweise abrufbaren Abschnitten; eine gekürzte Seite liefert `nextOffset`, den Start der nächsten Seite. Liefert außerdem den festen Library-`link` der Datei. Mit der ID des Dokuments einer verknüpften Quelle aus einem Suchtreffer liest es stattdessen dieses Dokument seitenweise (`from_page`, mit `nextPage` als Start des nächsten Lesens) |
 | `add_workspace_documents` | Lege ein oder mehrere Dokumente für den Workspace ab (bis zu 10 pro Aufruf) |
 | `update_workspace_document` | Benenne um, beschreibe neu, verschiebe ein Dokument über `folder` zwischen Ordnern, oder überschreibe seinen ganzen Text direkt über `text` (sofort neu indexiert; wird bei einem aus einem verbundenen Cloud-Speicher gespiegelten Dokument abgelehnt — ändere es stattdessen an der Quelle). `source_type` (mit optionalen `source_document_ids`) markiert es als Original oder Sekundärquelle |
 | `mark_workspace_documents` | Markiere bis zu 100 Dokumente, oder die eigenen Dokumente eines Ordners stückweise, als Original, KI-erstellt oder Fremdquelle. Braucht die Berechtigung, Dokumente hochzuladen; Dokumente, die du lesen, aber nicht ändern darfst, werden gezählt und bleiben, wie sie sind |
@@ -543,7 +543,7 @@ Prüfe, wie du persönlich bei jeder Integration des Workspace stehst — unabh�
 | Tool | Was es tut |
 |---|---|
 | `list_my_connections` | Jede Integration des Workspace, und ob du dein eigenes Konto persönlich damit verbunden hast |
-| `get_connection_status` | Detaillierter Status für eine Integration — verbunden oder nicht, und ob gemeinsam oder pro Mitglied |
+| `get_connection_status` | Detaillierter Status für eine Integration — verbunden oder nicht, und ob gemeinsam oder pro Mitglied. Eine gemeinsame Integration gilt erst als verbunden, wenn ihre Anmeldung abgeschlossen ist; bis dahin meldet sie `needsWorkspaceSetup` — etwas, das ein Admin beheben muss, nicht du |
 
 ### Workspace-Chat-Kanäle
 

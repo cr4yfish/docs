@@ -112,7 +112,19 @@ A page that reads your [knowledge base](/workspaces/overview#knowledge-base) run
 
 **Genie's own reads load on open.** A step that only reads from Genie itself as the person viewing — such as the workspace's activity figures or its member list — runs as soon as the page opens, so a dashboard over them needs no **Load** button. Anything that writes, sends or costs money, and every other connected app's tools, still waits for its own press.
 
-**Knowledge stays out of apps.** A step that can reach a Genie App may not be handed what the page read from your knowledge — directly, through another step, or through the form or selected row that started it. Two independent steps that merely share a page are fine.
+**Knowledge stays out of apps.** A step that can reach a Genie App may not be handed what the page read from your knowledge — directly, through another step, or through the form or selected row that started it. Two independent steps that merely share a page are fine. Genie's own Office tools are the exception: a step that only creates or edits a deck, a Word document or a workbook in your [knowledge base](/workspaces/overview#knowledge-base), as you, may be handed what the page read — *file the transcript, summarize it, build the deck* works as one press.
+
+**See what a submit ran.** Ask Genie AI to show a form's steps, and the form lists each step one submit runs, in order, with what it really returned — *rowCount: 1*, the id of the document it filed. Before you submit, every step reads *not run yet*, so nothing below the form moves when the results arrive. A failed submit says which step failed, what ran before it and what never ran. It's off unless you ask for it, so a survey's respondents never see it.
+
+## Start an agent from a button
+
+A form or button can end by starting a [Genie Agent](/workspaces/workflow-apps#start-an-agent-without-waiting) in the background: file a row, then hand that row to an agent that summarizes it, while you carry on. Pass the row's id, not its content — the agent reads the row itself.
+
+- **You see the run.** Under the form, one line per start shows the run it opened and follows it to its end, with a link to the run's page.
+- **A refusal says why,** in your language: you may not use that agent, it's paused or archived, its queue is full, a [limit](/workspaces/workflow-apps#limits) is reached, or an integration it needs isn't connected — yours or, for an agent that runs as one member, that colleague's. What the press did before the start stays done, and you can press again.
+- **One press, one run.** A double-click or a retried request returns the run the first press opened; pressing again later starts a new one.
+- **Only on a press.** Opening, paging or refreshing the page never starts an agent.
+- **It runs as you.** You must be allowed to use the agent, not only see it, and the run is yours to read. An agent that runs as one member still runs as that member.
 
 ## A tool from a class of your knowledge
 
@@ -124,7 +136,7 @@ When Genie AI presses one of a tool's actions from the chat, the result is a car
 
 A form field can be **conditional** — asked only when an earlier answer matches, so a form can branch without a separate page for every path — or **hidden**, sending a fixed or templated value with no question asked at all. A field can also start with a **default** value, and a select or multiselect can read its options straight off another block's rows instead of a fixed list you type in.
 
-Group blocks with **Columns** (2–4 side by side) or **Tabs** to keep a busy page organized, and add **static blocks** — a header, hero, call to action, feature list, partner logos, a pricing table, or link cards — for a tool that doubles as a small landing page. A **Custom code** block lets Genie AI write sandboxed HTML, CSS, and JavaScript for the rare view none of the above blocks cover; it runs isolated from the rest of the page and can't reach your data or the network beyond what it was handed.
+Group blocks with **Columns** (2–4 side by side) or **Tabs** to keep a busy page organized, and add **static blocks** — a header, hero, call to action, feature list, partner logos, a pricing table, or link cards — for a tool that doubles as a small landing page. A **Custom code** block lets Genie AI write sandboxed HTML, CSS, and JavaScript for the rare view none of the above blocks cover; it runs isolated from the rest of the page and can't reach your data or the network beyond what it was handed. When you press a button in it, it can still take you somewhere: open a workspace document by its stable link, or a web page in a new tab — never on its own, on a timer or when the page loads.
 
 A grid over one of your workspace's tables gets a **Mentions** column once its rows hold free text. Each chip is a person, project or company the row's words name; open it to see the entity, or press **Not this one** to take a wrong link off the row. See [Knowledge model](/workspaces/overview#knowledge-model).
 
