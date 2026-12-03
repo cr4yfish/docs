@@ -13,7 +13,7 @@ Die meisten Projekte, die du in Genie baust, haben eine Oberfläche — Seiten, 
 
 Ein Genie Agent ist eine kurze Abfolge von **Schritten**. Jeder Schritt erledigt eine Sache, und ein späterer Schritt kann das Ergebnis eines früheren nutzen — zum Beispiel kann der KI-Schritt die E-Mail-Adresse verwenden, die der Datenbank-Schritt gerade nachgeschlagen hat. Das musst du nicht selbst verdrahten: Genie ermittelt die Reihenfolge automatisch aus dem, was du eingibst.
 
-Aktuell stehen sechzehn Arten von Schritten zur Verfügung:
+Aktuell stehen siebzehn Arten von Schritten zur Verfügung:
 
 | Schritt | Was er tut |
 |---|---|
@@ -26,9 +26,10 @@ Aktuell stehen sechzehn Arten von Schritten zur Verfügung:
 | **Benachrichtigung** | Sendet eine Benachrichtigung in die Genie-App, an die Person, die den Agenten ausgeführt hat, an den Eigentümer bzw. die Eigentümerin des Agenten oder an den Eigentümer und die [Follower](#benachrichtigungen-eines-agenten-erhalten) des Agenten. Die Ausgabe enthält Titel und Nachricht, die gesendet wurden — ein Agent, dessen ganze Aufgabe die Benachrichtigung ist, kann also zurückgeben, was er gesagt hat |
 | **Websuche** | Durchsucht das lebende Web. **Schnell** liefert die Ergebnisse als Daten zurück — Titel, Links, Ausschnitte — für einen späteren Schritt; **Tief** recherchiert eine Frage in einer Schleife und liefert einen Bericht mit Quellenangaben, ein Schritt, der Minuten dauert und Credits verbraucht. Ein Zeitlimit (bis zu 20 Minuten) begrenzt eine tiefe Suche, und beim Erreichen bleibt erhalten, was gefunden wurde |
 | **Webseite lesen** | Liest eine Seite über Genies sicheren Seitenleser (denselben, den Genie AI im Chat verwendet) und liefert ihren Text zurück |
+| **Bild** | Zeichnet ein Bild mit KI — etwa ein Vorschaubild für jedes Video — und liefert seine Adresse zurück, sodass ein **Workspace-Tabelle**-Schritt sie in einer Zeile speichern kann und ein [Genie Tool](/de/workspaces/genie-tools) sie als Bild zeigt. Das Bild ist für jeden erreichbar, der seine Adresse kennt; erraten lässt sie sich nicht. Eine Genie-Tool-Seite kann diesen Schritt nicht selbst ausführen |
 | **Compliance-Prüfung** | Prüft einen Wert gegen die [PII-Regeln](/de/workspaces/pii-rules) und/oder [Guardrails](/de/workspaces/guardrails) deines Workspace, bevor er im Ablauf weitergeht |
 | **Genie Tool** | Nutzt eine Seite eines [Genie Tools](/workspaces/genie-tools) in deinem Workspace — öffnet sie, drückt eine Schaltfläche oder sendet ihr Formular ab oder liest ein Raster — und liefert zurück, was sie gezeigt oder getan hat. Der Schritt läuft als die Person, die den Agenten gestartet hat, und erreicht daher nur Tools und Daten, die sie nutzen darf. Bei einem Agenten, der als ein bestimmtes Mitglied läuft, wird ein Genie-Tool-Schritt abgelehnt, wenn jemand anderes ihn gestartet hat |
-| **Ein anderer Agent** | Ruft einen Genie Agent auf, den du bereits gebaut hast, sodass du kleinere Abläufe zu größeren zusammensetzen kannst |
+| **Ein anderer Agent** | Ruft einen Genie Agent auf, den du bereits gebaut hast, sodass du kleinere Abläufe zu größeren zusammensetzen kannst. Er wartet auf die Antwort des Agenten, oder startet ihn im Hintergrund und macht weiter — siehe [Einen Agenten starten, ohne zu warten](#einen-agenten-starten-ohne-zu-warten) |
 | **Wenn / sonst** | Verzweigt den Ablauf — prüft frühere Ergebnisse mit UND / ODER / NICHT und führt je nachdem unterschiedliche Schritte aus. Siehe [Verzweigen](#verzweigen) |
 | **Knowledge** | Durchsucht, listet, liest, legt ab, aktualisiert oder löscht Dokumente in der [Wissensdatenbank](/de/workspaces/overview#wissensdatenbank) deines Workspace |
 | **Ontology** | Durchsucht, liest oder ändert das [Wissensmodell](/de/workspaces/overview#wissensmodell) deines Workspace — Entitäten, Beziehungen und Klassen |
@@ -112,6 +113,17 @@ Ein Lauf macht insgesamt höchstens 500 Schritte, jeden Durchlauf mitgezählt. E
 Bitte Genie AI zum Beispiel *„geh jede Zeile durch und addiere die Summe"* — sie richtet den Schleife- und den Variable-Schritt gemeinsam ein, genau wie bei jeder anderen Automatisierung.
 </Tip>
 
+## Einen Agenten starten, ohne zu warten
+
+Ein Schritt **Ein anderer Agent** wartet normalerweise auf den Agenten, den er aufruft, und gibt dessen Antwort an den nächsten Schritt weiter. Stellst du sein Feld **Wie er laufen soll** auf **im Hintergrund starten**, öffnet der Schritt einen eigenen Lauf dieses Agenten und macht sofort weiter. Er liefert die ID des neuen Laufs zurück, nicht dessen Antwort.
+
+- **IDs senden, keine Inhalte.** Übergib die ID der Zeile, um die es geht — etwa einen neuen Eintrag in einer Tabelle `zusammenfassungen` — und lass den gestarteten Agenten die Zeile selbst lesen. Die Eingabe wird beim Start des Laufs noch einmal gegen die Eingaben des Agenten geprüft, und eine zu große Eingabe wird abgelehnt, nie abgeschnitten.
+- **Ein Start pro Schritt.** Wiederholt die Plattform den Schritt, bekommt er den bereits geöffneten Lauf zurück statt eines zweiten.
+- **Der Lauf sagt, was ihn gestartet hat.** Seine Seite zeigt *Gestartet vom Tool …* oder *Gestartet von einem anderen Lauf*, mit einem Link, wo du ihn öffnen darfst, und Genie AI kann ihm von dort folgen.
+- **Testen startet nie einen Lauf.** Ein Test des Schritts im Editor prüft, ob der Start klappen würde — der Agent existiert und ist aktiv, du darfst ihn nutzen, die Eingabe passt —, ohne etwas zu starten.
+
+Ein [Genie Tool](/de/workspaces/genie-tools#einen-agenten-per-schaltfläche-starten) kann einen Agenten genauso per Schaltfläche starten. Wie viele Starts erlaubt sind, steht unter [Grenzen](#grenzen).
+
 ## Einen Agenten testen
 
 Bevor du eine Änderung endgültig machst, kannst du einen echten Test ausführen, um genau zu sehen, was ein Agent — oder nur ein Schritt davon — tatsächlich tut.
@@ -147,6 +159,8 @@ Der [Prozess](/de/workspaces/overview#wissensmodell) einer Entität wird mit der
 **Ein Lauf, der einen persönlichen Bereich gelesen hat.** Hat ein Lauf aus dem [persönlichen Bereich](/de/workspaces/overview#zugriffsbereiche) eines Mitglieds gelesen, erreichen seine Eingabe, Ausgabe, Fehler und Schritt-Ausgaben nur Personen, die diesen Bereich lesen können — meist das Mitglied, für das er lief. Alle anderen, auch der Owner des Agenten, sehen, dass er lief, wer ihn gestartet hat, wann, wie er endete und welcher Schritt fehlschlug, mit *Nicht angezeigt: aus einem persönlichen Bereich*, wo der Inhalt stünde.
 
 **Agenten, die als ein Mitglied laufen.** Startet jemand anderes einen solchen Agenten von Hand, nutzt er weiter die Integrationen und Credits dieses Mitglieds, liest Wissen, Wissensmodell und Tabellen aber als die Person, die ihn gestartet hat.
+
+**Dokumente eines Laufs, direkt im Chat.** Wenn Genie AI im Chat über einen Lauf berichtet, den du dort gestartet hast, erscheinen die Präsentationen, Arbeitsmappen, Word-Dokumente und abgelegten Texte, die der Lauf erstellt oder geändert hat, als Dokumentkarten, die du direkt dort öffnen oder herunterladen kannst — nicht nur als Beschreibung.
 
 Ein Benachrichtigen-Schritt verlinkt standardmäßig auf die Seite des Laufs — wähle in den Einstellungen des Schritts **eine Seite in Genie**, um woanders hinzuzeigen.
 
@@ -228,7 +242,7 @@ Wenn ein Schritt einen API-Schlüssel oder ein anderes Zugangsdatum braucht — 
 
 ## Abrechnung
 
-Ein KI-Schritt verbraucht Credits genauso wie eine Nachricht im Chat. Schritte, die keine KI aufrufen — eine Datenbankabfrage, eine HTTP-Anfrage — verbrauchen keine KI-Credits.
+Ein KI-Schritt verbraucht Credits genauso wie eine Nachricht im Chat. Schritte, die keine KI aufrufen — eine Datenbankabfrage, eine HTTP-Anfrage — verbrauchen keine KI-Credits. Ein **Bild**-Schritt verbraucht Credits für jedes Bild, das er zeichnet, und ein erneuter Lauf nutzt ein bereits gezeichnetes Bild wieder, statt es noch einmal zu bezahlen.
 
 ## Grenzen
 
@@ -236,6 +250,8 @@ Ein KI-Schritt verbraucht Credits genauso wie eine Nachricht im Chat. Schritte, 
 - Ein Schleife-Schritt läuft eine begrenzte Anzahl von Durchläufen, und ein Lauf hat eine begrenzte Gesamtzahl an Schritten, sodass eine Schleife immer fertig wird, statt außer Kontrolle zu geraten.
 - Ein geplanter Agent wird mindestens alle 10 Minuten auf seinen nächsten Lauf geprüft — ein feinerer Zeitplan als das ist daher nicht sinnvoll, Genie akzeptiert keinen solchen.
 - Agenten können Agenten aufrufen, die wiederum Agenten aufrufen, bis zu 5 Ebenen tief. Ein Agent kann nie in seinem eigenen Aufruf landen, weder direkt noch über andere — Genie speichert eine solche Schleife nicht, und die Agentenauswahl graut Agenten aus, die diesen bereits aufrufen.
+- Agenten im Hintergrund zu starten ist begrenzt, standardmäßig: bis zu **50 Starts pro Lauf**, und in je 24 Stunden bis zu **200 Starts pro Person aus einem Tool** und **1.000 Starts eines Agenten** aus Tools, und noch einmal so viele aus anderen Läufen. Ein von einem Lauf gestarteter Lauf zählt eine Ebene tiefer, und eine Kette solcher Starts endet nach **3 Ebenen**. Ein Agent, der einen Lauf nach dem anderen ausführt, hält höchstens **25 wartende Läufe**; darüber hinaus wird ein Start abgelehnt statt eingereiht.
+- Jeder Schritt gibt höchstens etwa **20.000 Zeichen** weiter. Ein längeres Ergebnis — ein langes Transkript, eine große API-Antwort — wird am Ende abgeschnitten und als unvollständig markiert, sodass ein späterer Schritt oder eine Bedingung es erkennt. Ein **HTTP**-Schritt behält immer seinen Statuscode. Ein Dokument, das aus einem abgeschnittenen Ergebnis abgelegt wird, endet mit einem Hinweis, dass es unvollständig ist, und ein **Verbundene-App**-Schritt, der ein beim Abschneiden verlorenes Feld braucht, schlägt fehl, statt ohne es zu laufen.
 
 ## Verwandte Seiten
 

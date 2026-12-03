@@ -4,6 +4,38 @@ description: "Wöchentliche Produkt-Updates für Genie — neue Funktionen, Verb
 mode: "center"
 ---
 
+<Update label="3. Dezember 2026" description="Wöchentliches Release">
+
+Umfasst, was am 2. Dezember erschienen ist. Agenten können andere Agenten starten, ohne zu warten — aus einem Schritt oder per Schaltfläche eines Tools — und Bilder zeichnen, jede Datei hat einen festen Link, und lange Schritt-Ergebnisse werden gekürzt statt verloren.
+
+## Neue Funktionen
+
+- **Einen Agenten starten, ohne zu warten.** Ein Schritt **Ein anderer Agent** kann den Agenten jetzt im Hintergrund starten und weitermachen, statt auf seine Antwort zu warten. Übergib die ID einer Zeile, und der gestartete Agent liest die Zeile selbst. Die Seite des Laufs sagt, was ihn gestartet hat. Siehe [Einen Agenten starten, ohne zu warten](/de/workspaces/workflow-apps#einen-agenten-starten-ohne-zu-warten).
+- **Einen Agenten per Schaltfläche eines Genie Tools starten.** Ein Formular oder eine Schaltfläche kann eine Zeile ablegen und sie dann einem Agenten übergeben, der im Hintergrund arbeitet. Eine Zeile unter dem Formular verfolgt den Lauf bis zum Ende oder sagt in deiner Sprache, warum er nicht starten konnte. Ein Doppelklick startet einen Lauf, nicht zwei. Siehe [Einen Agenten per Schaltfläche starten](/de/workspaces/genie-tools#einen-agenten-per-schaltfläche-starten).
+- **Ein Bild-Schritt.** Ein Agent kann ein Bild mit KI zeichnen — etwa ein Vorschaubild für jedes Video, das er zusammenfasst — und seine Adresse in einer Workspace-Tabelle speichern, wo ein Genie Tool es als Bild zeigt. Siehe [Was ein Genie Agent ist](/de/workspaces/workflow-apps#was-ein-genie-agent-ist).
+- **Ein fester Link für jede Datei.** **Link kopieren** im Menü einer Datei in der Library kopiert einen Link, der das Verschieben der Datei übersteht, beim Aufruf ihre Vorschau öffnet und sich nur für Personen öffnet, die sie lesen dürfen. Genie AI gibt denselben Link weiter. Siehe [Wissensdatenbank](/de/workspaces/overview#wissensdatenbank).
+
+## Updates
+
+- **Dokumente eines Laufs erscheinen im Chat.** Wenn Genie AI über einen Agenten-Lauf berichtet, den du im Chat gestartet hast, erscheinen die erstellten Präsentationen, Arbeitsmappen und Word-Dokumente als Karten, die du öffnen oder herunterladen kannst. Siehe [Lauf-Ergebnisse](/de/workspaces/workflow-apps#lauf-ergebnisse).
+- **Ein Formular kann zeigen, was es ausgeführt hat.** Bitte Genie AI, die Schritte eines Formulars anzuzeigen, und es listet jeden Schritt eines Absendens mit dem, was er wirklich zurückgegeben hat — und, wenn das Absenden fehlschlug, welcher Schritt scheiterte. Siehe [Formulare hinter einer Schaltfläche und Datensatz-Panels](/de/workspaces/genie-tools#formulare-hinter-einer-schaltfläche-und-datensatz-panels).
+- **Eigener Code kann ein Dokument oder eine Webseite öffnen.** Eine Schaltfläche im eigenen Code eines Genie Tools kann jetzt beim Drücken ein Workspace-Dokument oder eine Webseite in einem neuen Tab öffnen. Siehe [Den Ablauf einer Seite gestalten](/de/workspaces/genie-tools#den-ablauf-einer-seite-gestalten).
+- **Ein Tool kann aus Gelesenem eine Präsentation bauen.** Ein Klick in einem Tool kann jetzt ein Transkript ablegen, es zusammenfassen und daraus in einem Zug eine Präsentation, ein Word-Dokument oder eine Arbeitsmappe erstellen.
+- **Jede Chat-Nachricht zeigt ihre Uhrzeit,** unten rechts. Siehe [Chats benennen sich selbst](/de/workspaces/overview#chats-benennen-sich-selbst).
+- **Der Chatverlauf sagt, was jeder Chat ist.** Jede Zeile in der Seitenleiste trägt nach ihrem Titel einen kleinen Chip **App**, **Agent**, **Tool** oder **Chat**. Siehe [Seitenleiste](/de/workspaces/overview#seitenleiste).
+- **Verknüpfte Dokumente über MCP lesen.** `read_workspace_document` liest jetzt das Dokument einer verknüpften Quelle seitenweise und liefert den festen Link einer Datei. Siehe [Genie MCP Server](/de/workspaces/mcp-api).
+
+## Fixes
+
+- **Lange Schritt-Ergebnisse werden gekürzt, nicht verloren.** Ein Schritt-Ergebnis über etwa 20.000 Zeichen — ein langes Transkript, eine große API-Antwort — behält jetzt seinen Anfang und wird als unvollständig markiert, statt leer anzukommen. Ein HTTP-Schritt behält immer seinen Statuscode, sodass das seitenweise Abrufen einer API nicht mehr nach der ersten Seite endet. Siehe [Grenzen](/de/workspaces/workflow-apps#grenzen).
+- **Keine stillen Lücken nach dem Kürzen.** Ein Dokument, das aus einem gekürzten Ergebnis abgelegt wird, endet mit einem Hinweis, dass es unvollständig ist, und ein Verbundene-App-Schritt, der ein beim Kürzen verlorenes Feld braucht, schlägt fehl und sagt es, statt ohne es zu speichern.
+- **Eine zu große Tabellenzeile nennt ihre Felder.** Das Speichern einer Zeile über ihrer Größengrenze nennt jetzt die größten Felder und ihre Größe.
+- **Der Verbindungsstatus stimmt.** Eine gemeinsame Integration, deren Anmeldung ein Admin nicht abgeschlossen hat, erscheint nicht mehr als verbunden; sie sagt jetzt, dass sie noch im Workspace eingerichtet werden muss.
+- **Genie AI hält ein Genie Tool nicht mehr für eine App.** In langen Chats behält Genie AI, welche Art jedes genannte Ding ist, und eine Suche nach einer App unter dem Namen eines Tools verweist jetzt auf das Tool.
+- **Sicherere Fehlermeldungen** über MCP: Eine fehlgeschlagene Anfrage gibt keine Datenbankdetails mehr wieder.
+
+</Update>
+
 <Update label="2. Dezember 2026" description="Wöchentliches Release">
 
 Umfasst, was am 1. Dezember erschienen ist. Zwei Fixes im Workspace-Chat.

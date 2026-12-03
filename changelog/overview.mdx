@@ -4,6 +4,38 @@ description: "Weekly product updates for Genie — new features, improvements, a
 mode: "center"
 ---
 
+<Update label="December 3, 2026" description="Weekly release">
+
+Covers what shipped December 2. Agents can start other agents without waiting — from a step or a tool's button — and draw pictures, every file has a stable link, and long step results are cut instead of lost.
+
+## New features
+
+- **Start an agent without waiting.** An **Another agent** step can now start the agent in the background and move on, instead of waiting for its answer. Pass a row's id, and the started agent reads the row itself. The run's page says what started it. See [Start an agent without waiting](/workspaces/workflow-apps#start-an-agent-without-waiting).
+- **Start an agent from a Genie Tool's button.** A form or button can file a row and then hand it to an agent that works in the background. A line under the form follows the run to its end, or says in your language why it couldn't start. A double-click starts one run, not two. See [Start an agent from a button](/workspaces/genie-tools#start-an-agent-from-a-button).
+- **An Image step.** An agent can draw a picture with AI — a thumbnail for every video it summarizes, say — and save its address in a workspace table, where a Genie Tool shows it as a picture. See [What a Genie Agent is](/workspaces/workflow-apps#what-a-genie-agent-is).
+- **A stable link for every file.** **Copy link** in a file's menu in the Library copies a link that survives moving the file, opens its preview on arrival and opens only for people who may read it. Genie AI hands out the same link. See [Knowledge base](/workspaces/overview#knowledge-base).
+
+## Updates
+
+- **Documents a run made appear in the chat.** When Genie AI reports back on an agent run you started in the chat, the decks, workbooks and Word documents it created show as cards you can open or download. See [Run results](/workspaces/workflow-apps#run-results).
+- **A form can show what it ran.** Ask Genie AI to show a form's steps, and it lists each step a submit runs with what it really returned — and, if the submit failed, which step broke. See [Forms behind a button, and record sheets](/workspaces/genie-tools#forms-behind-a-button-and-record-sheets).
+- **Custom code can open a document or a web page.** A button in a Genie Tool's custom code can now open a workspace document or a web page in a new tab when you press it. See [Building a page's flow](/workspaces/genie-tools#building-a-pages-flow).
+- **A tool can build a deck from what it read.** A tool's press can now file a transcript, summarize it and create a presentation, Word document or workbook from it in one go.
+- **Every chat message shows its time,** at its bottom right. See [Chats name themselves](/workspaces/overview#chats-name-themselves).
+- **Chat history says what each chat is.** Each row in the sidebar carries a small **App**, **Agent**, **Tool** or **Chat** chip after its title. See [Sidebar](/workspaces/overview#sidebar).
+- **Reading linked documents over MCP.** `read_workspace_document` now reads a linked source's document by page and returns a file's stable link. See [Genie MCP Server](/workspaces/mcp-api).
+
+## Fixes
+
+- **Long step results are cut, not lost.** A step result past about 20,000 characters — a long transcript, a big API response — now keeps its beginning and is marked as partial, instead of arriving empty. An HTTP step always keeps its status code, so paging through an API no longer stops after the first page. See [Limits](/workspaces/workflow-apps#limits).
+- **No silent gaps after a cut.** A document filed from a cut result ends with a note that it is incomplete, and a connected-app step that needs a field lost in the cut fails and says so, instead of saving without it.
+- **A too-large table row names its fields.** Saving a row past its size limit now names the largest fields and their sizes.
+- **Connection status matches reality.** A shared integration an admin hasn't finished connecting no longer shows as connected; it now says it needs workspace setup.
+- **Genie AI no longer mistakes a Genie Tool for an app.** In long chats, Genie AI now keeps track of what kind each named thing is, and a lookup for an app by a tool's name now points to the tool.
+- **Safer error messages** over MCP: a failed request no longer echoes database details.
+
+</Update>
+
 <Update label="December 2, 2026" description="Weekly release">
 
 Covers what shipped December 1. Two fixes in the workspace chat.

@@ -13,7 +13,7 @@ Most projects you build in Genie have a UI — pages someone opens and clicks ar
 
 A Genie Agent is a short sequence of **steps**. Each step does one thing, and a later step can use an earlier step's result — for example, the AI step can use the email address the database step just looked up. You don't wire this up by hand: Genie figures out the order automatically from what you type.
 
-Sixteen kinds of step are available today:
+Seventeen kinds of step are available today:
 
 | Step | What it does |
 |---|---|
@@ -26,9 +26,10 @@ Sixteen kinds of step are available today:
 | **Notification** | Pushes a notification into the Genie app, to whoever ran the agent, to the agent's owner, or to the owner and the agent's [followers](#get-an-agents-notifications). Its output includes the title and message it sent, so an agent whose whole job is the notification can return what it said |
 | **Web search** | Searches the live web. **Quick** returns the results as data — titles, links, snippets — for a later step to use; **Deep** researches one question in a loop and returns a cited report, a step that takes minutes and uses credits. A time limit (up to 20 minutes) bounds a deep search, and hitting it keeps what was found |
 | **Read a webpage** | Reads one page through Genie's safe page reader (the same one Genie AI uses in chat) and returns its text |
+| **Image** | Draws one picture with AI — a thumbnail for each video, say — and returns its address, so a **Workspace table** step can save it in a row and a [Genie Tool](/workspaces/genie-tools) shows it as a picture. The picture is reachable by anyone holding its address, which can't be guessed. A Genie Tool page can't run this step itself |
 | **Compliance check** | Checks a value against your workspace's [PII rules](/workspaces/pii-rules) and/or [Guardrails](/workspaces/guardrails) before it goes any further in the flow |
 | **Genie Tool** | Uses one page of a [Genie Tool](/workspaces/genie-tools) in your workspace — opens it, presses a button or submits its form, or reads a grid — and returns what it showed or did. It runs as the person who started the agent, so it only reaches tools and data they may use. On an agent that runs as one member, a Genie Tool step started by someone else is refused |
-| **Another agent** | Calls a Genie Agent you've already built, so you can compose smaller flows into bigger ones |
+| **Another agent** | Calls a Genie Agent you've already built, so you can compose smaller flows into bigger ones. It waits for the agent's answer, or starts it in the background and moves on — see [Start an agent without waiting](#start-an-agent-without-waiting) |
 | **If / else** | Branches the flow — test earlier results with AND / OR / NOT, then run different steps depending on whether they hold. See [Branching](#branching) |
 | **Knowledge** | Searches, lists, reads, files, updates, or deletes documents in your workspace's [knowledge base](/workspaces/overview#knowledge-base) |
 | **Ontology** | Searches, reads, or changes your workspace's [knowledge model](/workspaces/overview#knowledge-model) — entities, relationships, and classes |
@@ -112,6 +113,17 @@ A run takes at most 500 steps in total, counting every pass. A loop that can't f
 Ask Genie AI things like *"loop over every row and add up the total"* — it sets up the Loop and Variable steps together, the same as describing any other automation.
 </Tip>
 
+## Start an agent without waiting
+
+An **Another agent** step normally waits for the agent it calls and hands its answer to the next step. Set its **How to run it** field to **start it in the background** and the step opens a separate run of that agent and moves on at once. It returns the new run's id, not its answer.
+
+- **Send ids, not content.** Pass the id of the row to work on — say, a new entry in a `summaries` table — and let the started agent read the row itself. The input is checked against the agent's inputs again when the run starts, and an input that is too large is refused, never cut.
+- **One start per step.** If the platform retries the step, the run it already opened is returned instead of a second one.
+- **The run says what started it.** Its page reads *Started by the tool …* or *Started by another run*, with a link where you may open it, and Genie AI can follow it from there.
+- **Testing never starts a run.** Testing the step in the editor checks that the start would work — the agent exists and is active, you may use it, the input fits — without starting anything.
+
+A [Genie Tool](/workspaces/genie-tools#start-an-agent-from-a-button) can start an agent the same way from a button. See [Limits](#limits) for how many starts are allowed.
+
 ## Testing an agent
 
 Before you commit to a change, you can run a real test to see exactly what an agent — or just one step of it — actually does.
@@ -147,6 +159,8 @@ An entity's [process](/workspaces/overview#knowledge-model) is drawn with the sa
 **A run that read a personal area.** When a run read from a member's [personal area](/workspaces/overview#access-areas), its input, output, errors and step outputs reach only people who can read that area — usually the member it ran for. Everyone else, the agent's owner included, sees that it ran, who started it, when, how it ended and which step failed, with *Not shown: from a personal area* where the content would be.
 
 **Agents that run as one member.** When someone else starts such an agent by hand, it still uses that member's integrations and credits, but reads knowledge, the knowledge model and tables as the person who started it.
+
+**Documents a run made, right in the chat.** When Genie AI reports back in the chat on a run you started there, the decks, workbooks, Word documents and filed texts the run created or changed appear as document cards you can open or download in place — not only as a description.
 
 A notify step links to the run's page by default — choose **a page inside Genie** from the step's settings to point it somewhere else.
 
@@ -228,7 +242,7 @@ If a step needs an API key or another credential — an `Authorization` header f
 
 ## Billing
 
-An AI step draws credits the same way sending a message in chat does. Steps that don't call the AI — a database query, an HTTP request — don't consume AI credits.
+An AI step draws credits the same way sending a message in chat does. Steps that don't call the AI — a database query, an HTTP request — don't consume AI credits. An **Image** step uses credits for every picture it draws, and a re-run reuses a picture already drawn instead of paying for it again.
 
 ## Limits
 
@@ -236,6 +250,8 @@ An AI step draws credits the same way sending a message in chat does. Steps that
 - A Loop step runs a bounded number of iterations and a run has a bounded total number of steps, so a loop always finishes rather than running away.
 - A scheduled agent is checked for its next run at least every 10 minutes, so schedules finer than that aren't meaningful — Genie won't accept one.
 - Agents can call agents that call agents, up to 5 levels deep. An agent can never end up inside its own call, directly or through others — Genie refuses to save such a loop, and the agent picker greys out agents that already call this one.
+- Starting agents in the background is limited, by default: up to **50 starts per run**, and in any 24 hours up to **200 starts per person from one tool** and **1,000 starts of one agent** from tools, and as many again from other runs. A run started by a run counts one level deeper, and a chain of such starts stops at **3 levels**. An agent that runs one at a time holds at most **25 waiting runs**; past that a start is refused rather than queued.
+- Each step hands on at most about **20,000 characters**. A longer result — a long transcript, a big API response — is cut at its end and marked as partial, so a later step or condition can tell. An **HTTP** step always keeps its status code. A document filed from a cut result ends with a note saying it is incomplete, and a **Connected app** step that needs a field lost in the cut fails instead of running without it.
 
 ## Related pages
 
