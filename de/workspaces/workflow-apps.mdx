@@ -6,22 +6,21 @@ description: "Baue Backend-Automatisierungen ohne eigene Oberfläche — eine Da
 Die meisten Projekte, die du in Genie baust, haben eine Oberfläche — Seiten, die jemand öffnet und durchklickt. Ein **Genie Agent** ist anders: Er ist eine kleine Backend-Automatisierung ohne eigene Oberfläche. Du gibst ihm eine typisierte Eingabe, er durchläuft eine kurze Abfolge von Schritten und liefert eine typisierte Ausgabe zurück. Denk an: „Wenn dieser Webhook auslöst, schau in der Datenbank nach, lass die KI eine Antwort entwerfen und poste sie irgendwo" — ganz ohne einen eigenen Server dafür zu betreiben.
 
 <Note>
-  Genie Agents gehören zu deinem **Workspace**, nicht zu einem einzelnen Projekt — ein Agent kann aber an eines deiner Projekte gebunden werden, wenn er dessen eigene Datenbank oder eigenen Backend-Code braucht. Siehe [Workspaces-Übersicht](/de/workspaces/overview). In der URL und an ein paar entwicklerseitigen Stellen heißen sie weiterhin „Workflows" — dasselbe Feature, dieselben Daten, nur der eine Name, den eine Person liest, und der andere, den ein Link verwendet.
+  Genie Agents gehören zu deinem **Workspace**, nicht zu einem einzelnen Projekt, und brauchen kein eigenes Genie-Cloud-Projekt: Sie halten Daten in [Workspace-Tabellen](/de/workspaces/genie-tools#wo-die-daten-liegen) und rechnen in einem **Code**-Schritt. Siehe [Workspaces-Übersicht](/de/workspaces/overview). In der URL und an ein paar entwicklerseitigen Stellen heißen sie weiterhin „Workflows" — dasselbe Feature, dieselben Daten, nur der eine Name, den eine Person liest, und der andere, den ein Link verwendet.
 </Note>
 
 ## Was ein Genie Agent ist
 
 Ein Genie Agent ist eine kurze Abfolge von **Schritten**. Jeder Schritt erledigt eine Sache, und ein späterer Schritt kann das Ergebnis eines früheren nutzen — zum Beispiel kann der KI-Schritt die E-Mail-Adresse verwenden, die der Datenbank-Schritt gerade nachgeschlagen hat. Das musst du nicht selbst verdrahten: Genie ermittelt die Reihenfolge automatisch aus dem, was du eingibst.
 
-Aktuell stehen siebzehn Arten von Schritten zur Verfügung:
+Aktuell stehen sechzehn Arten von Schritten zur Verfügung:
 
 | Schritt | Was er tut |
 |---|---|
-| **Datenbank** | Führt eine Abfrage gegen eine Genie-Cloud-Datenbank aus — standardmäßig das an den Agenten gebundene Projekt, oder jede andere Genie App in deinem Workspace |
 | **Workspace-Tabelle** | Liest oder schreibt Zeilen in einer der eigenen Tabellen deines Workspace — kein Genie-Cloud-Projekt nötig. Dieselben Tabellen, die ein [Genie Tool](/de/workspaces/genie-tools) anzeigen kann |
-| **HTTP** | Ruft eine externe URL auf — sendet einen Webhook, spricht eine externe API an |
+| **HTTP** | Ruft eine externe URL auf — sendet einen Webhook, spricht eine externe API an. Er kann auch Dateien, die an Tabellenzeilen hängen, als kurzlebige Links mitsenden — siehe [Dateien einer Zeile senden](#dateien-einer-zeile-senden) |
+| **Code** | Führt ein kurzes JavaScript- oder Python-Programm über das aus, was frühere Schritte geliefert haben — Zeilen bewerten, verknüpfen, sortieren oder umformen —, in einer isolierten Sandbox ohne Internetzugang. Siehe [Der Code-Schritt](#der-code-schritt) |
 | **KI** | Bittet Genies KI, als ein Schritt im Ablauf etwas zu erledigen — zusammenfassen, einen Text entwerfen, eine Entscheidung treffen |
-| **Edge Function** | Führt eine bereitgestellte Backend-Funktion aus — standardmäßig die des an den Agenten gebundenen Projekts, oder die jeder anderen Genie App in deinem Workspace |
 | **Verbundene App** | Ruft ein Tool einer der [verbundenen Integrationen](/de/workspaces/integrations) deines Workspaces auf — Linear, Notion, Outlook und mehr — oder **Genie selbst**, immer verfügbar als integrierte verbundene App, ganz ohne Einrichtung |
 | **Benachrichtigung** | Sendet eine Benachrichtigung in die Genie-App, an die Person, die den Agenten ausgeführt hat, an den Eigentümer bzw. die Eigentümerin des Agenten oder an den Eigentümer und die [Follower](#benachrichtigungen-eines-agenten-erhalten) des Agenten. Die Ausgabe enthält Titel und Nachricht, die gesendet wurden — ein Agent, dessen ganze Aufgabe die Benachrichtigung ist, kann also zurückgeben, was er gesagt hat |
 | **Websuche** | Durchsucht das lebende Web. **Schnell** liefert die Ergebnisse als Daten zurück — Titel, Links, Ausschnitte — für einen späteren Schritt; **Tief** recherchiert eine Frage in einer Schleife und liefert einen Bericht mit Quellenangaben, ein Schritt, der Minuten dauert und Credits verbraucht. Ein Zeitlimit (bis zu 20 Minuten) begrenzt eine tiefe Suche, und beim Erreichen bleibt erhalten, was gefunden wurde |
@@ -36,9 +35,9 @@ Aktuell stehen siebzehn Arten von Schritten zur Verfügung:
 | **Schleife** | Wiederholt eine Reihe von Schritten über eine Liste, eine feste Anzahl von Malen oder solange eine Bedingung gilt. Siehe [Schleifen](#schleifen) |
 | **Variable** | Hält einen benannten Wert — eine laufende Summe, einen Zähler — über die Durchläufe einer Schleife hinweg. Siehe [Schleifen](#schleifen) |
 
-<Tip>
-Ein **Datenbank**- oder **Edge-Function**-Schritt muss nicht beim an den Agenten gebundenen Projekt bleiben — richte ihn stattdessen auf jede andere Genie App in deinem Workspace aus, um deren eigene Datenbank zu lesen oder zu beschreiben oder ihre eigenen Backend-Funktionen aufzurufen. Wähle das Zielprojekt über die Auswahl des Feldes im Editor, oder sag Genie AI einfach, welche App du meinst.
-</Tip>
+<Note>
+**Datenbank**- und **Edge-Function**-Schritte gibt es für Genie Agents nicht mehr. Ein Agent nutzt überhaupt keine Genie-Cloud-Datenbank mehr und kann daher nicht scheitern, weil dein Workspace keine hat. Lies und schreibe Daten mit **Workspace-Tabelle**-Schritten und rechne stattdessen in einem **Code**-Schritt. Ein älterer Agent mit einem dieser Schritte lädt und zeichnet weiter, aber der Schritt zeigt den Hinweis *Diesen Schritt neu bauen* und schlägt im Lauf fehl — bitte Genie AI, ihn neu zu bauen. Seiten eines [Genie Tools](/de/workspaces/genie-tools) sind nicht betroffen.
+</Note>
 
 <Tip>
 Ein **Websuche**-Schritt auf **Schnell** liefert die rohen Ergebnisse, keine geschriebene Zusammenfassung — füge danach einen **KI**-Schritt hinzu, wenn Genie das Gefundene zusammenfassen oder darauf reagieren soll. So verbraucht eine geplante Suche nicht heimlich KI-Credits für eine Zusammenfassung, die niemand angefragt hat.
@@ -49,7 +48,7 @@ Ein **Websuche**-Schritt auf **Schnell** liefert die rohen Ergebnisse, keine ges
 </Tip>
 
 <Tip>
-  Brauchst du etwas, das diese allein nicht abdecken? Greif zu einem Edge-Function-Schritt — er führt echten Code aus und kann daher alles, was eine individuelle Backend-Funktion kann.
+  Brauchst du etwas, das diese allein nicht abdecken? Greif zu einem **Code**-Schritt — er führt ein echtes Programm über deine Daten aus.
 </Tip>
 
 ## Zwei Wege, einen zu starten
@@ -113,6 +112,27 @@ Ein Lauf macht insgesamt höchstens 500 Schritte, jeden Durchlauf mitgezählt. E
 Bitte Genie AI zum Beispiel *„geh jede Zeile durch und addiere die Summe"* — sie richtet den Schleife- und den Variable-Schritt gemeinsam ein, genau wie bei jeder anderen Automatisierung.
 </Tip>
 
+## Der Code-Schritt
+
+Ein **Code**-Schritt führt ein kurzes Programm über das aus, was frühere Schritte geliefert haben. Füge **Code** im Editor aus der Gruppe **Daten** hinzu, oder bitte Genie AI darum. Wähle **JavaScript** oder **Python**: JavaScript gibt seine Antwort mit `return` zurück, Python weist sie `result` zu. Das Programm liest seine Eingabe als `INPUT`.
+
+```json
+{
+  "language": "javascript",
+  "code": "const free = [...INPUT.runners].sort((a, b) => a.load - b.load);\nreturn INPUT.issues.map((issue, i) => ({ issue: issue.id, runner: free[i % free.length].id }));",
+  "input": "{\"runners\": {{ nodes.runners.rows }}, \"issues\": {{ nodes.issues.rows }}}"
+}
+```
+
+- **Schritte anschließen.** Verbindest du einen früheren Schritt mit einem Code-Schritt, kommt dessen Ausgabe in die Eingabe, benannt nach dem Schritt. Zahlen bleiben Zahlen, und lange IDs behalten jede Ziffer.
+- **Das Ergebnis überall nutzen.** Der Schritt liefert `result` — etwa Zeilen, die ein **Workspace-Tabelle**-Schritt zurückschreibt oder ein Genie Tool anzeigt — dazu `stdout`, `stderr` und ob der Lauf geklappt hat.
+- **Kein Internet, keine Tools.** Das Programm sieht nur seine Eingabe. Python kann pandas und numpy nutzen.
+- **Testen.** **Diesen Schritt testen** führt das Programm einmal mit Beispielwerten in einer echten Sandbox aus und zeigt, was es gelesen hat, neben dem, was es geliefert hat.
+- **Begrenzt.** Ein Programm hat standardmäßig 60 Sekunden, und sein Ergebnis muss in die Ausgabe eines Schritts passen (etwa 20.000 Zeichen) — gib eine Zusammenfassung, die obersten Zeilen oder die IDs zurück, oder teile die Arbeit auf eine Schleife auf. Ein Ergebnis, das nicht passt, lässt den Schritt fehlschlagen, statt gekürzt anzukommen.
+- **Nur in Agenten.** Eine Genie-Tool-Seite kann keinen Code-Schritt ausführen: Rechne in einem Agenten und schreibe die Antwort in eine Tabelle, die die Seite liest.
+
+Die Rechenzeit eines Code-Schritts zählt wie jeder kostenpflichtige Schritt zu den Ausgaben des Laufs.
+
 ## Einen Agenten starten, ohne zu warten
 
 Ein Schritt **Ein anderer Agent** wartet normalerweise auf den Agenten, den er aufruft, und gibt dessen Antwort an den nächsten Schritt weiter. Stellst du sein Feld **Wie er laufen soll** auf **im Hintergrund starten**, öffnet der Schritt einen eigenen Lauf dieses Agenten und macht sofort weiter. Er liefert die ID des neuen Laufs zurück, nicht dessen Antwort.
@@ -164,6 +184,18 @@ Der [Prozess](/de/workspaces/overview#wissensmodell) einer Entität wird mit der
 
 Ein Benachrichtigen-Schritt verlinkt standardmäßig auf die Seite des Laufs — wähle in den Einstellungen des Schritts **eine Seite in Genie**, um woanders hinzuzeigen.
 
+## Dateien einer Zeile senden
+
+Dateien, die an einer [Zeile einer Workspace-Tabelle](/de/workspaces/genie-tools#dateien-in-einer-zeile) hängen — etwa ein Screenshot zu einer Fehlermeldung —, verlassen Genie nur auf einem Weg: Ein **HTTP**-Schritt sendet sie als kurzlebige Download-Links. Nenne die Zeilen in den **attachments** des Schritts und schreibe `{{ attachments }}` an die Stelle seines Bodys, an der die Links stehen sollen:
+
+```json
+{ "kind": "http", "method": "POST", "url": "https://api.example.com/routines/fire",
+  "attachments": "{{ nodes.issue.rows.0.id }}",
+  "body": "{\"text\": \"Build this issue.\\nScreenshots:\\n{{ attachments }}\"}" }
+```
+
+In einem Text kommen die Links einer pro Zeile an (`- bug.png (image/png, link valid until …): https://…`), sonst als Liste aus Name, Typ, Link und Ablaufzeit. Jeder Link gilt etwa eine Stunde, ein Lauf sendet nur eine begrenzte Zahl davon (standardmäßig 20), und es gehen nur Dateien aus Zeilen hinaus, die der Lauf in seinem eigenen Workspace lesen darf. Eine Genie-Tool-Seite kann so keine Dateien senden.
+
 ## Einen Agenten verwalten
 
 Die Seite **Genie Agents** listet jeden Agenten in deinem Workspace auf — als Karten oder als Tabelle, je nachdem, wie du lieber durchsiehst (wechsle über den Ansicht-Umschalter; deine Wahl wird gemerkt). Das Einstellungsmenü (**⋯**) jedes Agenten — auf seiner Karte, seiner Zeile und in der Editor-Werkzeugleiste — bietet:
@@ -174,6 +206,8 @@ Die Seite **Genie Agents** listet jeden Agenten in deinem Workspace auf — als 
 - **Letzte Läufe** — sieh dir seine Lauf-Historie an, was bei jedem Lauf passiert ist, und öffne jeden Lauf auf der Canvas des Agenten — siehe [Lauf-Ergebnisse](#lauf-ergebnisse).
 - **Benachrichtige mich** — folge dem Agenten, um die Benachrichtigungen zu bekommen, die sein Autor mit Followern teilt. Siehe [Benachrichtigungen eines Agenten erhalten](#benachrichtigungen-eines-agenten-erhalten).
 - **Löschen** — entfernt den Agenten dauerhaft, jede Version davon und seine gesamte Lauf-Historie. Das lässt sich nicht rückgängig machen — pausiere ihn stattdessen, wenn er nur aufhören soll zu laufen.
+
+**Ändern, was ein Agent annimmt und zurückgibt — an Ort und Stelle.** Bitte Genie AI, ein Pflichtfeld der Eingabe optional zu machen, ein Feld hinzuzufügen oder zu ändern, was der Agent zurückgibt, und es ändert Ein- und Ausgabe des Agenten direkt. Der Agent behält Namen, Auslöser und Webhook-URLs, sodass jeder Dienst, der ihn aufruft, weiter funktioniert. Die Änderung gilt ab dem nächsten Lauf, und Genie AI sagt dir, welche aktiven Zeitpläne oder manuellen Auslöser nicht mehr zur neuen Eingabe passen. Zum Rückgängigmachen bitte Genie AI, die vorige Fassung wiederherzustellen — es bekommt sie bei jeder Änderung mit.
 
 ### Benachrichtigungen eines Agenten erhalten
 
@@ -222,6 +256,8 @@ Nutze den Signaturschlüssel für Dienste, die keinen frei wählbaren Header sen
   </Step>
 </Steps>
 
+**Dienste, die auf ihre eigene Art signieren.** Viele Dienste — etwa GitHub und Linear — signieren jede Zustellung mit einem HMAC ihres Bodys in einem eigenen Header, statt Standard Webhooks zu folgen. Bitte Genie AI um einen Webhook-Auslöser für so einen Dienst (*„ein Webhook für neue GitHub-Issues"*), und es richtet anhand der Dokumentation des Dienstes ein, wie dieser signiert — den Header, den Algorithmus und, wo der Dienst einen mitschickt, den Sendezeitpunkt. Die Karte zeigt diese Einstellungen nur zum Lesen; du fügst nur das Geheimnis ein (bei GitHub: **Settings → Webhooks** des Repositorys, Content-Type `application/json`, dasselbe Geheimnis) und trägst die URL der Karte beim Dienst ein. Genie AI kann die Einstellungen später ohne neues Geheimnis ändern. Eine Zustellung mit falscher Signatur wird abgelehnt, und dieselbe Zustellung, kurz darauf erneut gesendet, startet den Agenten nur einmal.
+
 Ein Auslöser hält immer nur ein Geheimnis: Das eine zu setzen ersetzt das andere, und das Rotieren funktioniert genauso. Eine signierte Zustellung muss aktuell sein — höchstens fünf Minuten alt —, und eine Zustellung, die der Dienst nach einem Timeout erneut sendet, startet den Agenten nur einmal. Ein Token im Query-String der URL wird nicht akzeptiert.
 
 ### Einen Agenten aus dem Wissensmodell starten
@@ -242,7 +278,7 @@ Wenn ein Schritt einen API-Schlüssel oder ein anderes Zugangsdatum braucht — 
 
 ## Abrechnung
 
-Ein KI-Schritt verbraucht Credits genauso wie eine Nachricht im Chat. Schritte, die keine KI aufrufen — eine Datenbankabfrage, eine HTTP-Anfrage — verbrauchen keine KI-Credits. Ein **Bild**-Schritt verbraucht Credits für jedes Bild, das er zeichnet, und ein erneuter Lauf nutzt ein bereits gezeichnetes Bild wieder, statt es noch einmal zu bezahlen.
+Ein KI-Schritt verbraucht Credits genauso wie eine Nachricht im Chat. Schritte, die keine KI aufrufen — eine Tabellenabfrage, eine HTTP-Anfrage — verbrauchen keine KI-Credits; ein **Code**-Schritt bezahlt die Rechenzeit, die er nutzt. Ein **Bild**-Schritt verbraucht Credits für jedes Bild, das er zeichnet, und ein erneuter Lauf nutzt ein bereits gezeichnetes Bild wieder, statt es noch einmal zu bezahlen.
 
 ## Grenzen
 
@@ -259,13 +295,10 @@ Ein KI-Schritt verbraucht Credits genauso wie eine Nachricht im Chat. Schritte, 
   <Card title="Geplante Jobs" icon="clock" href="/de/cloud/scheduling">
     Plane eine bereitgestellte Edge Function so, dass sie automatisch nach einem wiederkehrenden Zeitplan läuft.
   </Card>
-  <Card title="Genie-Cloud-Datenbank" icon="database" href="/de/cloud/database">
-    Erfahre mehr über die Datenbank, die der Datenbank-Schritt eines Agenten abfragt.
-  </Card>
   <Card title="Workspaces-Übersicht" icon="house" href="/de/workspaces/overview">
     Finde dich im Workspace und seiner Seitenleiste zurecht.
   </Card>
   <Card title="Genie Tools" icon="layout-grid" href="/de/workspaces/genie-tools">
-    Kleine interne Apps, die dieselben Workspace-Tabellen nutzen wie ein Datenbank-Schritt.
+    Kleine interne Apps, die dieselben Workspace-Tabellen nutzen, die ein Workspace-Tabelle-Schritt liest und schreibt.
   </Card>
 </CardGroup>

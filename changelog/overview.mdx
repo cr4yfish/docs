@@ -4,6 +4,41 @@ description: "Weekly product updates for Genie — new features, improvements, a
 mode: "center"
 ---
 
+<Update label="December 4, 2026" description="Weekly release">
+
+Covers what shipped December 3. Steer Genie AI while it answers, a Code step for Genie Agents, webhooks from GitHub and other HMAC-signing services, and new ways for Genie Tools to show numbers.
+
+## New features
+
+- **Steer Genie while it's answering.** While Genie AI works on your question, send a correction or an extra condition — Genie reads it at its next step and carries on with it. The message waits as a greyed-out bubble you can take back, then shows inside the answer where Genie read it. Nothing is lost: a message Genie didn't get to goes out as the next question, or back into your input if you stopped the answer. See [Steer Genie while it's answering](/workspaces/overview#steer-genie-while-its-answering).
+- **A Code step for Genie Agents.** An agent can run a short JavaScript or Python program over what earlier steps returned — score, join, rank or reshape rows — in an isolated sandbox with no internet access. Python can use pandas and numpy, and **Test this step** runs it once on example values. See [The Code step](/workspaces/workflow-apps#the-code-step).
+- **Webhooks from GitHub, Linear and other services that sign their own way.** Ask Genie AI for a webhook trigger for such a service and it sets up how that service signs its deliveries; you only paste the secret into the card. See [Webhooks from services that sign their requests](/workspaces/workflow-apps#webhooks-from-services-that-sign-their-requests).
+- **Files on a table row.** Genie AI can keep a file you attach in the chat — a bug's screenshot — on a workspace table row, where everyone who reads the row can open it and it stays when the chat is deleted. A Genie Agent's HTTP step can send such files on as short-lived links. See [Files on a row](/workspaces/genie-tools#files-on-a-row) and [Send a row's files](/workspaces/workflow-apps#send-a-rows-files).
+- **Change an agent's input and output in place.** Ask Genie AI to make an input field optional or change what an agent returns, and the agent keeps its name, triggers and webhook URLs. See [Managing an agent](/workspaces/workflow-apps#managing-an-agent).
+- **Share bar for Genie Tools.** A new chart type draws how one field splits — issues by status — as one segmented bar with the total and a legend of every part, in the same colours the values have elsewhere in the tool. See [What a Genie Tool can show](/workspaces/genie-tools#what-a-genie-tool-can-show).
+- **Fields written by their kind.** A Genie Tool's lists and record details now show dates in your language, yes/no as words and numbers with your decimal mark, with nothing to set up — and Genie AI can make a field a currency, a percentage, a coloured pill or a progress meter, or give stored values friendlier words.
+- **Sort a list by several fields and a fixed order.** A Genie Tool list, board or grid can open sorted by up to four fields and by a status's own order (*running*, *review*, *done*) — the same order in exports and when an agent reads the page.
+
+## Updates
+
+- **Genie Agents no longer use a Genie Cloud database.** **Database** and **Edge function** steps are retired for agents, so an agent can't fail because the workspace has no cloud. Data goes through **Workspace table** steps, computation through the new **Code** step. An older agent with one of these steps keeps loading, and the step asks to be rebuilt. Genie Tool pages are unchanged. See [What a Genie Agent is](/workspaces/workflow-apps#what-a-genie-agent-is).
+- **Compact KPI tiles.** Summary cards in a Genie Tool are now dense tiles that lay out by the room they have and never leave a gap in a row. A card can show its part of the whole (*3 / 6*) and count a different table than its neighbours.
+- **Tools update faster.** A Genie Tool's page and the canvas now check for new rows about every 3 seconds instead of 10.
+- **A calmer notification inbox.** The inbox is now a list of compact rows with a reader beside it on a wide screen, its actions are icons in the list's header, and your avatar wears a quiet dot instead of a red count while something is unread. See [Notification inbox](/account/settings#notification-inbox).
+- **Quieter chat history.** A chat that built something now leads with a small outline icon in its kind's colour, and says *App*, *Agent* or *Tool* in its tooltip instead of a chip; the open chat is marked by a flat fill. See [Sidebar](/workspaces/overview#sidebar).
+- **A clearer canvas menu.** Each entry in the canvas's switch menu shows its icon, a type badge — numbered when two entries look alike — and an **✕** to close it.
+- **Tighter dialogs.** Dialogs across the app use more compact sizing and spacing.
+- **Steering messages in chat reads.** Reading a chat over the [Genie MCP Server](/workspaces/mcp-api) or the API now shows a steering message as its author's message, in its place.
+
+## Fixes
+
+- **Genie AI keeps your language on short messages.** A short English message such as *"continue to test it"* no longer makes Genie AI switch to another language.
+- **A brief AI-provider hiccup no longer ends the answer.** When the AI provider fails mid-answer with a temporary error, Genie AI now retries once instead of showing an error.
+- **Connecting GitHub as a source works.** Signing in to GitHub from the Library's **Sources** no longer fails to start, and its status shows correctly.
+- **Fewer false alarms while building agents.** A header such as a provider's beta flag is no longer mistaken for a secret, and one missing step is reported once instead of as a chain of errors.
+
+</Update>
+
 <Update label="December 3, 2026" description="Weekly release">
 
 Covers what shipped December 2. Agents can start other agents without waiting — from a step or a tool's button — and draw pictures, every file has a stable link, and long step results are cut instead of lost.

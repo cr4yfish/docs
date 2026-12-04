@@ -56,7 +56,7 @@ The left sidebar is the primary navigation hub for your workspace.
     The workspace's documents, open to every member, with one search that also finds your apps, agents, tools and chats. This is the page that used to be called **Library** — the row, its page title, its search box and the links back to it now say **Data**, and old links keep working. Where these docs still say *Library*, they mean this page. See [Knowledge base](#knowledge-base).
   </Card>
   <Card title="Recent chats" icon="message-square">
-    Your workspace chat history fills the rest of the sidebar. Click any conversation to reopen it — the one you currently have open marks its own place in the list. Start a new one from the dashboard's Genie input, the command palette, or by asking something else inside an open chat. A chat that is connected to a Genie App, Agent or Tool wears a coloured badge with that kind's icon, and a small text chip after its title says what it is — **App**, **Agent**, **Tool** or **Chat** — and counts any other connections (*Agent +2*); clicking the row opens the chat together with what the badge shows. Every other chat shows a plain chat icon.
+    Your workspace chat history fills the rest of the sidebar. Click any conversation to reopen it — the one you currently have open marks its own place in the list. Start a new one from the dashboard's Genie input, the command palette, or by asking something else inside an open chat. A chat that is connected to a Genie App, Agent or Tool leads with a small outline icon of that kind, in the kind's colour — sky for an App, violet for an Agent, emerald for a Tool; hovering the row names what it is (*Genie Agent: Nightly digest*) and any other connections. Clicking the row opens the chat together with what the icon shows. Every other chat shows a plain grey chat icon, so colour means the chat built something. The rows are kept quiet — the title in a softer ink that turns full strength on hover, small muted headings over each group — and the chat you have open is marked by a flat, slightly stronger fill.
   </Card>
 </CardGroup>
 
@@ -159,7 +159,17 @@ If you ask the workspace AI to update a project that's already building, your pr
 
 ### Send a message while Genie is still answering
 
-You don't have to wait for Genie AI to finish. While it's answering, a queue button appears beside the stop button as soon as you type — press it, or press Enter, and your message waits above the input as a greyed-out bubble. It goes out as the next turn the moment the current one finishes (or stops), even if you've closed the tab in the meantime. Only one message can wait per chat, and everyone viewing the chat sees it. Its author can un-queue it before it's sent to get the text back in the input. A message that would be refused — because of your workspace's [PII rules](/workspaces/pii-rules) or [guardrails](/workspaces/guardrails) — is refused right away instead of after the wait.
+You don't have to wait for Genie AI to finish. While your own question is being answered, a message you send [steers the answer](#steer-genie-while-its-answering). While a teammate's answer runs in a shared chat — or when your message carries files — a queue button appears beside the stop button as soon as you type — press it, or press Enter, and your message waits above the input as a greyed-out bubble. It goes out as the next turn the moment the current one finishes (or stops), even if you've closed the tab in the meantime. Only one message can wait per chat, and everyone viewing the chat sees it. Its author can un-queue it before it's sent to get the text back in the input. A message that would be refused — because of your workspace's [PII rules](/workspaces/pii-rules) or [guardrails](/workspaces/guardrails) — is refused right away instead of after the wait.
+
+### Steer Genie while it's answering
+
+When Genie AI is already working on **your** question, you can add to it without waiting: a correction, an extra condition, *"also look at Q3"*. Just type and press **Send** (or Enter) while it answers. Your message shows at the end of the chat as a greyed-out bubble with *Genie reads this at its next step*, and Genie AI picks it up at its next step and carries on with it, instead of you waiting for the answer and asking again. Once read, the message shows inside the answer, at the point where Genie read it, captioned *Added while Genie was working*.
+
+- **Only your own question.** You steer only a turn you started. In a shared chat, a message while a teammate's turn runs is queued as before, and so is a message with files — only text can steer.
+- **Screened like any message.** Your workspace's [PII rules](/workspaces/pii-rules) and [guardrails](/workspaces/guardrails) check it before it reaches Genie AI.
+- **Take it back.** Until Genie reads it, the control beside the bubble takes the message back into your input.
+- **Nothing is lost.** A few messages can wait at once (five by default); a further one waits for room and goes in once Genie has read the earlier ones. If the answer finishes before Genie read your message, it goes out as the next question on its own; if you stop the answer or it fails, your unread messages come back into the input.
+- **Found again later.** A steering message is part of the chat: chat search finds it, and a chat read over the [Genie MCP Server](/workspaces/mcp-api) or the API shows it as your message in its place.
 
 ### Is it still building?
 
@@ -279,7 +289,7 @@ On the full chat page, building or opening a [Genie Tool](/workspaces/genie-tool
 
 A Genie Agent with no branching draws top to bottom on the canvas — start, each step, result, one per row — instead of the sideways grid the editor uses, so it reads cleanly in the canvas's tall, narrow column. An agent with a branch, or one you've hand-arranged in the editor, keeps the grid.
 
-When the chat has more than one thing on the canvas — a Genie Tool, a Genie Agent, the knowledge model — the canvas's bar shows one tab for each, in the order they arrived; switch with a click or the arrow keys. A Genie Tool or Agent that Genie AI is building or editing appears on the canvas while it happens.
+When the chat has more than one thing on the canvas — a Genie Tool, a Genie Agent, the knowledge model — the canvas's bar shows one tab for each, in the order they arrived; switch with a click or the arrow keys. A Genie Tool or Agent that Genie AI is building or editing appears on the canvas while it happens. The canvas's switch menu shows each entry with an icon and a small type badge (*Tool*, *Agent*, *Document*, *Table*…) — numbered when two entries share a kind and name — and an **✕** on its right to close that entry.
 
 **Knowledge on the canvas.** When Genie AI works with your [knowledge model](#knowledge-model) in the chat, the entities it names or changes are drawn on the canvas as a small chart with their closest surroundings, following the newest step as the chat goes on. What Genie AI staged in a [draft](#drafts) is drawn in orange — dashed for entities, dotted for links — so you can tell it from what is already live. An area picker on top of the canvas switches which [area](#knowledge-model) the chart shows, and the canvas only opens when you click it.
 

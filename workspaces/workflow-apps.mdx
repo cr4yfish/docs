@@ -6,22 +6,21 @@ description: "Build backend automations that have no screen of their own — a d
 Most projects you build in Genie have a UI — pages someone opens and clicks around in. A **Genie Agent** is different: it's a small backend automation with no screen of its own. You give it a typed input, it runs a short sequence of steps, and it returns a typed output. Think "when this webhook fires, look something up in the database, ask the AI to draft a reply, and post it somewhere" — without needing to run your own server for it.
 
 <Note>
-  Genie Agents live in your **workspace**, not inside a single project — though one can be bound to one of your projects when it needs that project's own database or custom backend code. See [Workspaces overview](/workspaces/overview). You'll also see them called "workflows" in the URL and in a few developer-facing spots — same feature, same data, just the one name a person reads and the other a link uses.
+  Genie Agents live in your **workspace**, not inside a single project, and need no Genie Cloud project of their own: they keep data in [workspace tables](/workspaces/genie-tools#where-the-data-lives) and compute in a **Code** step. See [Workspaces overview](/workspaces/overview). You'll also see them called "workflows" in the URL and in a few developer-facing spots — same feature, same data, just the one name a person reads and the other a link uses.
 </Note>
 
 ## What a Genie Agent is
 
 A Genie Agent is a short sequence of **steps**. Each step does one thing, and a later step can use an earlier step's result — for example, the AI step can use the email address the database step just looked up. You don't wire this up by hand: Genie figures out the order automatically from what you type.
 
-Seventeen kinds of step are available today:
+Sixteen kinds of step are available today:
 
 | Step | What it does |
 |---|---|
-| **Database** | Runs one query against a Genie Cloud database — the agent's own bound project by default, or any other Genie App in your workspace |
 | **Workspace table** | Reads or writes rows in one of your workspace's own tables — no Genie Cloud project needed. The same tables a [Genie Tool](/workspaces/genie-tools) can show |
-| **HTTP** | Calls an external URL — send a webhook, hit a third-party API |
+| **HTTP** | Calls an external URL — send a webhook, hit a third-party API. It can also send files kept on table rows as short-lived links — see [Send a row's files](#send-a-rows-files) |
+| **Code** | Runs a short JavaScript or Python program over what earlier steps returned — score, join, rank or reshape rows — in an isolated sandbox with no internet access. See [The Code step](#the-code-step) |
 | **AI** | Asks Genie's AI to do something as one step in the flow — summarize, draft a message, make a decision |
-| **Edge function** | Runs a deployed backend function — the agent's own bound project by default, or any other Genie App in your workspace |
 | **Connected app** | Calls a tool on one of your workspace's [connected integrations](/workspaces/integrations) — Linear, Notion, Outlook, and more — or on **Genie itself**, always available as a built-in connected app with nothing to set up |
 | **Notification** | Pushes a notification into the Genie app, to whoever ran the agent, to the agent's owner, or to the owner and the agent's [followers](#get-an-agents-notifications). Its output includes the title and message it sent, so an agent whose whole job is the notification can return what it said |
 | **Web search** | Searches the live web. **Quick** returns the results as data — titles, links, snippets — for a later step to use; **Deep** researches one question in a loop and returns a cited report, a step that takes minutes and uses credits. A time limit (up to 20 minutes) bounds a deep search, and hitting it keeps what was found |
@@ -36,9 +35,9 @@ Seventeen kinds of step are available today:
 | **Loop** | Repeats a set of steps over a list, a fixed number of times, or while a condition holds. See [Looping](#looping) |
 | **Variable** | Keeps a named value — a running total, a counter — across a loop's passes. See [Looping](#looping) |
 
-<Tip>
-A **Database** or **Edge function** step doesn't have to stay on the agent's own bound project — point it at any other Genie App in your workspace instead, to read or write that app's own database or call its own backend functions. Pick the target project from the field's picker in the editor, or just tell Genie AI which app you mean.
-</Tip>
+<Note>
+**Database** and **Edge function** steps are retired for Genie Agents. An agent no longer uses a Genie Cloud database at all, so it can't fail because your workspace has none. Read and write data with **Workspace table** steps and compute with a **Code** step instead. An older agent that still has one of these steps keeps loading and drawing, but the step shows a *rebuild this step* note and fails when it runs — ask Genie AI to rebuild it. [Genie Tool](/workspaces/genie-tools) pages are not affected.
+</Note>
 
 <Tip>
 A **Web search** step set to **Quick** returns the raw results, not a written summary — add an **AI** step after it if you want Genie to summarize or act on what it found. That keeps a scheduled search from quietly spending AI credits on a summary nobody asked for.
@@ -49,7 +48,7 @@ Genie as a built-in connected app means a step can do anything Genie AI itself c
 </Tip>
 
 <Tip>
-  Need something none of these cover on their own? Reach for an edge function step — it runs real code, so it can do anything a custom backend function can do.
+  Need something none of these cover on their own? Reach for a **Code** step — it runs a real program over your data.
 </Tip>
 
 ## Two ways to start one
@@ -113,6 +112,27 @@ A run takes at most 500 steps in total, counting every pass. A loop that can't f
 Ask Genie AI things like *"loop over every row and add up the total"* — it sets up the Loop and Variable steps together, the same as describing any other automation.
 </Tip>
 
+## The Code step
+
+A **Code** step runs a short program over what earlier steps returned. Add **Code** from the **Data** group in the editor, or ask Genie AI. Pick **JavaScript** or **Python**: JavaScript `return`s its answer, Python assigns it to `result`. The program reads its input as `INPUT`.
+
+```json
+{
+  "language": "javascript",
+  "code": "const free = [...INPUT.runners].sort((a, b) => a.load - b.load);\nreturn INPUT.issues.map((issue, i) => ({ issue: issue.id, runner: free[i % free.length].id }));",
+  "input": "{\"runners\": {{ nodes.runners.rows }}, \"issues\": {{ nodes.issues.rows }}}"
+}
+```
+
+- **Wire steps in.** Connecting an earlier step to a Code step adds that step's output to its input, named after the step. Numbers stay numbers and long ids keep every digit.
+- **Use the result anywhere.** The step returns `result` — which can be rows a **Workspace table** step writes back, or a Genie Tool shows — plus `stdout`, `stderr` and whether the run went well.
+- **No internet, no tools.** The program only sees its input. Python can use pandas and numpy.
+- **Test it.** **Test this step** runs the program once on example values in a real sandbox and shows what it read beside what it returned.
+- **Bounded.** A program gets 60 seconds by default, and its result must fit into one step's output (about 20,000 characters) — return a summary, the top rows or the ids, or split the work over a loop. A result that doesn't fit fails the step instead of arriving cut.
+- **Agents only.** A Genie Tool page can't run a Code step: compute in an agent and write the answer into a table the page reads.
+
+A Code step's computing time counts towards the run's spend, like any paid step.
+
 ## Start an agent without waiting
 
 An **Another agent** step normally waits for the agent it calls and hands its answer to the next step. Set its **How to run it** field to **start it in the background** and the step opens a separate run of that agent and moves on at once. It returns the new run's id, not its answer.
@@ -164,6 +184,18 @@ An entity's [process](/workspaces/overview#knowledge-model) is drawn with the sa
 
 A notify step links to the run's page by default — choose **a page inside Genie** from the step's settings to point it somewhere else.
 
+## Send a row's files
+
+Files kept on a [workspace table row](/workspaces/genie-tools#files-on-a-row) — a screenshot filed with a bug report, say — leave Genie only one way: an **HTTP** step sends them as short-lived download links. Name the rows in the step's **attachments**, and write `{{ attachments }}` where the links should go in its body:
+
+```json
+{ "kind": "http", "method": "POST", "url": "https://api.example.com/routines/fire",
+  "attachments": "{{ nodes.issue.rows.0.id }}",
+  "body": "{\"text\": \"Build this issue.\\nScreenshots:\\n{{ attachments }}\"}" }
+```
+
+Inside a text the links arrive one per line (`- bug.png (image/png, link valid until …): https://…`); elsewhere as a list of name, type, link and expiry. Each link is valid for about an hour, a run sends a limited number of them (20 by default), and only files on rows the run may read in its own workspace go out. A Genie Tool page can't send files this way.
+
 ## Managing an agent
 
 The **Genie Agents** page lists every agent in your workspace — as cards or as a table, whichever you'd rather browse (switch between them from the view toggle; your choice is remembered). Each agent's settings menu (**⋯**) — on its card, its row, and the editor toolbar — gives you:
@@ -174,6 +206,8 @@ The **Genie Agents** page lists every agent in your workspace — as cards or as
 - **Recent runs** — see its run history, what happened on each one, and open any run on the agent's canvas — see [Run results](#run-results).
 - **Notify me** — follow the agent to get the notifications its author shares with followers. See [Get an agent's notifications](#get-an-agents-notifications).
 - **Delete** — permanently removes the agent, every version of it, and its whole run history. This can't be undone — pause it instead if you just want it to stop.
+
+**Change what an agent takes and returns, in place.** Ask Genie AI to make a required input field optional, add a field or change what the agent returns, and it updates the agent's input and output in place. The agent keeps its name, triggers and webhook URLs, so every service that calls it keeps working. The change applies from the next run, and Genie AI tells you which active schedules or manual triggers no longer fit the new input. To undo, ask Genie AI to put the previous version back — it receives it with every change.
 
 ### Get an agent's notifications
 
@@ -222,6 +256,8 @@ Use the signing secret for services that can't send a header of your choosing an
   </Step>
 </Steps>
 
+**Services that sign their own way.** Many services — GitHub and Linear, for example — sign each delivery with an HMAC of its body in a header of their own instead of following Standard Webhooks. Ask Genie AI for a webhook trigger for such a service (*"a webhook for new GitHub issues"*) and it sets up how that service signs — the header, the algorithm and, where the service sends one, the send time — from the service's documentation. The card shows these settings read-only; you only paste the secret (for GitHub: the repository's **Settings → Webhooks**, content type `application/json`, the same secret) and enter the card's URL at the service. Genie AI can change the settings later without a new secret. A delivery whose signature doesn't match is refused, and the same delivery sent again shortly after starts the agent only once.
+
 A trigger holds one credential at a time: setting either one replaces the other, and rotating works the same way. A signed delivery must be recent — within five minutes — and a delivery the service sends again after a timeout starts the agent only once. A token in the URL's query string is not accepted.
 
 ### Start an agent from the knowledge model
@@ -242,7 +278,7 @@ If a step needs an API key or another credential — an `Authorization` header f
 
 ## Billing
 
-An AI step draws credits the same way sending a message in chat does. Steps that don't call the AI — a database query, an HTTP request — don't consume AI credits. An **Image** step uses credits for every picture it draws, and a re-run reuses a picture already drawn instead of paying for it again.
+An AI step draws credits the same way sending a message in chat does. Steps that don't call the AI — a table lookup, an HTTP request — don't consume AI credits; a **Code** step pays for the computing time it uses. An **Image** step uses credits for every picture it draws, and a re-run reuses a picture already drawn instead of paying for it again.
 
 ## Limits
 
@@ -259,13 +295,10 @@ An AI step draws credits the same way sending a message in chat does. Steps that
   <Card title="Scheduled jobs" icon="clock" href="/cloud/scheduling">
     Schedule a deployed edge function to run automatically on a recurring timer.
   </Card>
-  <Card title="Genie Cloud database" icon="database" href="/cloud/database">
-    Learn about the database an agent's database step queries.
-  </Card>
   <Card title="Workspaces overview" icon="house" href="/workspaces/overview">
     Find your way around the workspace and its sidebar.
   </Card>
   <Card title="Genie Tools" icon="layout-grid" href="/workspaces/genie-tools">
-    Small internal apps that share the same workspace tables a Database step can query.
+    Small internal apps that share the same workspace tables a Workspace table step reads and writes.
   </Card>
 </CardGroup>
