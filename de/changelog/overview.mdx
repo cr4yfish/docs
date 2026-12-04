@@ -4,6 +4,41 @@ description: "Wöchentliche Produkt-Updates für Genie — neue Funktionen, Verb
 mode: "center"
 ---
 
+<Update label="4. Dezember 2026" description="Wöchentliches Release">
+
+Umfasst, was am 3. Dezember erschienen ist. Genie AI lenken, während es antwortet, ein Code-Schritt für Genie Agents, Webhooks von GitHub und anderen Diensten mit HMAC-Signatur und neue Wege, wie Genie Tools Zahlen zeigen.
+
+## Neue Funktionen
+
+- **Genie lenken, während es antwortet.** Während Genie AI an deiner Frage arbeitet, schick eine Korrektur oder eine zusätzliche Bedingung — Genie liest sie beim nächsten Schritt und arbeitet damit weiter. Die Nachricht wartet als ausgegraute Sprechblase, die du zurücknehmen kannst, und steht dann in der Antwort an der Stelle, an der Genie sie gelesen hat. Nichts geht verloren: Eine Nachricht, zu der Genie nicht mehr kam, geht als nächste Frage hinaus, oder zurück ins Eingabefeld, wenn du die Antwort gestoppt hast. Siehe [Genie lenken, während es antwortet](/de/workspaces/overview#genie-lenken-während-es-antwortet).
+- **Ein Code-Schritt für Genie Agents.** Ein Agent kann ein kurzes JavaScript- oder Python-Programm über das ausführen, was frühere Schritte geliefert haben — Zeilen bewerten, verknüpfen, sortieren oder umformen —, in einer isolierten Sandbox ohne Internetzugang. Python kann pandas und numpy nutzen, und **Diesen Schritt testen** führt es einmal mit Beispielwerten aus. Siehe [Der Code-Schritt](/de/workspaces/workflow-apps#der-code-schritt).
+- **Webhooks von GitHub, Linear und anderen Diensten, die auf ihre eigene Art signieren.** Bitte Genie AI um einen Webhook-Auslöser für so einen Dienst, und es richtet ein, wie dieser Dienst seine Zustellungen signiert; du fügst nur das Geheimnis in die Karte ein. Siehe [Webhooks von Diensten, die ihre Anfragen signieren](/de/workspaces/workflow-apps#webhooks-von-diensten-die-ihre-anfragen-signieren).
+- **Dateien in einer Tabellenzeile.** Genie AI kann eine Datei, die du im Chat anhängst — den Screenshot eines Fehlers —, an einer Zeile einer Workspace-Tabelle ablegen, wo alle, die die Zeile lesen, sie öffnen können und sie bleibt, wenn der Chat gelöscht wird. Der HTTP-Schritt eines Genie Agents kann solche Dateien als kurzlebige Links weitersenden. Siehe [Dateien in einer Zeile](/de/workspaces/genie-tools#dateien-in-einer-zeile) und [Dateien einer Zeile senden](/de/workspaces/workflow-apps#dateien-einer-zeile-senden).
+- **Ein- und Ausgabe eines Agenten an Ort und Stelle ändern.** Bitte Genie AI, ein Eingabefeld optional zu machen oder zu ändern, was ein Agent zurückgibt, und der Agent behält Namen, Auslöser und Webhook-URLs. Siehe [Einen Agenten verwalten](/de/workspaces/workflow-apps#einen-agenten-verwalten).
+- **Anteilsbalken für Genie Tools.** Eine neue Diagrammart zeigt, wie sich ein Feld aufteilt — Issues nach Status — als ein segmentierter Balken mit der Summe und einer Legende aller Teile, in denselben Farben, die die Werte anderswo im Tool haben. Siehe [Was ein Genie Tool anzeigen kann](/de/workspaces/genie-tools#was-ein-genie-tool-anzeigen-kann).
+- **Felder nach ihrer Art geschrieben.** Listen und Datensatz-Details eines Genie Tools zeigen Daten jetzt in deiner Sprache, ja/nein als Wörter und Zahlen mit deinem Dezimalzeichen, ohne Einrichtung — und Genie AI kann ein Feld zu einem Betrag, einem Prozentwert, einer farbigen Pill oder einer Fortschrittsanzeige machen oder gespeicherten Werten freundlichere Wörter geben.
+- **Eine Liste nach mehreren Feldern und einer festen Reihenfolge sortieren.** Eine Liste, ein Board oder ein Raster in einem Genie Tool kann nach bis zu vier Feldern und nach der eigenen Reihenfolge eines Status sortiert öffnen (*läuft*, *Review*, *erledigt*) — dieselbe Reihenfolge in Exporten und wenn ein Agent die Seite liest.
+
+## Updates
+
+- **Genie Agents nutzen keine Genie-Cloud-Datenbank mehr.** **Datenbank**- und **Edge-Function**-Schritte gibt es für Agenten nicht mehr, sodass ein Agent nicht scheitern kann, weil der Workspace keine Cloud hat. Daten laufen über **Workspace-Tabelle**-Schritte, Berechnungen über den neuen **Code**-Schritt. Ein älterer Agent mit einem dieser Schritte lädt weiter, und der Schritt bittet darum, neu gebaut zu werden. Genie-Tool-Seiten bleiben unverändert. Siehe [Was ein Genie Agent ist](/de/workspaces/workflow-apps#was-ein-genie-agent-ist).
+- **Kompakte KPI-Kacheln.** Summary-Karten in einem Genie Tool sind jetzt dichte Kacheln, die sich nach ihrem Platz richten und nie eine Lücke in einer Reihe lassen. Eine Karte kann ihren Teil am Ganzen zeigen (*3 / 6*) und eine andere Tabelle zählen als ihre Nachbarn.
+- **Tools aktualisieren schneller.** Die Seite eines Genie Tools und die Canvas prüfen jetzt etwa alle 3 statt alle 10 Sekunden auf neue Zeilen.
+- **Ein ruhigerer Benachrichtigungs-Posteingang.** Der Posteingang ist jetzt eine Liste kompakter Zeilen mit einem Lesebereich daneben auf breiten Bildschirmen, seine Aktionen sind Icons in der Kopfzeile der Liste, und dein Avatar trägt einen dezenten Punkt statt einer roten Zahl, solange etwas ungelesen ist. Siehe [Benachrichtigungs-Posteingang](/de/account/settings#benachrichtigungs-posteingang).
+- **Ruhigerer Chatverlauf.** Ein Chat, der etwas gebaut hat, beginnt jetzt mit einem kleinen Umriss-Icon in der Farbe seiner Art und nennt *App*, *Agent* oder *Tool* im Tooltip statt in einem Chip; der geöffnete Chat ist mit einer flachen Füllung markiert. Siehe [Seitenleiste](/de/workspaces/overview#seitenleiste).
+- **Ein klareres Canvas-Menü.** Jeder Eintrag im Umschaltmenü der Canvas zeigt sein Icon, ein Typ-Abzeichen — nummeriert, wenn zwei Einträge gleich aussehen — und ein **✕** zum Schließen.
+- **Straffere Dialoge.** Dialoge in der ganzen App haben kompaktere Größen und Abstände.
+- **Lenkende Nachrichten beim Lesen von Chats.** Ein über den [Genie MCP Server](/de/workspaces/mcp-api) oder die API gelesener Chat zeigt eine lenkende Nachricht jetzt als Nachricht ihrer Verfasserin oder ihres Verfassers an ihrer Stelle.
+
+## Fehlerbehebungen
+
+- **Genie AI bleibt bei kurzen Nachrichten in deiner Sprache.** Eine kurze englische Nachricht wie *„continue to test it"* lässt Genie AI nicht mehr in eine andere Sprache wechseln.
+- **Ein kurzer Aussetzer beim KI-Anbieter beendet die Antwort nicht mehr.** Scheitert der KI-Anbieter mitten in einer Antwort mit einem vorübergehenden Fehler, versucht Genie AI es jetzt einmal erneut, statt einen Fehler zu zeigen.
+- **GitHub als Quelle verbinden funktioniert.** Die Anmeldung bei GitHub aus den **Quellen** der Bibliothek startet wieder, und ihr Status wird richtig angezeigt.
+- **Weniger Fehlalarme beim Bauen von Agenten.** Ein Header wie das Beta-Flag eines Anbieters wird nicht mehr für ein Geheimnis gehalten, und ein fehlender Schritt wird einmal gemeldet statt als Kette von Fehlern.
+
+</Update>
+
 <Update label="3. Dezember 2026" description="Wöchentliches Release">
 
 Umfasst, was am 2. Dezember erschienen ist. Agenten können andere Agenten starten, ohne zu warten — aus einem Schritt oder per Schaltfläche eines Tools — und Bilder zeichnen, jede Datei hat einen festen Link, und lange Schritt-Ergebnisse werden gekürzt statt verloren.
