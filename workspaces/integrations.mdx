@@ -126,6 +126,26 @@ An owner or admin can switch a connector between shared and per-member later, fr
 
 **Microsoft 365 also takes personal accounts.** When a member connects Microsoft 365, **Connect** asks whether it is a **Work or school account** or a **Personal Microsoft account** (Outlook.com, Hotmail, a personal OneDrive). A personal account reaches its own mail and OneDrive but not SharePoint sites, so SharePoint search isn't offered for it. Personal accounts only connect on per-member connectors that aren't pinned to a tenant — a shared connector, or one pinned to your organization's directory, accepts work or school accounts only.
 
+## Drafts in Outlook and Gmail
+
+With your own Outlook or Gmail account connected, Genie AI — in chat, or in a [Genie Agent](/workspaces/workflow-apps)'s connected-app step — can save a **draft** in your mailbox: a new message, or a reply threaded onto the original. It never sends. You open the draft in Outlook or Gmail, check it and send it yourself.
+
+- **Text and attachments.** A draft's body is plain text or simple formatting — links, lists, tables. A draft can carry files from your workspace: by default up to 5 files, 10 MB each and 25 MB in total.
+- **Your own account only.** Drafts need a per-member connection; a shared connector offers none.
+- **Reconnect once for Outlook.** If you connected Microsoft 365 before drafts existed, connect again to grant the extra permission — reading keeps working in the meantime. In organizations that require admin approval for app permissions, a Microsoft 365 administrator approves it once.
+
+## Files from your mail and drives
+
+Genie AI can open the files behind a connector's answer, not only name them. Reading a mail lists its attachments, and Genie AI can fetch an attachment from Outlook or Gmail, or a file from OneDrive, SharePoint or Google Drive, and read it — PDFs, Word, Excel, PowerPoint, mail and text, and it looks at scanned pages and pictures itself.
+
+- **Cited like a document.** A mail or file Genie AI used gets a numbered citation and a row under the answer's **Sources**, with what it is — subject, sender and date, or file name and type — and a button that opens it in Outlook, Gmail, OneDrive, SharePoint or Google Drive.
+- **A card you can open.** A fetched attachment shows as a card in the answer with **Preview** and **Download**. The preview is the Library's own, and a PDF opens at the cited passage.
+- **Private to you.** A file from your own account opens only for you. A colleague reading a shared chat sees that it was a source and is told the file isn't theirs to open.
+- **Use it further.** Genie AI can hand a fetched file to a [code run](/workspaces/overview#genie-ai-can-run-code), attach it to a draft or save it to the Library.
+- **Bounded.** By default a file can be up to 25 MB, one answer fetches up to 10 files, and each member up to 60 an hour. Copies are kept for 30 days after they were last used; ask again and Genie AI fetches a fresh one. A workspace whose [guardrails](/workspaces/guardrails) refuse attachments that can't be checked fetches none.
+
+This works in the workspace chat for Outlook, Gmail, OneDrive, SharePoint and Google Drive. Other connectors and [chat channels](/workspaces/chat-channels) give a link instead of a card.
+
 ## Sync your own mailbox
 
 Every member can mirror their **own** Outlook or Gmail mailbox into the knowledge base, so Genie AI can answer from their mail. Open the Library's **Sources** page — your mailbox is under *Copied into the Library* — or add it with **Add a source → Mail**: it has one row per mailbox, each showing its state and the next step — **Connect** your account (an owner or admin has to add the integration first if it isn't there), **Start syncing**, **Pause**, **Resume**, **Try again** after a failed run, or **Stop**. Genie AI can show the same state, and starts, pauses or stops a sync only when you press the card it offers.
