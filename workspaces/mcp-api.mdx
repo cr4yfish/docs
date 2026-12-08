@@ -224,7 +224,8 @@ Material a team wants every build to respect — brand guidelines, tone of voice
 | `search_workspace_documents` | Search inside documents' text (hybrid semantic + keyword) and get back matching passages. A secondary source's hit is marked with its kind and the documents it was built from; `source_type` narrows the search, e.g. to `original` |
 | `read_workspace_document` | Read one document's full text in bounded, pageable slices; a truncated page returns `nextOffset`, where the next page starts. Also returns the file's stable Library `link`. Given the id of a linked source's document from a search hit, it reads that document by page instead (`from_page`, with `nextPage` where the next read starts) |
 | `add_workspace_documents` | File one or more documents (up to 10 per call) for the workspace |
-| `update_workspace_document` | Retitle, re-describe, move a document between folders via `folder`, or rewrite its full text in place via `text` (re-indexed immediately; refused on a document mirrored in from a connected cloud drive — edit it at the source instead). `source_type` (with optional `source_document_ids`) marks it original or secondary |
+| `update_workspace_document` | Retitle, re-describe, move a document between folders via `folder`, or rewrite its full text in place via `text` (re-indexed immediately; refused on a document mirrored in from a connected cloud drive — edit it at the source instead). `source_type` (with optional `source_document_ids`) marks it original or secondary. A move stays inside the document's access area: into a folder of another area, or out of a restricted one to `unfiled`, is refused with nothing changed — a person makes that move in the Library |
+| `move_workspace_documents` | Move up to 100 documents into one folder (or `unfiled`) in one call. Each is moved on its own; the result gives `moved`, `total` and a `failed` list with the reason per document. The same access-area rule applies |
 | `mark_workspace_documents` | Mark up to 100 documents, or a folder's own documents a chunk at a time, as original, AI-compiled or third-party. Needs permission to upload documents; documents you may read but not change are counted and left as they are |
 | `delete_workspace_document` | Permanently delete a document and its search index. Set `also_delete_ontology` to also delete the knowledge-model entities only this document supports (needs the knowledge-model edit permission as well); a very large purge may answer partly done — call again to finish |
 | `reindex_workspace_document` | Repair a document stuck at keyword-only or failed search indexing, or bring it onto the current embedding spec. Safe to call on any document — never changes its text |
@@ -264,7 +265,7 @@ See who can reach an item and why, and what is shared beyond its owner — throu
 
 ### Changes that stay in the app
 
-Anything that could widen who may do or read what is made in the app, not over MCP: an outside client's tool approval is no stand-in for a person pressing the change, because text its model read — a document, an email, a page — could have asked for it. Over MCP you can read all of it and make the narrowing or neutral edits above; the rest — assigning a member's roles, changing what a role grants or its base role, resetting or deleting a role, minting an API key or resuming one, changing its rate limit, granting or revoking knowledge access, deleting an access area, moving a folder between areas, putting people on a team, changing who reads a workspace table, the Set up access flow, saving or removing a record sync — is done in the matching settings page, or by asking Genie AI in the workspace chat, which shows a confirmation card you press. See [Confirmation cards](/workspaces/overview#confirmation-cards).
+Anything that could widen who may do or read what is made in the app, not over MCP: an outside client's tool approval is no stand-in for a person pressing the change, because text its model read — a document, an email, a page — could have asked for it. Over MCP you can read all of it and make the narrowing or neutral edits above; the rest — assigning a member's roles, changing what a role grants or its base role, resetting or deleting a role, minting an API key or resuming one, changing its rate limit, granting or revoking knowledge access, deleting an access area, moving a folder or a document between areas, putting people on a team, changing who reads a workspace table, the Set up access flow, saving or removing a record sync — is done in the matching settings page, or by asking Genie AI in the workspace chat, which shows a confirmation card you press. See [Confirmation cards](/workspaces/overview#confirmation-cards).
 
 ### Workspace tables (read-only)
 
@@ -331,13 +332,16 @@ Create, read, search, and edit real `.xlsx` files — the same tools available t
 
 | Tool | What it does |
 |---|---|
-| `list_workbooks` | List the workspace's Excel workbooks, newest first |
-| `create_workbook` | Create a new workbook — sheets, data, and formulas in one call, calculated immediately |
-| `read_workbook` | An overview of every sheet, or one window of a sheet as a grid, paged for a large one |
-| `find_in_workbook` | Find cells whose value or formula matches, with the matching rows |
-| `edit_workbook` | Apply a batch of edits — set cells, insert/delete rows or columns, sort, merge, format, and more — saved together or not at all |
-| `evaluate_workbook_formula` | Calculate one or more formulas against the workbook's current values, without saving |
+| `list_workspace_workbooks` | List the workspace's Excel workbooks, newest first |
+| `create_workspace_workbook` | Create a new workbook — sheets, data, and formulas in one call, calculated immediately |
+| `import_workspace_workbook` | File an `.xlsx` the workspace already holds — a Genie Agent's Code step output or a trigger's attachment, by its `handle` — as a workbook, byte for byte. With `source_document_id`, an exact copy of a workbook already in the Library, filed beside its source and never out of its access area. MCP has no file upload of its own |
+| `read_workspace_workbook` | An overview of every sheet, or one window of a sheet as a grid, paged for a large one |
+| `find_in_workspace_workbook` | Find cells whose value or formula matches, with the matching rows |
+| `edit_workspace_workbook` | Apply a batch of edits — set cells, insert/delete rows or columns, sort, merge, format, tables, cell notes and more — saved together or not at all |
+| `evaluate_workspace_workbook_formula` | Calculate one or more formulas against the workbook's current values, without saving |
 | `export_workspace_workbook_pdf` | The workbook as a PDF, printed the way Excel prints it: a download link and the page count |
+| `review_workspace_workbook_sheets` | Start a [sheet-by-sheet review](/workspaces/overview#excel-workbooks) of a workbook, optionally with a focus or only some sheets. Answers at once; the review runs in the background |
+| `read_workspace_workbook_review` | Collect a review's result: per sheet whether it was fully reviewed, partly, was empty or failed, its findings, and the cross-sheet verdict. Only the member who started a review can read it |
 
 ### PowerPoint presentations
 
@@ -512,9 +516,11 @@ Send questions to the Genie workspace AI and browse past conversations. Every to
 |---|---|
 | `send_workspace_chat` | Ask a question about your workspace and get an AI response |
 | `create_workspace_chat` | Start or continue a persistent chat thread (saved to chat history) |
-| `list_workspace_chats` | Recent conversations with title and preview. Own conversations by default; pass `scope: "workspace"` to include teammates' |
-| `get_workspace_chat` | Read a conversation's transcript by id, including a teammate's — windowed to the most recent 30 turns by default (up to 100), each turn capped at 2,000 characters. Check `truncated`/`totalMessages` before assuming you have the whole thing. A message its author sent into a running answer to [steer it](/workspaces/overview#steer-genie-while-its-answering) comes back as their own message, in its place, and is counted |
-| `search_workspace_chats` | Search across past messages. Own conversations by default; pass `scope: "workspace"` to include teammates' |
+| `list_workspace_chats` | Recent conversations with title and preview, and whether each is `running` (Genie AI is answering) or `unread` (a new answer you haven't opened). Filter with `status: "unread"` or `status: "running"`. Own conversations by default; pass `scope: "workspace"` to include teammates' |
+| `get_workspace_chat` | Read a conversation's transcript by id, including a teammate's — windowed to the most recent 30 turns by default (up to 100), each turn capped at 2,000 characters. Check `truncated`/`totalMessages` before assuming you have the whole thing. A message its author sent into a running answer to [steer it](/workspaces/overview#steer-genie-while-its-answering) comes back as their own message, in its place, and is counted. Also returns the chat's `running` and `unread` status; pass `mark_read: true` to mark it read for you |
+| `search_workspace_chats` | Search across past messages; each hit carries its chat's status. Own conversations by default; pass `scope: "workspace"` to include teammates' |
+| `get_home_suggestions` | The three use-case suggestions on your [Home](/workspaces/overview#home), which ones you dismissed and which apps each needs |
+| `set_home_suggestion_dismissed` | Hide one of your Home suggestions or bring it back. Yours only — nobody else's Home changes |
 | `search_agent_run_traces` | Fulltext-search the execution trace behind the connected user's own Genie AI conversations — the reasoning, every tool call, and the final answer, not just the visible chat text. Useful for questions like "why did that fail earlier" or "which turn called the deploy tool" |
 | `rename_workspace_chat` | Rename a conversation, and/or set its icon and colour — your own, or one a teammate started and shared with you. A chat you can only read is refused with an error and nothing is changed |
 | `pin_workspace_chat` | Pin or unpin a conversation to the top of the chat history sidebar, ahead of the usual date groups. Works on a chat you can use — your own, or a teammate's shared chat; a chat you can only read is refused with an error |

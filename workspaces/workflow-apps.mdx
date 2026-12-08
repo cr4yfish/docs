@@ -17,9 +17,9 @@ Sixteen kinds of step are available today:
 
 | Step | What it does |
 |---|---|
-| **Workspace table** | Reads or writes rows in one of your workspace's own tables — no Genie Cloud project needed. The same tables a [Genie Tool](/workspaces/genie-tools) can show |
+| **Workspace table** | Reads or writes rows in one of your workspace's own tables — no Genie Cloud project needed. The same tables a [Genie Tool](/workspaces/genie-tools) can show. It can write thousands of rows at once, update-or-add by key fields, walk a table page by page, and group and total over every matching row (count, sum, average, median and more, by up to three fields) — see [Where the data lives](/workspaces/genie-tools#where-the-data-lives) |
 | **HTTP** | Calls an external URL — send a webhook, hit a third-party API. It can also send files kept on table rows as short-lived links — see [Send a row's files](#send-a-rows-files) |
-| **Code** | Runs a short JavaScript or Python program over what earlier steps returned — score, join, rank or reshape rows — in an isolated sandbox with no internet access. See [The Code step](#the-code-step) |
+| **Code** | Runs a short JavaScript or Python program over what earlier steps returned — score, join, rank or reshape rows — in an isolated sandbox with no internet access. It can also read stored files and whole workspace tables, and write tables back. See [The Code step](#the-code-step) |
 | **AI** | Asks Genie's AI to do something as one step in the flow — summarize, draft a message, make a decision |
 | **Connected app** | Calls a tool on one of your workspace's [connected integrations](/workspaces/integrations) — Linear, Notion, Outlook, and more — or on **Genie itself**, always available as a built-in connected app with nothing to set up |
 | **Notification** | Pushes a notification into the Genie app, to whoever ran the agent, to the agent's owner, or to the owner and the agent's [followers](#get-an-agents-notifications). Its output includes the title and message it sent, so an agent whose whole job is the notification can return what it said |
@@ -30,7 +30,7 @@ Sixteen kinds of step are available today:
 | **Genie Tool** | Uses one page of a [Genie Tool](/workspaces/genie-tools) in your workspace — opens it, presses a button or submits its form, or reads a grid — and returns what it showed or did. It runs as the person who started the agent, so it only reaches tools and data they may use. On an agent that runs as one member, a Genie Tool step started by someone else is refused |
 | **Another agent** | Calls a Genie Agent you've already built, so you can compose smaller flows into bigger ones. It waits for the agent's answer, or starts it in the background and moves on — see [Start an agent without waiting](#start-an-agent-without-waiting) |
 | **If / else** | Branches the flow — test earlier results with AND / OR / NOT, then run different steps depending on whether they hold. See [Branching](#branching) |
-| **Knowledge** | Searches, lists, reads, files, updates, or deletes documents in your workspace's [knowledge base](/workspaces/overview#knowledge-base) |
+| **Knowledge** | Searches, lists, reads, files, updates, or deletes documents in your workspace's [knowledge base](/workspaces/overview#knowledge-base). A list can walk a folder a page at a time (up to 50 documents a page), include its sub-folders and keep only file names that match a pattern such as `*.xlsx` |
 | **Ontology** | Searches, reads, or changes your workspace's [knowledge model](/workspaces/overview#knowledge-model) — entities, relationships, and classes |
 | **Loop** | Repeats a set of steps over a list, a fixed number of times, or while a condition holds. See [Looping](#looping) |
 | **Variable** | Keeps a named value — a running total, a counter — across a loop's passes. See [Looping](#looping) |
@@ -126,12 +126,15 @@ A **Code** step runs a short program over what earlier steps returned. Add **Cod
 
 - **Wire steps in.** Connecting an earlier step to a Code step adds that step's output to its input, named after the step. Numbers stay numbers and long ids keep every digit.
 - **Use the result anywhere.** The step returns `result` — which can be rows a **Workspace table** step writes back, or a Genie Tool shows — plus `stdout`, `stderr` and whether the run went well.
-- **No internet, no tools.** The program only sees its input. Python can use pandas and numpy.
-- **Test it.** **Test this step** runs the program once on example values in a real sandbox and shows what it read beside what it returned.
-- **Bounded.** A program gets 60 seconds by default, and its result must fit into one step's output (about 20,000 characters) — return a summary, the top rows or the ids, or split the work over a loop. A result that doesn't fit fails the step instead of arriving cut.
+- **No internet, no tools.** The program only sees its input and the files and tables you name for it. Python can use pandas and numpy.
+- **Read stored files.** The **Files** field names files for the program: a workbook or document from the Library, a mail trigger's attachments, an earlier Code step's output, the documents a **Knowledge** list returned, or a whole Library folder — optionally with a file-name pattern (`*.xlsx`, `*.pdf`), its sub-folders and a sort order. The program reads them as `INPUT_FILES`. By default a step takes up to 20 files of 100 MB each. Files are checked as the person the run acts for, so a step never reads a document that person couldn't open. Files a folder held but the step couldn't take are named in its result, with the reason.
+- **Return spreadsheets.** Every `.xlsx` the program writes to `/tmp/outputs/` is stored and returned with the step (up to 5 files of 10 MB each by default). A **Connected app** step on Genie itself can file one as a workbook in the Library.
+- **Whole tables in, whole tables out.** Under **Tables it reads**, name up to 5 workspace tables — all rows or only those matching a filter, all fields or only some — and the program gets them whole, up to 1,000,000 rows per step by default, instead of a page at a time. Under **Tables it writes**, it can append rows, replace a table's rows (or only the rows matching a filter, such as one month), or update the rows whose key fields match and add the rest. A replace keeps the old rows until every new row is in, so nobody reads a half-filled table. A table too large for the step fails it; the program never runs on part of a table.
+- **Test it.** **Test this step** runs the program once on example values in a real sandbox and shows what it read beside what it returned. A test reads tables for real but never writes: it reports what it would have written.
+- **Bounded.** A program gets 60 seconds by default, and its result must fit into one step's output (about 20,000 characters) — return a summary, the top rows or the ids, write the rows straight into a table, or split the work over a loop. A result that doesn't fit fails the step instead of arriving cut.
 - **Agents only.** A Genie Tool page can't run a Code step: compute in an agent and write the answer into a table the page reads.
 
-A Code step's computing time counts towards the run's spend, like any paid step.
+A Code step's computing time counts towards the run's spend, like any paid step, and so does loading its files.
 
 ## Start an agent without waiting
 
@@ -209,6 +212,10 @@ The **Genie Agents** page lists every agent in your workspace — as cards or as
 
 **Change what an agent takes and returns, in place.** Ask Genie AI to make a required input field optional, add a field or change what the agent returns, and it updates the agent's input and output in place. The agent keeps its name, triggers and webhook URLs, so every service that calls it keeps working. The change applies from the next run, and Genie AI tells you which active schedules or manual triggers no longer fit the new input. To undo, ask Genie AI to put the previous version back — it receives it with every change.
 
+**Start an agent with a Library folder.** An agent's input can include a folder of the [Library](/workspaces/overview#knowledge-base). **Run now** on the agents list then opens a dialog with a folder picker and waits until you chose one; the editor's test run asks the same way, and Genie AI or the API pass the folder's path (`Reporting/2024`). A **Knowledge** step can list or file into that folder, and a **Code** step can read its files. The folder is opened as the person the run acts for. A run started by a webhook or by mail can't take a folder input.
+
+**See and clear an agent's queue.** Ask Genie AI what an agent is doing and it shows the run in progress — when it started and when it last moved — how many runs wait, and the oldest of them. With Edit access you can have it remove waiting runs (chosen ones or all) or stop the run in progress, after which the next waiting run starts. You can always stop a run you started yourself. Removed runs stay in the history, marked as removed from the queue.
+
 ### Get an agent's notifications
 
 You don't need edit access to someone else's agent to hear from it. Anyone who can view an agent can switch on **Notify me** in its settings, under **Notifications**, or ask Genie AI to follow it for you.
@@ -225,6 +232,9 @@ An agent doesn't only run when you ask it to in chat. You can set it up to start
 
 - **On a schedule** — the same idea as [scheduled jobs](/cloud/scheduling): "run this every night at 2am."
 - **On an incoming webhook** — give an external service (like a form tool or a payment provider) a URL to call, and the agent runs when a request arrives.
+- **When mail arrives** — start for each new message in your Outlook mailbox that matches a filter. See [Start an agent when mail arrives](#start-an-agent-when-mail-arrives).
+- **When a file arrives in a folder** — start for each new file in a Library folder. See [Start an agent when a file arrives](#start-an-agent-when-a-file-arrives).
+- **On a stage change** — start when a record moves in your knowledge model. See [Start an agent from the knowledge model](#start-an-agent-from-the-knowledge-model).
 - **Manually** — run it yourself, or have Genie AI run it, on demand.
 
 An agent can hold more than one trigger at once — nightly *and* reachable by webhook, for example.
@@ -264,6 +274,28 @@ A trigger holds one credential at a time: setting either one replaces the other,
 
 An agent can also start when something moves in your [knowledge model](/workspaces/overview#knowledge-model): when an entity changes stage in a class's process. In the Start panel choose **On a stage change**, then a class, and watch every move, one move, or a stay of a number of days in a stage. Each run is handed the record that moved, so its steps can use it — for example to draft an email about a contract that just reached *Signed*. You can change what a trigger watches in place, and ask Genie AI to set it up. On the process view, press **Create a Genie Agent** on a move to build one that already starts on it.
 
+### Start an agent when mail arrives
+
+Choose **When mail arrives** in the Start panel, or ask Genie AI, and the agent starts once for each new message in your own Outlook mailbox that matches your filter. It needs your [Outlook connection](/workspaces/integrations#sync-your-own-mailbox).
+
+- **The filter.** Give at least one condition; all of them must match: a sender (`billing@acme.com`) or a whole domain (`@acme.com`), text the subject contains, *has an attachment*, or an attachment name pattern (`report-*.xlsx`). You can also accept only senders whose domain passed the mail server's authenticity check.
+- **What the run gets.** The message's envelope — subject, sender, when it arrived, a link to it and its list of attachments — never the body text. If the filter names attachments, the run also gets the matching `.xlsx` files themselves, for a **Code** step to read, and a short history of earlier deliveries (the last 5 by default), so a step can compare this month's report with last month's. By default up to 5 attachments of 25 MB each are taken per message, 50 MB in total; a file that was skipped says why, and never stops the run.
+- **Your mailbox, your trigger.** The trigger always reads the mailbox of the person who made it. Only that person changes its filter or switches it back on, and only in person — not through an API key, the MCP server or [Auto](/workspaces/auto). Anyone with Edit access can switch it off. An agent set to run as another member can't hold a mail trigger.
+- **Private by default.** A mail-started run and the attachments it received belong to your personal area: its input, output and steps show only to people who may read that area, and files computed from the attachments stay there too.
+- **Only new mail.** Mail that arrived before you made the trigger, switched it back on or changed its filter never starts a run. Neither does mail you sent, drafts, or anything in Junk or Deleted Items.
+- **Bounded.** By default a trigger starts up to 200 runs in any 24 hours; further matching mail in that time is passed over, and the trigger says so on its Start card. A message that fails three times is skipped and you get a notification.
+
+### Start an agent when a file arrives
+
+Choose **When a file arrives in a folder** in the Start panel and pick a Library folder — or the whole Library — and the agent starts once for each new file filed there. You can include sub-folders and keep only file names that match a pattern (`report-*.xlsx`).
+
+- **Every way in counts.** An upload, a synced drive or folder, filed mail, an agent's **Knowledge** step, or a file moved in from outside the watched folder.
+- **What doesn't start a run.** A file changed in place, a duplicate the Library already holds, a move inside the watched folder, a whole folder moved in, files filed before the trigger existed or while it was off, a file this agent's own run filed, and a file the trigger's maker can't read.
+- **What the run gets.** The document's id, title, file name and folder — not its text. A **Knowledge** step reads the text, and a **Code** step can open a spreadsheet's file.
+- **Whose run it is.** The run acts as the person who made the trigger, who needs read access to the folder. Only they change what it watches or switch it back on; anyone with Edit access can switch it off.
+- **Timing.** A file usually starts its run within about 15 minutes of being readable. While an agent is paused the trigger keeps its place, and files filed meanwhile start their runs when you resume.
+- **Nothing is dropped.** By default a trigger starts up to 2,000 runs in any 24 hours. Files past that wait and start later, so a folder that receives thousands of files at once is worked through over the following days.
+
 ### Editing triggers from the canvas
 
 The editor's **Start** card names every real way the agent starts — its schedule as a plain sentence ("Every day at 02:00", "When something calls in", or "No schedule — this agent only runs when you press play"), plus when it fires next. Select it to open the **Start** panel, where you can add a trigger, retime or switch off an existing one, or remove it — no need to describe the change to Genie AI, though you still can. A schedule is built entirely from a cadence, a time, and day toggles rather than typed as a cron expression; anything the picker can't express opens under **Advanced** on its raw schedule instead of being silently rewritten.
@@ -283,10 +315,11 @@ An AI step draws credits the same way sending a message in chat does. Steps that
 ## Limits
 
 - Up to **25 steps** per agent.
-- A Loop step runs a bounded number of iterations and a run has a bounded total number of steps, so a loop always finishes rather than running away.
+- A Loop step runs a bounded number of iterations (at most 200 passes) and a run has a bounded total number of steps, so a loop always finishes rather than running away.
+- A run that makes no progress for **60 minutes** (by default) is stopped automatically and marked as failed, with the reason. The agent's next waiting run then starts, so a run that hangs no longer blocks an agent that runs one at a time.
 - A scheduled agent is checked for its next run at least every 10 minutes, so schedules finer than that aren't meaningful — Genie won't accept one.
 - Agents can call agents that call agents, up to 5 levels deep. An agent can never end up inside its own call, directly or through others — Genie refuses to save such a loop, and the agent picker greys out agents that already call this one.
-- Starting agents in the background is limited, by default: up to **50 starts per run**, and in any 24 hours up to **200 starts per person from one tool** and **1,000 starts of one agent** from tools, and as many again from other runs. A run started by a run counts one level deeper, and a chain of such starts stops at **3 levels**. An agent that runs one at a time holds at most **25 waiting runs**; past that a start is refused rather than queued.
+- Starting agents in the background is limited, by default: up to **50 starts per run**, and in any 24 hours up to **200 starts per person from one tool** and **1,000 starts of one agent** from tools, and as many again from other runs. A run started by a run counts one level deeper, and a chain of such starts stops at **3 levels**. An agent that runs one at a time holds up to **500 waiting runs** by default; past that a start is refused rather than queued, while mail, folder and stage-change triggers hold their new items until there is room. When a run finishes, the next waiting run starts right away, oldest first.
 - Each step hands on at most about **20,000 characters**. A longer result — a long transcript, a big API response — is cut at its end and marked as partial, so a later step or condition can tell. An **HTTP** step always keeps its status code. A document filed from a cut result ends with a note saying it is incomplete, and a **Connected app** step that needs a field lost in the cut fails instead of running without it.
 
 ## Related pages

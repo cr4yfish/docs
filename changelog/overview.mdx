@@ -4,6 +4,67 @@ description: "Weekly product updates for Genie — new features, improvements, a
 mode: "center"
 ---
 
+<Update label="December 8, 2026" description="Weekly release">
+
+Covers what shipped December 4 to 7. Genie AI splits big questions into sub-chats, agents start on mail and on new files, workbooks keep their tables and get reviewed sheet by sheet, and you can build the knowledge model by hand.
+
+## New features
+
+- **Sub-chats.** For a question with several parts — *"compare the three supplier offers"* — Genie AI briefs a sub-chat per part, lets them work side by side and gives you one answer. Each shows as a pill in the chat that you can open; a decision a sub-chat needs comes to you in the main chat. A sub-chat is private to whoever's message started it. See [Genie AI splits big questions into sub-chats](/workspaces/overview#genie-ai-splits-big-questions-into-sub-chats).
+- **Start an agent when mail arrives.** A Genie Agent can start for each new message in your Outlook mailbox that matches a filter — sender, subject, attachment — and receives matching `.xlsx` attachments to work on. The run and its files stay in your personal area. See [Start an agent when mail arrives](/workspaces/workflow-apps#start-an-agent-when-mail-arrives).
+- **Start an agent when a file arrives.** An agent can start for each new file filed in a Library folder, however it got there — upload, sync, mail or another agent. See [Start an agent when a file arrives](/workspaces/workflow-apps#start-an-agent-when-a-file-arrives).
+- **Code steps read files and whole tables.** A Code step can read stored files — a workbook, a mail attachment, a whole Library folder — load whole workspace tables of up to 1,000,000 rows, write tables back and return spreadsheets. See [The Code step](/workspaces/workflow-apps#the-code-step).
+- **A folder as an agent's input.** An agent can take a Library folder as input; **Run now** asks for it with a folder picker. See [Managing an agent](/workspaces/workflow-apps#managing-an-agent).
+- **Manage an agent's queue from the chat.** Ask Genie AI what an agent is doing, and have it remove waiting runs or stop the one in progress.
+- **Review a workbook sheet by sheet.** Ask Genie AI to check a large workbook and it reviews every sheet on its own, checks that the sheets agree and says exactly which sheets it covered. A long review finishes in the background and Genie AI reports back by itself. See [Excel workbooks](/workspaces/overview#excel-workbooks).
+- **Cell notes in workbooks.** Genie AI writes real Excel notes on cells — and keeps the ones in a file you upload.
+- **Copy a workbook.** When an edit would lose a chart or a pivot table, Genie AI offers to change an exact copy and leave your file untouched.
+- **Code runs on Library files.** Genie AI can hand a program a Library document's file or a whole folder — a year of bank statements, say — and whole workspace tables. See [Genie AI can run code](/workspaces/overview#genie-ai-can-run-code).
+- **Mail and older Office files in chat.** A workspace chat now takes `.eml`, `.msg`, `.mbox` and other mail files, and `.doc`, `.xls` and `.ppt`.
+- **An upload area in the chat.** When Genie AI needs files from you, it shows a card to drop them on. See [Interactive answers](/workspaces/overview#interactive-answers).
+- **Files from your mail and drives.** Genie AI opens mail attachments and files from OneDrive, SharePoint and Google Drive, cites them as sources and shows them as cards you can preview. See [Files from your mail and drives](/workspaces/integrations#files-from-your-mail-and-drives).
+- **Drafts in Outlook.** Genie AI can save a draft or a threaded reply in your Outlook mailbox; you send it. Gmail drafts now take attachments and simple formatting. See [Drafts in Outlook and Gmail](/workspaces/integrations#drafts-in-outlook-and-gmail).
+- **See what a chat is doing.** The chat history marks a chat that is answering, has a new response or failed. See [Sidebar](/workspaces/overview#sidebar).
+- **A knowledge card on Home.** Under the prompt box, *Your company as one knowledge base* shows three things Genie can do with your everyday apps and takes you to connecting them. See [Home](/workspaces/overview#home).
+- **Build the knowledge model by hand.** Add properties, kinds of link and entities right where they are shown, connect two entities and end a connection on a day, and delete a class or a kind of link that nothing depends on. See [Knowledge model](/workspaces/overview#knowledge-model).
+- **Select several files.** Select documents in the Library with the mouse, the keyboard or a long press, then move, download or delete them together. Every row has a right-click menu. See [Knowledge base](/workspaces/overview#knowledge-base).
+- **Genie AI moves and deletes many documents.** Up to 100 documents in one move, and several deletions on one confirmation card.
+- **Update-or-add, counts and colour in Genie Tools.** Writes can update rows by key fields instead of doubling them, a list can count the rows that point at each of its rows, and rows can carry a stripe in their status's colour. A tool can have its own theme and accent colour. See [Genie Tools](/workspaces/genie-tools).
+
+## Updates
+
+- **Home is the greeting and the prompt box.** The *Jump back in*, *For you* and *Recently used* sections are gone from Home.
+- **Workbooks keep their tables.** Editing an uploaded workbook now keeps Excel tables — style, calculated columns, totals row — and whole-row and whole-column formats. Genie AI can create, resize and restyle tables.
+- **Honest workbook answers.** A note under an answer says how many sheets Genie AI actually read when it wasn't all of them.
+- **Readable workbook edits.** Columns Genie AI writes into are widened to fit, sheets it adds are marked with a sparkle, and long text on the canvas runs into empty neighbouring cells as in Excel.
+- **Bigger tables.** A workspace table holds 1,000,000 rows by default (was 500,000), and one write changes up to 10,000 rows (was 100). An update or delete now reaches every matching row.
+- **Agents wait in a longer, faster queue.** An agent that runs one at a time holds up to 500 waiting runs by default (was 25), and the next run starts the moment one finishes instead of at the next 10-minute check. See [Limits](/workspaces/workflow-apps#limits).
+- **More files per code run.** A code run takes 20 files by default (was 5), so one message's attachments fit in one run.
+- **The canvas follows changes, not reads.** A tab opens or comes forward when Genie AI changes something; a turn that only looks never moves the canvas.
+- **Attachments as cards.** Staged files sit in a tray inside the message box, and a sent message's attachments show as one grid with **+N more**. See [Attachments carry into your build](/workspaces/overview#attachments-carry-into-your-build).
+- **Steering messages carry ticks.** A steering message shows a clock, one tick or two blue ticks instead of a caption.
+- **Chat history names the kind again.** A chat that built something leads with a small **App**, **Agent** or **Tool** badge; press it to list everything the chat is connected to.
+- **Library overview in four cards.** Sources, Grounded Ontology (formerly *Grounded Knowledge*), Grounded API/MCP (formerly *Destinations*) and Files.
+- **Ontology operations.** The knowledge model's reading page has four tabs — Review, Activity, Problems and Upkeep.
+- **One question at a time.** Every dialog of the knowledge model and of drafts now asks one thing per step.
+- **Calmer settings.** Settings pages have one title size, a back link at the top left and fields as rows. Lists such as Secrets and API keys open an item as its own page, and People and Teams are grouped tables. See [People](/workspaces/members#people).
+- **Save conflicts show what changed.** When a tool edit is refused because someone saved first, the chat shows the versions saved since and their differences.
+- **Chat status over MCP.** `list_workspace_chats` and `get_workspace_chat` return whether a chat is running or unread. New tools: `move_workspace_documents`, `import_workspace_workbook`, the workbook review tools and Home suggestions. See [Genie MCP Server](/workspaces/mcp-api).
+
+## Fixes
+
+- **A hung run no longer blocks an agent.** A run with no progress for 60 minutes is stopped automatically, and the next waiting run starts.
+- **A refused action fails its step.** When Outlook, Gmail or Google Drive refuses an agent's action, the step now fails with the reason instead of counting as done. A run is refused up front when your connection lacks a permission a step needs.
+- **Moves keep a document's access area.** Genie AI, the MCP server and agents no longer move a document into or out of an access area; that move is made by a person in the Library.
+- **Choices you can actually take.** The options on a card are now things Genie AI can carry out.
+- **A failed dictation keeps its recording.** When a transcript doesn't fully arrive, the recording is attached to your message and transcribed again.
+- **Open original for synced Outlook mail** opens the message, also after it moved to another folder.
+- **Same-named attachments** are treated as separate files when Genie AI files them or reads them in code.
+- **Signing in from a chat card** brings you back to the chat.
+- **Scrolling sideways over the canvas** no longer scrolls the chat.
+
+</Update>
+
 <Update label="December 4, 2026" description="Weekly release">
 
 Covers what shipped December 3. Steer Genie AI while it answers, a Code step for Genie Agents, webhooks from GitHub and other HMAC-signing services, and new ways for Genie Tools to show numbers.
@@ -134,7 +195,7 @@ Covers what shipped November 27. A personal area is now its member's alone, memb
 
 ## Updates
 
-- **Recently used on Home, quieter.** Each item shows its type as a small icon, times read as you'd say them (*This morning*, *Yesterday evening*), the **Ask** button is gone, and there is no large card when the first item has nothing to show. See [Home](/workspaces/overview#home-jump-back-in-and-for-you).
+- **Recently used on Home, quieter.** Each item shows its type as a small icon, times read as you'd say them (*This morning*, *Yesterday evening*), the **Ask** button is gone, and there is no large card when the first item has nothing to show. See [Home](/workspaces/overview#home).
 - **Workspace channels stay in their workspace.** On a workspace's own Slack, Teams or number, a member's linked account only says who they are — a link to another workspace is ignored there. See [Who a message runs as](/workspaces/chat-channels#who-a-message-runs-as).
 - **Create, then link, in one press.** A Genie Tool's form or button can run several writes in a row, such as creating an entity and linking it. See [Forms behind a button](/workspaces/genie-tools#forms-behind-a-button-and-record-sheets).
 - **MCP trace tools say when content was withheld.** A trace of a turn that read a personal area you can't read carries a `contentWithheld` note. See [MCP API](/workspaces/mcp-api#workspace-tracing).
@@ -196,7 +257,7 @@ Covers what shipped November 25. Systems can be linked without copying their dat
 - **One access list per app.** The workspace-wide switch for app access and the per-project member list are replaced by each app's Sharing page. An app that has never been shared keeps the access it had.
 - **Knowledge belongs to the workspace.** Projects no longer have knowledge documents of their own: a document filed under one project is now a workspace document, and the only fence is its folder's access area. See [Knowledge base](/workspaces/overview#knowledge-base).
 - **The setup guide does everything in the chat.** No step sends you to a settings page any more: sign-ins, the folder sync, invitations, the access setup and this device's push notifications are cards in the conversation, and Genie AI explains each step before it asks. See [The setup guide](/workspaces/setup-guide#the-steps).
-- **Home stays out of the setup's way.** While the guide still asks you for something, Home shows only **Recently used**, and the sidebar's **Onboarding** row carries a softly blinking dot instead of a count. See [Home](/workspaces/overview#home-jump-back-in-and-for-you).
+- **Home stays out of the setup's way.** While the guide still asks you for something, Home shows only **Recently used**, and the sidebar's **Onboarding** row carries a softly blinking dot instead of a count. See [Home](/workspaces/overview#home).
 - **Sources as tiles.** The Library's Sources page shows what is connected in the same groups and tiles as **Add a source**, each with its state in words and what needs attention first; **Add a source** marks what is already connected. See [Where integrations live](/workspaces/integrations#where-integrations-live).
 - **A bigger entity map.** It draws 500 entities by default, loads larger maps in parts, and says on the canvas when it shows only part of what there is. The class map shows its progress while it loads. See [Knowledge model](/workspaces/overview#knowledge-model).
 - **A tip the first time you attach.** A short dialog explains that attachments are for one chat and that material to keep belongs on the Data page.
@@ -274,7 +335,7 @@ Covers what shipped November 23. Genie Tools follow their data live, agents acce
 - **Reading is on for new workspaces, and paid by the workspace.** New workspaces read documents into the knowledge model by default. Automatic reading runs on a paid workspace's credits only — it never spends a member's own credits, and a workspace without a paid plan reads nothing until it has one. Work you press for yourself may still use your own credits. See [Knowledge model](/workspaces/overview#knowledge-model).
 - **A simpler setup guide.** The guide is one screen high with no header: the steps are a slim rail of dots that opens over the step, and the bar at the bottom gains **Finish later**. The ontology step shows where reading stands in one line instead of a switch. See [Moving through it](/workspaces/setup-guide#moving-through-it).
 - **See what Genie AI is changing in a tool.** While an edit streams in, the blocks being changed are outlined on the live tool with a *Genie AI* flag, instead of a strip at the bottom of the canvas. See [Genie Tools](/workspaces/genie-tools#building-one).
-- **Examples for an empty workspace.** Home's examples in a workspace with nothing in it yet are **Work with my data**, **Just chat** and **Build a tool or agent**. See [Home](/workspaces/overview#home-jump-back-in-and-for-you).
+- **Examples for an empty workspace.** Home's examples in a workspace with nothing in it yet are **Work with my data**, **Just chat** and **Build a tool or agent**. See [Home](/workspaces/overview#home).
 - **A notification step reports what it said.** Its output now includes the title and message it sent, so an agent built around a notification returns the text instead of a count. See [Genie Agents](/workspaces/workflow-apps).
 - **Workspace allowance over MCP.** `list_user_workspaces` returns `canCreateWorkspace`, and `create_workspace` creates the workspace and your membership together or not at all. See [MCP API](/workspaces/mcp-api#workspace-management).
 
@@ -326,8 +387,8 @@ Covers what shipped November 21. Home gets a new shape, Governance becomes a ste
 
 ## New features
 
-- **Home: Jump back in and For you.** Home now shows your favorites and recent items — apps, agents, tools, documents and chats — led by one large card that shows the item as it really is, then suggestions from Auto, setup and Genie AI, each ending in what it does. See [Home](/workspaces/overview#home-jump-back-in-and-for-you).
-- **A first visit that helps.** Until you have opened anything, Home shows **First steps** from the setup guide and **Try asking** questions — your team's first questions lead. See [First visit](/workspaces/overview#home-jump-back-in-and-for-you).
+- **Home: Jump back in and For you.** Home now shows your favorites and recent items — apps, agents, tools, documents and chats — led by one large card that shows the item as it really is, then suggestions from Auto, setup and Genie AI, each ending in what it does. See [Home](/workspaces/overview#home).
+- **A first visit that helps.** Until you have opened anything, Home shows **First steps** from the setup guide and **Try asking** questions — your team's first questions lead. See [First visit](/workspaces/overview#home).
 - **Workspace budgets.** **Governance → Budgets** sets spend limits for the whole workspace, each member and any one run. They can only lower the platform's limits. See [Budgets](/workspaces/governance#budgets).
 - **Compliance rules for agents and tools.** A rule now says whether it checks Genie Agents, Genie Tools, Genie Apps or any mix of them, and agents and tools are judged by how they are set up. Private builds are checked too. See [Compliance rules](/workspaces/governance#compliance-rules).
 - **Select words to look them up.** Select words anywhere in a workspace — an answer, a document, a table cell — to see what the knowledge model knows about the names in them. See [Select words to look them up](/workspaces/overview#knowledge-model).

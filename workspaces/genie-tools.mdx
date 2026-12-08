@@ -78,7 +78,11 @@ A **Form** can also have a **photo field** that takes a picture, and an AI step 
 
 **Share bar.** A **share** chart draws how one field splits — issues by status, say — as one segmented bar with the total and a legend that writes every part's number, in the height of two lines. Each part wears the colour its value has everywhere else in the tool, so *done* is the same green in the bar as in the list beside it. Name the parts and their order, or show the biggest few with the rest as *Other*; it can sum an amount instead of counting rows, and it follows a filter chip like every chart. No part is ever dropped, so the total always adds up.
 
-**Fields written by their kind.** A **List**'s fields and a record's **Details** show each value by what the field holds, with nothing to set up: a date or time in your language and zone, a yes/no as *Yes* or *No*, a number with your decimal mark. Where the values can't tell, ask Genie AI to say what a field is — a number with a unit, a percentage, a currency amount, a date, a yes/no, a pill in a colour, or a progress meter against a maximum — or to give stored values friendlier words (*false* → *Active*). A list can also write its fields as one compact line (*20 seats · 58 % quota*). A value that doesn't match its type is shown as it is, never as a guessed number, and the list's search finds an item by the words it shows.
+**Fields written by their kind.** A **List**'s fields and a record's **Details** show each value by what the field holds, with nothing to set up: a date or time in your language and zone, a yes/no as *Yes* or *No*, a number with your decimal mark. Where the values can't tell, ask Genie AI to say what a field is — a number with a unit, a percentage, a currency amount, a date, a yes/no, a pill in a colour, or a progress meter against a maximum — a fixed one, or another field of the same record, which reads *3 / 4* — or to give stored values friendlier words (*false* → *Active*). A list can also write its fields as one compact line (*20 seats · 58 % quota*). A value that doesn't match its type is shown as it is, never as a guessed number, and the list's search finds an item by the words it shows.
+
+**Count what points at a row.** A list can show, for each row, how many rows of another table point at it — the issues *In progress* per runner, say — with an optional filter on what is counted. A row nothing points at shows 0, and rows you may not read aren't counted. A list shows up to four such counts. Because they are worked out on the spot, a list can't be sorted or filtered by them.
+
+**Colour rows by a field.** A table, a list, an inbox, a grid or cards can mark each row with a thin stripe in its value's colour — one colour per status, say — with a legend above the rows that names each colour. You can ask for specific colours per value; a row without a value has no stripe.
 
 **The order a list opens in.** A list, board or grid can open sorted by up to four fields — the first decides, the next breaks ties — and by a fixed order of values, such as a status's workflow (*running*, then *review*, then *done*) instead of the alphabet. The order holds everywhere the rows go: in the list, on a board, across a grid's pages, in an export and when an agent reads the page. Clicking a column heading still sorts first, with the list's order breaking ties.
 
@@ -136,7 +140,7 @@ A form or button can end by starting a [Genie Agent](/workspaces/workflow-apps#s
 
 ## A tool from a class of your knowledge
 
-A [knowledge model](/workspaces/overview#knowledge-model) class can become a tool without anyone describing it. Choose **Open as tool** on a class in the Ontology's classes panel and Genie builds a list page — a paged grid of the class's entities — plus a record page for each one: its card, its process when the class has one, and an edit form. Or choose **Build with Genie AI** and ask Genie AI to shape it further. A form on such a page can ask for its fields automatically: one field per property of the class, typed the way the class defines it, so a property you add later is in the form on its next load. Everything runs as you — what you can't read or edit in the knowledge model, the tool can't either.
+A [knowledge model](/workspaces/overview#knowledge-model) class can become a tool without anyone describing it. Choose **Open as tool** on a class in the Ontology's classes panel and Genie builds a list page — a paged grid of the class's entities — plus a record page for each one: its card, its process when the class has one, and an edit form. If you may edit the knowledge model, you can also edit right on the page: the grid ends in a row that adds an entity when you type a name and press Enter, each row's **⋯** renames it (or deletes it, if you manage the model), and an entity's name, description and values are pressed to edit. A linked source's records and a view of a past day stay read-only. Or choose **Build with Genie AI** and ask Genie AI to shape it further. A form on such a page can ask for its fields automatically: one field per property of the class, typed the way the class defines it, so a property you add later is in the form on its next load. Everything runs as you — what you can't read or edit in the knowledge model, the tool can't either.
 
 When Genie AI presses one of a tool's actions from the chat, the result is a card naming the action, the tool, the values sent, and the tool's answer, with a link to the page. A tool can also have an **import** block that reads one spreadsheet (Excel, Numbers, CSV, or TSV) into a class of your knowledge: you pick the file, map its columns to the class's properties, and Genie creates or updates one entity per row.
 
@@ -160,6 +164,12 @@ A page can also run as a **form**: instead of one long form block, it's drawn on
 
 A Genie Tool's data lives in your workspace's own tables — a schemaless place to keep records that doesn't require a Genie App or a Genie Cloud database at all. Ask Genie AI for "a tool with a table of leads" and it creates the table the first time something is written to it; there's no schema to design up front, and adding a new field later is just as conversational as asking for the tool itself.
 
+**Large writes in one go.** Genie AI and a Genie Agent's table step can write thousands of rows at once — up to 10,000 per call by default — so a spreadsheet you paste or attach lands whole. An update or a delete reaches every matching row, not only the first hundred. A very large write that runs out of time says how far it got and carries on from there without writing a row twice; more rows than one call may carry are refused, never cut.
+
+**Update or add (upsert).** A write can name **key fields**: a row whose key fields match an existing row updates it, and the rest are added. Re-import a month and its rows are replaced instead of doubled.
+
+**Group and total.** Sums, averages, counts, medians and more can be grouped by up to three fields and are worked out over every matching row, a page of groups at a time.
+
 These same workspace tables are also available as a step inside a [Genie Agent](/workspaces/workflow-apps) — so an agent can gather leads overnight and insert them, and a Genie Tool can list them the next morning, both reading and writing the exact same rows.
 
 ### Files on a row
@@ -170,7 +180,9 @@ A table can also **link to another table's rows** — a task pointing at its pro
 
 **Who reads a table.** A table is read by every member, by the people who may use one Genie Tool (View reads, Use also writes), or by the people who see a class's records — then a restricted property becomes a hidden column. A table a tool creates follows that tool from its first row; older tables stay open to every member. Change it from the tool's settings → **Data** (*Tables this tool keeps*) or from the table itself: the **Who reads "&lt;table&gt;"?** dialog shows how many people read it now and after, and warns when a change widens access. Choosing another tool or a class is done by asking Genie AI, through a confirmation card. Only people with Full access on both what the table follows now and what it will follow can change it. Linked tables must follow the same thing; **Remove this table's links…** clears the conflict. A table whose tool or class was deleted can't be read by anyone until an admin picks again.
 
-Big tools stay fast to change: Genie AI edits just the pages and blocks you asked about instead of rewriting the whole tool, and refuses an edit that would overwrite a change someone else saved in the meantime.
+Big tools stay fast to change: Genie AI edits just the pages and blocks you asked about instead of rewriting the whole tool, and refuses an edit that would overwrite a change someone else saved in the meantime. The chat then shows a pill — *Not saved · version 8 landed first* — and its dialog lists the versions saved since, which pages were added, removed or changed, and the differences line by line. Nothing is merged for you.
+
+**A look of its own.** Ask Genie AI to give a tool its own look: always dark or always light, whatever your own setting, and one of eight accent colours — sky, violet, emerald, amber, pink, teal, orange or slate — for its buttons, links and highlighted numbers. A single page can differ from the rest of the tool. Only the tool's own surface changes; the app around it keeps your theme.
 
 <Note>
 A Genie Tool always runs using **your own** access — opening one, or having someone else open it, never hands out anyone else's data or credentials. If a tool reads from one of your connected integrations, it does so with your own connection, exactly as if you'd asked Genie AI for that information directly.
@@ -185,9 +197,9 @@ A Genie Tool always runs using **your own** access — opening one, or having so
 | Fields per form | 20 |
 | Columns per table block | 30 |
 | Rows returned per read | 200 |
-| Rows changed per write | 100 |
+| Rows changed per write | 10,000 by default |
 | Workspace tables per workspace | 100 |
-| Rows per workspace table | 500,000 |
+| Rows per workspace table | 1,000,000 by default |
 
 <Tip>
 Ask Genie AI things like *"list our Genie Tools"* or *"add a row to the leads table"* — it can read, build, run, and edit tools and their underlying tables on your behalf, the same as you can from the Tools page.
