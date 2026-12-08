@@ -126,6 +126,26 @@ Ein Eigentümer oder Admin kann einen Konnektor später über dessen **Bearbeite
 
 **Microsoft 365 nimmt auch persönliche Konten.** Wenn ein Mitglied Microsoft 365 verbindet, fragt **Verbinden**, ob es ein **Geschäfts-, Schul- oder Unikonto** oder ein **Persönliches Microsoft-Konto** ist (Outlook.com, Hotmail, ein persönliches OneDrive). Ein persönliches Konto erreicht seine eigene Post und sein OneDrive, aber keine SharePoint-Websites, daher wird die SharePoint-Suche dafür nicht angeboten. Persönliche Konten lassen sich nur an Konnektoren pro Mitglied verbinden, die nicht an einen Tenant gebunden sind — ein gemeinsamer Konnektor oder einer, der an das Verzeichnis deiner Organisation gebunden ist, akzeptiert nur Geschäfts-, Schul- oder Unikonten.
 
+## Entwürfe in Outlook und Gmail
+
+Ist dein eigenes Outlook- oder Gmail-Konto verbunden, kann Genie AI — im Chat oder im Verbundene-App-Schritt eines [Genie Agents](/de/workspaces/workflow-apps) — einen **Entwurf** in deinem Postfach speichern: eine neue Nachricht oder eine Antwort, die an das Original angehängt ist. Es sendet nie. Du öffnest den Entwurf in Outlook oder Gmail, prüfst ihn und sendest ihn selbst.
+
+- **Text und Anhänge.** Der Text eines Entwurfs ist reiner Text oder einfache Formatierung — Links, Listen, Tabellen. Ein Entwurf kann Dateien aus deinem Workspace mitnehmen: standardmäßig bis zu 5 Dateien, je 10 MB und insgesamt 25 MB.
+- **Nur dein eigenes Konto.** Entwürfe brauchen eine Verbindung pro Mitglied; ein gemeinsamer Konnektor bietet keine an.
+- **Für Outlook einmal neu verbinden.** Hast du Microsoft 365 verbunden, bevor es Entwürfe gab, verbinde dich erneut, um die zusätzliche Berechtigung zu erteilen — das Lesen funktioniert in der Zwischenzeit weiter. In Organisationen, die für App-Berechtigungen eine Admin-Genehmigung verlangen, genehmigt ein Microsoft-365-Administrator sie einmal.
+
+## Dateien aus deinen E-Mails und Laufwerken
+
+Genie AI kann die Dateien hinter der Antwort eines Konnektors öffnen, nicht nur nennen. Beim Lesen einer E-Mail werden ihre Anhänge aufgelistet, und Genie AI kann einen Anhang aus Outlook oder Gmail oder eine Datei aus OneDrive, SharePoint oder Google Drive holen und lesen — PDFs, Word, Excel, PowerPoint, E-Mails und Text, und gescannte Seiten und Bilder sieht es sich selbst an.
+
+- **Zitiert wie ein Dokument.** Eine E-Mail oder Datei, die Genie AI verwendet hat, bekommt ein nummeriertes Zitat und eine Zeile unter den **Quellen** der Antwort, mit dem, was sie ist — Betreff, Absender und Datum oder Dateiname und Typ —, und einer Schaltfläche, die sie in Outlook, Gmail, OneDrive, SharePoint oder Google Drive öffnet.
+- **Eine Karte, die du öffnen kannst.** Ein geholter Anhang erscheint als Karte in der Antwort mit **Vorschau** und **Herunterladen**. Die Vorschau ist die der Bibliothek, und ein PDF öffnet sich an der zitierten Stelle.
+- **Privat für dich.** Eine Datei aus deinem eigenen Konto öffnet sich nur für dich. Wer einen geteilten Chat liest, sieht, dass sie eine Quelle war, und erfährt, dass er die Datei nicht öffnen darf.
+- **Weiterverwenden.** Genie AI kann eine geholte Datei an einen [Code-Lauf](/de/workspaces/overview#genie-ai-kann-code-ausführen) übergeben, sie an einen Entwurf anhängen oder in der Bibliothek speichern.
+- **Begrenzt.** Standardmäßig darf eine Datei bis zu 25 MB groß sein, eine Antwort holt bis zu 10 Dateien und jedes Mitglied bis zu 60 pro Stunde. Kopien werden 30 Tage nach ihrer letzten Verwendung aufbewahrt; frag erneut, und Genie AI holt eine frische. Ein Workspace, dessen [Guardrails](/de/workspaces/guardrails) Anhänge ablehnen, die sich nicht prüfen lassen, holt keine.
+
+Das funktioniert im Workspace-Chat für Outlook, Gmail, OneDrive, SharePoint und Google Drive. Andere Konnektoren und [Chat-Kanäle](/de/workspaces/chat-channels) liefern einen Link statt einer Karte.
+
 ## Das eigene Postfach synchronisieren
 
 Jedes Mitglied kann sein **eigenes** Outlook- oder Gmail-Postfach in die Wissensbasis spiegeln, damit Genie AI aus der eigenen Post antworten kann. Öffne die Seite **Quellen** der Bibliothek — dein Postfach steht unter *In die Bibliothek kopiert* — oder füge es über **Quelle hinzufügen → E-Mail** hinzu: Sie hat eine Zeile pro Postfach mit seinem Zustand und dem nächsten Schritt — dein Konto **verbinden** (ein Owner oder Admin muss die Integration zuerst hinzufügen, falls sie fehlt), **Synchronisierung starten**, **Pausieren**, **Fortsetzen**, **Erneut versuchen** nach einem fehlgeschlagenen Lauf oder **Beenden**. Genie AI kann denselben Zustand zeigen und startet, pausiert oder beendet eine Synchronisierung nur, wenn du die Karte drückst, die sie anbietet.
