@@ -4,6 +4,31 @@ description: "Weekly product updates for Genie — new features, improvements, a
 mode: "center"
 ---
 
+<Update label="December 9, 2026" description="Weekly release">
+
+Covers what shipped December 8. The sidebar starts with **New chat**, the account menu is down to three entries, the knowledge card on Home can be hidden in one click, and the Create dialog says who each kind is for.
+
+## New features
+
+- **Hide the knowledge card.** **Hide ✕** in the corner of Home's knowledge card hides the whole card in one click. The card also steps aside by itself once your workspace has two working sources and reads its documents. Genie AI and MCP clients can hide or show it again (`set_home_knowledge_card_hidden`). See [Home](/workspaces/overview#home).
+
+## Updates
+
+- **New chat in the sidebar.** The first sidebar row is now **New chat** instead of *Home*. It still opens the workspace home and its prompt box; clicked while Home is open, it puts your cursor in the box. See [Sidebar](/workspaces/overview#sidebar).
+- **A shorter account menu.** The menu at the bottom of the sidebar opens upwards and holds **Notifications**, **Settings** and **Logout**. **Settings** takes people who manage the workspace to the workspace settings and everyone else to their personal settings. See [Opening account settings](/account/settings#opening-account-settings).
+- **Setup guide in the command palette.** Reopen the [setup guide](/workspaces/setup-guide) by typing *Setup guide* in the command palette (⌘K / Ctrl+K); it has left the account menu.
+- **Create says who each kind is for.** In the Projects page's Create dialog, Agent and Tool sit under *On your company data* and the App under *Share externally*. On a phone the cards fold up, with **Show more** for the examples. See [Projects page](/workspaces/overview#projects-page).
+- **Linked records open faster.** When something changes at a [linked source](/workspaces/integrations#linked-sources), Genie reads the pages people opened lately again in the background, within the source's own request limit.
+- **Clearer knowledge card.** A connected app's logo gets a green outline, and the suggestions' text lines up from row to row.
+
+## Fixes
+
+- **Dismissing several suggestions in a row.** Dismissing two Home suggestions quickly no longer brings the first one back, and a dismissed suggestion no longer reappears on the next reload.
+- **Data page on narrow screens.** The cards on the Data page now fit their space instead of breaking out of it.
+- **Attachment hint.** The hint about attaching files now closes when you click outside it.
+
+</Update>
+
 <Update label="December 8, 2026" description="Weekly release">
 
 Covers what shipped December 4 to 7. Genie AI splits big questions into sub-chats, agents start on mail and on new files, workbooks keep their tables and get reviewed sheet by sheet, and you can build the knowledge model by hand.
