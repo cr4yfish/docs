@@ -55,20 +55,37 @@ Prices are shown in euros (€) and exclude tax. Genie is based in Hamburg, Germ
 
     - Everything in Genie, plus:
     - **Dedicated workspaces** with roles and permissions for your team
-    - **Seat-based billing** — a flat monthly workspace fee plus a per-seat fee for each teammate. Every seat gets the full credit allowance for your chosen tier (Genie, Plus, Pro, or Ultra).
+    - **Seat-based billing** — a flat monthly workspace fee plus a per-seat fee for each teammate.
+    - **A monthly invoice in USD** — credits never limit a workspace on a plan; a monthly budget you set does. See [Workspace billing in USD](#workspace-billing-in-usd).
     - **EU data residency** — your data never leaves the EU
     - **GDPR compliant**, fully enterprise-grade
     - Your data is never used for AI training
     - Support via email, WhatsApp, phone, and Slack
 
     <Note>
-      Start a Teams subscription from **Settings → Billing** inside an existing workspace, or choose "for my team" from the [pricing page](https://genie.app/pricing) to create a new workspace at the same time. You choose how many seats to buy up front — invitations are not currently blocked when a workspace is full, but each seat is still billed, so keep the count in line with your team — and workspace owners or admins can add or remove seats at any time from the Billing tab. Freeing a seat by removing a member doesn't reduce your bill automatically; lower the seat count yourself when you no longer need it.
+      A workspace without a plan shows an upgrade card on **Settings → Billing** that leads to the [pricing page](https://genie.app/pricing); there, "for my team" also creates a new workspace at the same time. You choose how many seats to buy up front — each seat is billed, so keep the count in line with your team. Freeing a seat by removing a member doesn't reduce your bill automatically. To change the plan, request the change on the Billing page.
     </Note>
   </Tab>
   <Tab title="Enterprise">
     Enterprise is for large organisations with custom requirements. [Contact us](https://genie.app/contact) to discuss a tailored solution.
   </Tab>
 </Tabs>
+
+## Workspace billing in USD
+
+A workspace on a plan — Teams or Enterprise — gets a **monthly invoice** from the Genie team, in US dollars. Credits never refuse, stop or pause its work: chats, builds, agents and Auto keep running whatever a credit balance says. What limits its spend instead is a **monthly budget** in USD that the workspace sets itself.
+
+**Settings → Billing** reads top to bottom:
+
+1. **Status** — one verdict in words, the most urgent first: a payment is due, this month's budget is reached or nearly reached (from 80 %), the plan ends, or all is well. Under it, the step that fixes it — pay in the Stripe portal, **Raise the budget**, or request a change from the Genie team.
+2. **This month** — what the workspace spent this calendar month (UTC) in USD and, with a budget, a bar with what is left. Below it the budget's one field: **Monthly budget**, **Save** and **No limit**.
+3. **Spend per day this month** — a chart and list; whoever may change the budget also sees the month's top five people.
+4. **Payment & invoices** — card and billing address (changed in the Stripe portal), the latest invoices with their PDF, and cancelling at the end of the cycle. A plan set up by the Genie team without Stripe sends its invoices by email.
+5. **Other spend limits** — a link to the day, member and per-run [budgets in Governance](/workspaces/governance#budgets).
+
+**The monthly budget** applies to every calendar month until you change it, counting from the 1st. When it is reached, AI work the workspace pays for pauses until the next month, with a message that says who can raise it. People who may manage billing or Governance set it, between $0.01 and $1,000,000; everyone who may see billing reads it. None is set by default.
+
+Genie AI and [MCP](/workspaces/mcp-api#workspace-management) clients read the same: this month's spend, the budget, what is left and the verdict, and Genie AI lists the invoices. Plans, seats and the budget change in the app.
 
 ## Choosing the right plan
 

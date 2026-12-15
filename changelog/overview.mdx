@@ -4,6 +4,59 @@ description: "Weekly product updates for Genie — new features, improvements, a
 mode: "center"
 ---
 
+<Update label="December 15, 2026" description="Weekly release">
+
+Covers what shipped December 9 to 14. SQL Server warehouses and Power BI join the linked sources, the Sources page is rebuilt around what needs doing, you can reply to a message and have Genie AI draw pictures, members can ask their admins for rights and sources, and paid workspaces are billed monthly in US dollars.
+
+## New features
+
+- **SQL Server warehouses.** Link a SQL Server warehouse the way you link Captiva One: nothing is copied, the tables you pick join the knowledge model and Genie translates their technical names into readable ones. Large warehouses get an overview and a catalogue, you can paste or upload a list of tables, and Genie AI can run read-only SQL. See [SQL Server warehouses](/workspaces/integrations#sql-server-warehouses).
+- **Power BI.** Each member connects their own Power BI account. Genie AI reads their workspaces, models and reports, runs DAX queries and explains how a model is built — it never writes. See [Power BI](/workspaces/integrations#power-bi).
+- **The same thing in two sources.** Match rules pair records across linked sources — a warehouse property and the matching Captiva One object, say. Genie proposes and checks rules, you preview and confirm them, and matched records show *Also in …*. See [The same thing in two sources](/workspaces/integrations#the-same-thing-in-two-sources).
+- **Ask for a source.** Members can ask an admin to switch a source on. Admins approve it for everyone or for chosen teams and can limit any connector to teams. See [Ask for a source](/workspaces/integrations#ask-for-a-source).
+- **Pick your Microsoft 365 and Google services.** One switch per service, a count of the sign-ins your choice takes, then a step-by-step walk through them. See [Choose which services to connect](/workspaces/integrations#choose-which-microsoft-365-and-google-services-to-connect).
+- **A ready request for IT.** When Microsoft needs an admin's approval, Genie hands you a message and approval link for IT, a review page for IT to read, and follows the request until it is approved. See [When your IT has to approve](/workspaces/integrations#when-your-it-has-to-approve).
+- **Mail attachments and Teams channels.** A synced mailbox files each message's attachments as documents of their own, and your own Teams copy can include the channels of teams you're in. See [Sync your own mailbox](/workspaces/integrations#sync-your-own-mailbox).
+- **Reply to a message.** Reply to any chat message from its menu; your message quotes the original and jumps back to it. See [Reply to a message](/workspaces/overview#reply-to-a-message).
+- **Genie AI draws pictures.** For answers, Tools, decks, covers or your profile photo — and it can start from a picture you attached. See [Genie AI draws pictures](/workspaces/overview#genie-ai-draws-pictures).
+- **Sub-chats that talk to each other.** Sub-chats are marked *Read only* or *Makes changes*, send updates and message each other, and big jobs run as staged fleets on one card. See [Sub-chats](/workspaces/overview#genie-ai-splits-big-questions-into-sub-chats).
+- **AI review of the review queue.** Genie decides the duplicates and proposals it is sure of as your workspace's Auto — undoable — and leaves the rest to a person. See [Knowledge model](/workspaces/overview#knowledge-model).
+- **Your own project order.** Drag project cards by their grip, use *Move to top/bottom* or right-click a card; Genie AI and MCP clients can rearrange them too. See [Projects page](/workspaces/overview#projects-page).
+- **E-invoices in Word PDFs.** Genie AI embeds ZUGFeRD/Factur-X XML in a document's PDF and reads it in PDFs you attach. See [Word documents](/workspaces/overview#word-documents).
+- **Requests from members.** *Request more rights* and *Request deletion* go to the workspace admins, who decide them in a Requests panel or straight from the inbox. See [Requests from members](/workspaces/members#requests-from-members).
+- **Share one item with one person.** Share a single class, process, property or relation with one person at *Can view*, *Can edit* or *Full access*. See [Share one item with one person](/workspaces/members#share-one-item-with-one-person).
+- **Workspace billing in USD.** Workspaces on a plan get a monthly invoice and are never stopped by credits; a monthly budget you set limits spend instead. See [Workspace billing in USD](/billing/plans#workspace-billing-in-usd).
+- **Large agent results kept whole.** Big step results, HTTP responses and Knowledge reads are stored with the run, and a *Read a large result* step reaches the rest. See [Large results](/workspaces/workflow-apps#large-results).
+- **Custom views and navigation in Genie Tools.** Custom code can redraw a block's body while keeping paging, selection and forms, and a tool's page list can be a sidebar, a top bar or none. See [When a block must look exactly so](/workspaces/genie-tools#when-a-block-must-look-exactly-so).
+- **New MCP tools.** `remove_expired_workspace_invites`, `list_membership_changes`, `list_workspace_builds`, `move_workspace_build`, `arrange_workspace_builds`, `get_home_overview` and `set_home_overview_hidden`. See [Workspace management](/workspaces/mcp-api#workspace-management).
+
+## Updates
+
+- **A new Sources page.** *To do*, *Connected* and *Connect more*, with packages, one-line cards and a live status card on each source. Connecting a drive or mailbox syncs it at once, and the inbox tells you when a long first import is done. See [Where integrations live](/workspaces/integrations#where-integrations-live).
+- **Your own sign-in.** See which account a source uses, disconnect your own sign-in and manage sharing; Microsoft asks only for what a source needs. See [Shared vs. personal connections](/workspaces/integrations#shared-vs-personal-connections).
+- **Chat bots under Share knowledge.** The Slack bot, Teams bot and WhatsApp number moved, and channel turns carry a *via Slack* mark. See [Genie on WhatsApp, Slack, and Teams](/workspaces/chat-channels).
+- **One Users page.** Workspace settings → **Users** has *Users* and *Teams* tabs; invitations sit in the list, can be resent or withdrawn, and expired ones removed at once. Removing someone can tell them by email. See [People](/workspaces/members#people).
+- **Admins and admins.** An admin can put another admin on a team or take them off an ordinary team; only the owner takes admins off Admins. See [People](/workspaces/members#people).
+- **New settings navigation.** Settings group into Data, Connections and Administration, with an Ontology page every member can open and Partner systems under it. Personal settings are down to Account and Notifications. See [Account settings](/account/settings#the-pages).
+- **Messages while Genie answers.** A follow-up shows at once as your bubble, with *Sending*, *Delivered* and *Read*. See [Send a message while Genie is still answering](/workspaces/overview#send-a-message-while-genie-is-still-answering).
+- **Named steps and clearer errors.** Steps carry names, tool cards fold behind them, and an error says what happened and offers the action that helps. See [Typing bubble and step list](/workspaces/overview#typing-bubble-and-step-list).
+- **The setup guide is a normal chat.** Pinned in your history, with every tool and a new optional step to connect Jira, Pipedrive, DATEV or any API. See [The setup guide](/workspaces/setup-guide#the-steps).
+- **Your workspace at a glance.** Once the knowledge card is gone, Home shows each source's reads and sync. See [Home](/workspaces/overview#home).
+- **Covers and profile photos.** Agents, Tools, Apps and templates get covers with *Generate cover image*; documents no longer have one. Upload a profile photo or take one from a link. See [Your photo](/account/profile#your-photo).
+- **Governance.** A monthly row in Budgets, live figures on the overview and a full path on every page. See [Budgets](/workspaces/governance#budgets).
+- **Tools fill the screen.** Tools use the full window and fill the chat canvas, whose bar has Rename, Open and Delete. See [Building one](/workspaces/genie-tools#building-one).
+- **See where a synced row comes from.** In a Genie Tool, a row from a linked source, a warehouse or a record sync carries a badge for its source and sync state; **Read now** fetches it from its source on the spot. See [Genie Tools](/workspaces/genie-tools#building-one).
+- **Tested REST operations and paged lists** in custom API integrations. See [Connect any REST API](/workspaces/integrations#connect-any-rest-api).
+
+## Fixes
+
+- **Mailbox sync files all mail.** Newsletters and invitations are no longer skipped as *Not knowledge*.
+- **Linked record search asks every class**, not just the first eight, and a linked source keeps following after the member who linked it leaves.
+- **Decks.** A slide is kept when a field doesn't fit its design, and a deck that failed to save stays marked *Not saved*.
+- **MCP sign-in described correctly.** Access tokens last an hour and the client signs in again. See [Authentication](/workspaces/mcp-api#authentication).
+
+</Update>
+
 <Update label="December 9, 2026" description="Weekly release">
 
 Covers what shipped December 8. The sidebar starts with **New chat**, the account menu is down to three entries, the knowledge card on Home can be hidden in one click, and the Create dialog says who each kind is for.
@@ -486,7 +539,7 @@ Covers what shipped November 19. The chat history gets a row menu, quick rename 
 
 ## Updates
 
-- **Settings open on the workspace.** The settings navigation now lists the workspace's sections first and your personal pages last, and it scrolls to the page you are on. **Plan & credits** shows only with a paid personal plan. See [Account settings](/account/settings#the-three-pages).
+- **Settings open on the workspace.** The settings navigation now lists the workspace's sections first and your personal pages last, and it scrolls to the page you are on. **Plan & credits** shows only with a paid personal plan. See [Account settings](/account/settings#opening-account-settings).
 - **No Search row in the sidebar.** The sidebar's rows are now only places you go. Search stays on **⌘K** (Ctrl+K), or the search button in the top bar on a phone. See [The command palette](/workspaces/overview#the-command-palette).
 - **Roomier chat history.** Date groups in the chat history have more room between them, so a long list is easier to skim.
 - **Rename and pin over MCP.** `rename_workspace_chat` can also set a chat's icon and colour. Both it and `pin_workspace_chat` now return an error for a chat you can only read. See [MCP API](/workspaces/mcp-api#workspace-chat).

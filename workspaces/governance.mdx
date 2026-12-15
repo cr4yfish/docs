@@ -23,7 +23,7 @@ Governance reads as a program in five chapters, in the order a request meets the
 | **Watch** | [AI spend](#spend-limits), [Tracing](/workspaces/tracing), Activities |
 | **Review** | [Compliance rules](#compliance-rules), Genie Apps (Beta) |
 
-The **Overview** lists the chapters you may open as a numbered timeline. Each area page uses the full width, shows *Step n · Chapter* above its title, and has **Previous** and **Next** at its foot, so you can walk the whole program in order. Areas with distinct parts have tabs under the title: **Personal data** has *Detectors*, *Custom rules* and *Detection log*; **Content safety** has *Settings* and *Blocked messages*. You only see the areas your permissions let you open.
+The **Overview** lists the chapters you may open as numbered headings, with *Needs attention* above them. Under each chapter its areas are rows you press: the name, one sentence on what the area does, and a line of live figures that load on their own — a row whose figures fail to load says so with **Retry**. Each area page uses the full width, shows *Step n · Chapter* above its title, and has **Previous** and **Next** at its foot, so you can walk the whole program in order; the link names the step only where it leaves the chapter (*Next step · 3 · Limit*). The settings bar at the top shows the whole path on every Governance page — *Settings › Governance › Personal data › Detection log* — each level a link back. A drill-in (an app, a rule, a trace) has no Previous or Next: its way back is the area it belongs to. Areas with distinct parts have tabs under the title: **Personal data** has *Detectors*, *Custom rules* and *Detection log*; **Content safety** has *Settings* and *Blocked messages*. You only see the areas your permissions let you open.
 
 ## Projects: review
 
@@ -85,13 +85,14 @@ A rule's own page shows analytics — how many times it's run, how often it's fa
 
 | Budget | What it limits |
 | --- | --- |
+| **Monthly** | Everyone in the workspace together, per calendar month (UTC) — the same budget as on the [Billing page](/billing/plans#workspace-billing-in-usd) |
 | **Whole workspace** | Everyone in the workspace together, over any 24 hours |
 | **Each member** | What one member may spend in this workspace, over any 24 hours |
 | **Any one run** | Every single run — a chat answer, a sync, an extraction |
 
-None is set by default. A budget can only **lower** the platform's limits, never raise them: one set above the platform's limit is kept but doesn't apply, and the page says so. Once a budget is reached, further model calls are refused until the last 24 hours make room, or the run stops — with a message that names the limit. Each row shows the limit in force, and the 24-hour rows show what the workspace, and you, have used.
+None is set by default. The monthly budget is the workspace's own limit, with no platform limit behind it; once it is reached, AI work the workspace pays for pauses until the 1st of the next month. The other budgets can only **lower** the platform's limits, never raise them: one set above the platform's limit is kept but doesn't apply, and the page says so. Once a budget is reached, further model calls are refused until the last 24 hours make room, or the run stops — with a message that names the limit. Each row shows the limit in force, and the 24-hour rows show what the workspace, and you, have used.
 
-Anyone who may see Governance can read the budgets; people with Governance's manage permission set or remove them in place. Genie AI can read them too, and proposes a change as a confirmation card that you press yourself.
+Anyone who may see Governance can read the budgets; people with Governance's manage permission set or remove them in place. Someone who may only see billing sees the monthly row alone, and people who may manage billing set it too. Genie AI can read them too, and proposes a change as a confirmation card that you press yourself.
 
 ## Spend limits
 

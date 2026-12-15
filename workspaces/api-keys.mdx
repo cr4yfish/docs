@@ -11,12 +11,12 @@ A workspace can mint API keys that let your own software talk to **Genie AI** �
 
 ## Where to manage keys
 
-Click the account row at the bottom of the workspace sidebar and choose **Settings**. Keys live on two pages under **Connections**, depending on who is on the other end. Creating, renaming, rescoping, and revoking keys is restricted to people who may manage API keys — workspace **owners and admins** by default — on both. A role narrowed to something else, such as billing, doesn't get them.
+Click the account row at the bottom of the workspace sidebar and choose **Settings**. Keys live on two pages, depending on who is on the other end: **Genie AI API** under **Connections**, and **Partner systems** under **Ontology**. Creating, renaming, rescoping, and revoking keys is restricted to people who may manage API keys — workspace **owners and admins** by default — on both. A role narrowed to something else, such as billing, doesn't get them.
 
 | Page | For | What it holds |
 |---|---|---|
 | **Genie AI API** (Beta) | People who want Genie AI in their own tools and scripts | First the no-code way: add the [MCP](/workspaces/mcp-api) address to an assistant such as Claude, ChatGPT or Cursor and sign in — no key needed. Then ready-made prompts to paste into a coding agent, and the keys that talk to Genie AI or [provision members](/workspaces/provisioning) |
-| **Ontology connections** | Developers connecting another system to the [knowledge model](/workspaces/overview#knowledge-model) | A diagram of the path — write → intake queue → knowledge model → read changes — with the queue's live totals, then the integration keys with their queues and *Review first* |
+| **Partner systems** (formerly *Ontology connections*; **Settings → Ontology → Partner systems**) | Developers connecting another system to the [knowledge model](/workspaces/overview#knowledge-model) | A picture of the flow — your systems → *incoming connection* → knowledge model → *outgoing connection* → your analytics — then one card per direction: its status (*not set up*, *not active* when every key is paused or expired, *active*, or *active with N errors*), what it does, the most recently used key, and for incoming the queue's totals (waiting, failed in 30 days). **View errors**, **Another key** or **Set up**, **View key** and **Guide** act from the card. The integration keys with their queues and *Review first* follow below. Old links to Ontology connections land here |
 
 Each page's **New key** offers only its own scopes. A key created before the split with scopes of both kinds is listed on both pages.
 

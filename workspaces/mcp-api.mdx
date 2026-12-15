@@ -23,7 +23,7 @@ The server uses the **Streamable HTTP** MCP transport (`POST`, `GET`, and `DELET
 
 The Genie MCP Server uses **OAuth 2.0 with PKCE**. Each authorisation is scoped to a single workspace — you choose which workspace to authorise during the OAuth flow, and every tool call is restricted to that workspace.
 
-Most MCP clients (Claude Desktop, Cursor) handle the OAuth flow automatically when you paste the endpoint URL into their settings and start a conversation. The client receives a short-lived token that Genie refreshes automatically.
+Most MCP clients (Claude Desktop, Cursor) handle the OAuth flow automatically when you paste the endpoint URL into their settings and start a conversation. The client receives an access token that lasts an hour; when it runs out, the client signs in again as needed. Your connection itself holds until you end it: the Library's **Your knowledge in your tools** card shows each assistant you connected and since when, and **Disconnect** there signs that assistant out — its token is refused from the next call. Leaving or being removed from the workspace ends your connections too.
 
 ### Example: Claude Desktop
 
@@ -58,18 +58,20 @@ Read and update your workspace, members, invitations, settings, and billing.
 | `list_workspace_members` | Members with roles and join dates — a member can hold more than one role, so `roles` lists the full set and `role` the strongest one. `isWorkspaceOwner` is true for the owner of record only |
 | `get_workspace_teams` | The workspace's [teams](/workspaces/members#teams), the teams you are on and your home team. Pass `membersOf` to list one team's people (needs permission to see members) |
 | `set_workspace_member_team` | Set a member's home team, among the teams they are on. Your own is always yours to change; someone else's needs permission to manage settings. Adding people to a team and editing its starter kit stay in the app |
-| `list_workspace_invites` | Invites that still work (newest 50) with role, expiry, remaining uses and whether each is personal — the invitee's address and the invite code are never returned. Needs permission to invite members |
+| `list_workspace_invites` | Invites with role, expiry, remaining uses, whether each is personal and who sent it — open and expired ones apart, newest first, page by page. The invitee's address and the invite code are never returned. Needs permission to invite members |
+| `remove_expired_workspace_invites` | Permanently remove every expired personal invite nobody used — the Users tab's **Remove all**. Accepted invites stay. Up to 2,000 a call; `done: false` means call again. Answers a count, never an address. Needs permission to invite members |
 | `invite_workspace_member` | Create a shareable invite link. An invitation gives what everyone may do, so any role other than `member` is refused — people are put on teams after they join. Refused, naming the rule, while the directory decides people and teams |
 | `get_workspace_access_rules` | Read the workspace's two [access rules](/workspaces/members#rules-for-the-whole-workspace): `directoryDecides` (the company directory decides people and teams, so nobody is invited or removed here) and `teamsOnly` (share with teams or everyone, never one person). Any member; read-only — changing a rule is the owner's, in the app |
 | `revoke_workspace_invite` | Cancel a pending invite |
-| `remove_workspace_member` | Remove a member immediately, along with their access to the workspace's projects — invited back, they start without it. Refused while the directory decides people and teams. The workspace's owner of record can't be removed (or demoted below Admin) until they've handed the workspace on — see [Transfer ownership](/workspaces/members#transfer-ownership) |
+| `remove_workspace_member` | Remove a member immediately, along with their access to the workspace's projects — invited back, they start without it. The person gets the [removal email](/workspaces/members#remove-someone) unless you pass `notify: false`. Refused while the directory decides people and teams. The workspace's owner of record can't be removed (or demoted below Admin) until they've handed the workspace on — see [Transfer ownership](/workspaces/members#transfer-ownership) |
 | `update_workspace` | Rename the workspace, update its description, or set its icon and accent color |
 | `update_workspace_settings` | Toggle the activity log, automatic knowledge-base reading (entity/relation extraction — see [Knowledge model](/workspaces/overview#knowledge-model)) or the knowledge model's draft staging. Who may open an app is no workspace setting any more: read an app's own list with `get_access` (kind `app`) |
-| `get_workspace_billing` | Subscription plan, status, and billing period. Owners and admins on a plan also get `creditStatus`: the balance, the recent daily pace and the [Billing page's](/workspaces/overview#workspace-billing) verdict (`unknown`, `payment`, `empty`, `ending`, `low`, `spike` or `ok`). Read-only — plans, seats and credit purchases change in the app |
+| `get_workspace_billing` | Subscription plan, status, and billing period. On a plan, people who may see billing also get `monthSpend`: this calendar month's spend in USD, the [monthly budget](/billing/plans#workspace-billing-in-usd), what is left and the Billing page's verdict (`payment`, `unknown`, `budgetReached`, `ending`, `budgetNear`, `managed` or `ok`). A failed read says `unknown`, never `ok`. Read-only — plans, seats and the budget change in the app |
 | `get_workspace_credits` | Current credit balance. Needs permission to [see billing](/workspaces/members#billing-without-admin-rights) |
 | `get_credit_usage` | Credit consumption, optionally broken down by project, member, or day, and sortable by spend or date. Your own usage by default; the workspace-wide total and the per-member breakdown need permission to see billing |
 | `get_recent_workspace_activity` | Activity log with filters and pagination |
 | `get_workspace_activity_stats` | Aggregated trend KPIs — events and active members per day, and the busiest actions — the same figures the Activity page's insights panel charts |
+| `list_membership_changes` | The Users tab's **All changes**: who joined, was removed or left, changed team, became an admin, took over ownership or received a leaver's personal area — newest first, 25 a page, for the last week, month or all time. Needs permission to read the activity log; `logOn: false` means the workspace keeps none |
 | `list_workspaces` | All workspaces the authenticated user belongs to |
 | `list_user_workspaces` | Same list, with the currently-connected workspace marked. Also returns `canCreateWorkspace`: `true` when you may still create a workspace of your own, `false` when you already own as many as you may, `null` when that couldn't be read. Check it before proposing `create_workspace` |
 | `create_workspace` | Create a new workspace, owned by you. Independent of the currently connected workspace — it appears in your workspace list right away. The workspace and your owner membership are created together or not at all. Refused, with nothing created, when you already own as many workspaces as you may create ([one by default](/workspaces/overview#create-a-workspace)) |
@@ -133,6 +135,9 @@ Browse projects, create new ones from prompts, and manage the full project lifec
 | `abort_project_build` | Cancel the currently running build |
 | `archive_project` / `unarchive_project` | Hide or restore a project. The project's owner or someone with Full access |
 | `list_archived_projects` | All archived projects in the workspace |
+| `list_workspace_builds` | The Projects page's one list of Genie Apps, Agents and Tools, 24 a page with a count per kind — only the kinds your role may see. `sort: 'custom'` is your own order |
+| `move_workspace_build` | Move one item in your own custom order of the Projects page: before or after another item, or to the top or bottom. Teammates keep their order |
+| `arrange_workspace_builds` | Put up to 24 items at the top of your own custom order, in the order given; the rest keep their place |
 | `delete_project` | Permanently delete a project. The project's owner or someone with Full access |
 | `update_project` | Rename a project or update its description. Projects are never public and can't be remixed, so there is no visibility or remix setting. Who may open a project is its own list: read it with `get_access` (kind `app`); it is changed in the app — see [Share your app](/projects/visibility) |
 | `rename_project` | Rename a project (a focused alternative to `update_project`) |
@@ -230,8 +235,6 @@ Material a team wants every build to respect — brand guidelines, tone of voice
 | `delete_workspace_document` | Permanently delete a document and its search index. Set `also_delete_ontology` to also delete the knowledge-model entities only this document supports (needs the knowledge-model edit permission as well); a very large purge may answer partly done — call again to finish |
 | `reindex_workspace_document` | Repair a document stuck at keyword-only or failed search indexing, or bring it onto the current embedding spec. Safe to call on any document — never changes its text |
 | `get_knowledge_index_status` | The workspace's indexing status at a glance — how many documents are fully searchable, still indexing, keyword-only, or stalled, and how many still need their date read — plus a list of the documents most needing attention. `linkedSources` counts, apart from the total, the documents that stay in each [linked source](/workspaces/integrations#linked-sources) |
-| `get_document_cover_image` | Read a document's cover picture — whether one exists, is being drawn right now, or the last attempt's outcome |
-| `regenerate_document_cover_image` | Draw a new cover picture for a document, replacing whatever is there. Runs in the background |
 | `list_workspace_document_folders` | The workspace's filing folders, each with how many documents it holds and how much room is left before the 200-per-folder cap |
 | `create_workspace_document_folder` | Create a folder. Names are unique per workspace, case-insensitively |
 | `update_workspace_document_folder` | Rename a folder. The documents in it are untouched |
@@ -294,7 +297,7 @@ Read the workspace's [linked sources](/workspaces/integrations#linked-sources) �
 
 | Tool | What it does |
 |---|---|
-| `list_linked_sources` | The linked sources: state, the area each one locks in the knowledge model, which classes joined, and removed sources not yet forgotten. Needs permission to view integrations |
+| `list_linked_sources` | The linked sources: state, the area each one locks in the knowledge model, which classes joined (at most 50 a source — pass `sourceId` to page and search one source's classes), and removed sources not yet forgotten. Needs permission to view integrations |
 | `list_linked_documents` | The documents that stay in a linked source, by folder, a page at a time |
 | `read_linked_document` | The text of one linked document's file, by page. Counts against the same hourly limit per person as opening it in the app |
 | `list_linked_actions` | What a linked record or class offers in its source: its process (the stages and the record's current one) and the actions the connection is granted, with their input fields and whether you may run them. An action that writes a field you may not see is not listed |
@@ -522,6 +525,8 @@ Send questions to the Genie workspace AI and browse past conversations. Every to
 | `get_home_suggestions` | The three use-case suggestions on your [Home](/workspaces/overview#home), which ones you dismissed, which apps each needs, and whether the card shows — and if not, why (hidden, all dismissed, or enough connected) |
 | `set_home_suggestion_dismissed` | Hide one of your Home suggestions or bring it back. Yours only — nobody else's Home changes |
 | `set_home_knowledge_card_hidden` | Hide the whole knowledge card on your Home or show it again. Yours only |
+| `get_home_overview` | The overview that replaces the card on your Home — *Your workspace at a glance*, as you may see it |
+| `set_home_overview_hidden` | Hide that overview or bring it back. Yours only |
 | `search_agent_run_traces` | Fulltext-search the execution trace behind the connected user's own Genie AI conversations — the reasoning, every tool call, and the final answer, not just the visible chat text. Useful for questions like "why did that fail earlier" or "which turn called the deploy tool" |
 | `rename_workspace_chat` | Rename a conversation, and/or set its icon and colour — your own, or one a teammate started and shared with you. A chat you can only read is refused with an error and nothing is changed |
 | `pin_workspace_chat` | Pin or unpin a conversation to the top of the chat history sidebar, ahead of the usual date groups. Works on a chat you can use — your own, or a teammate's shared chat; a chat you can only read is refused with an error |

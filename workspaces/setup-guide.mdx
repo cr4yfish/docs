@@ -3,35 +3,44 @@ title: "The setup guide"
 description: "A chat with Genie AI that walks you through getting a workspace connected, read and shared — and tells new people which teams they are on and what their teams want to know."
 ---
 
-The **setup guide** is a chat. Genie AI walks you through getting a workspace ready, one step at a time, in the workspace chat on a dark background. Leave whenever you like and come back later — nothing has to be finished. Only **About you** comes first; Genie AI won't mark any other step before it.
+The **setup guide** is a chat. Genie AI walks you through getting a workspace ready, one step at a time. It looks like any other workspace chat — your own light or dark theme, the chat's name in the top bar, the same message box — and the workspace sidebar stays beside it, so you leave through the sidebar whenever you like and come back later. Nothing has to be finished. Only **About you** comes first; Genie AI won't mark any other step before it.
 
 Two kinds of people see it: whoever sets up a new workspace, and the people they invite. Which steps you get depends on what you may do in the workspace.
 
-## Nobody is sent there
+## How you get there
 
-The guide is offered, never forced. A new account lands on [Home](/workspaces/overview#home) like everyone else, and one thing points at the guide until it's complete:
+The guide is offered, never forced — with one exception: **joining a workspace** through an invitation takes you straight into that workspace's guide, once. Pressing **Join** on an invitation for a workspace you are already in takes you to [Home](/workspaces/overview#home) as before, and a membership someone else makes for you — an admin adding you, Genie AI, or your company directory — sends you nowhere: you find the pill the next time you open the workspace. Everyone else lands on Home, where one thing points at the guide until it's complete:
 
-- **Continue onboarding**, a pill floating at the bottom centre of [Home](/workspaces/overview#home), with a softly blinking dot and how far you are (*2 of 7*). It disappears once the guide asks nothing more of you.
+- **Continue onboarding**, a pill floating at the bottom centre of [Home](/workspaces/overview#home), with a softly blinking dot and how far you are (*2 of 8*). It disappears once the guide asks nothing more of you.
 
-The sidebar has no onboarding row any more. While the guide still asks you for something, Home is its greeting and the Genie AI prompt box, with the pill floating below.
+While the guide still asks you for something, Home is its greeting and the Genie AI prompt box, with the pill floating below.
 
-**Setup guide** in the command palette (⌘K / Ctrl+K, or the search button on mobile — type *Setup guide*) is always there, for everyone, so you can change something long after setup. Both open the same chat, where you left off, on any device. Old links to the guide still work and open your workspace's guide.
+**The guide in your chat history.** The guide's chat is a row under **Pinned** in the sidebar's chat history, named **Setup guide**, from the first time you open it — before that, a placeholder row holds its place. It opens the guide and is marked while you are in it. Nobody can rename, share, move or delete it, and it can't be dragged. While the guide still asks for something, its **⋯** menu says you can unpin it once it's done; after that, its menu offers **Unpin chat**, and the row then sinks by date like any other chat.
+
+**Setup guide** in the command palette (⌘K / Ctrl+K, or the search button on mobile — type *Setup guide*) is always there, for everyone, so you can change something long after setup. All of these open the same chat, where you left off, on any device. Old links to the guide still work and open your workspace's guide.
+
+### No workspace yet
+
+New accounts are no longer given a workspace of their own: you join your company's workspace through an invitation, or through your company directory. Signed in but in no workspace, you land on **No workspace yet**, which lists the open invitations sent to your verified email address, newest first — each opens its invitation page. With none, it tells you to ask whoever invited you to send it to this address, or to share the invite link. If the invitations can't be read, it says so with **Try again**.
+
+If your account is still waiting for approval, an invite link still works: you can open the invitation and press **Join**. Joining a paid workspace lets you in straight away; after joining any other workspace, you're told you've joined and are still waiting for approval.
 
 ## The steps
 
-Every step is finished in the chat: nothing sends you to a settings page. Before a step's first question, Genie AI explains it — what it is, why it matters to you, how it goes in the chat and when it takes effect — then does it with you and moves on once it's done or you put it off (*Later*). What used to need a page of its own is now a card in the conversation: signing in to a drive or mailbox (the provider opens in a new tab), choosing the folder to sync and starting the sync, the reading switch, an invitation, the whole access setup with its Review and **Start**, and switching on push notifications for the device you're on (your browser asks). Anything that changes who is in the workspace, who reaches what or what is paid stays a card you press yourself.
+Every step can be finished in the chat. Before a step's first question, Genie AI explains it — what it is, why it matters to you, how it goes in the chat and when it takes effect — then does it with you and moves on once it's done or you put it off (*Later*). What used to need a page of its own is a card in the conversation: signing in to a drive or mailbox (the provider opens in a new tab), choosing the folder to sync and starting the sync, connecting an app or an API, the reading switch, an invitation, the whole access setup with its Review and **Start**, and switching on push notifications for the device you're on (your browser asks). Anything that changes who is in the workspace, who reaches what or what is paid stays a card you press yourself. Where a step has no card, Genie AI gives you a link to the page that has it, tells you what to do there and checks the result when you're back.
 
 <Tabs>
   <Tab title="Setting up the workspace">
     For people who may manage the workspace's settings — usually the owner or an admin setting it up.
 
     1. **About you** — your name and, optionally, what you do.
-    2. **Connect data** — a drive's or mailbox's sign-in, the folder to sync and the sync itself, an S3 bucket, or files dropped into the chat. Business apps, live connectors and chat apps are added in the workspace later, with [Add a source](/workspaces/overview#knowledge-base).
-    3. **Reading into the ontology** — what reading your data into the [knowledge model](/workspaces/overview#knowledge-model) means, and the switch, which Genie AI offers as a confirmation card. Reading is on by default in a new workspace and runs on a paid workspace's credits only.
-    4. **People and teams** — the whole of [Set up access](/workspaces/members#set-up-access), step by step: people, invitations or your company directory, teams, what each team reaches, the Review and the **Start** card.
-    5. **What new people are asked** — every team's [onboarding questions](#team-questions).
-    6. **Ask your first question** — a real question, answered from the workspace's knowledge.
-    7. **Notifications** — your email and push settings for this workspace, and push for this device.
+    2. **Connect data** — a drive's or mailbox's sign-in, the folder to sync and the sync itself, an S3 bucket, or files dropped into the chat. Before the first Outlook, OneDrive or SharePoint source, Genie AI asks once whether you can approve apps for your company in Microsoft 365. If you can't or aren't sure, it sets up Outlook and OneDrive / SharePoint one card each, explains a refusal and can make the link your IT opens to approve Genie once; if you can, it reminds you to tick *Consent on behalf of your organization* on Microsoft's screen.
+    3. **Connect apps** (optional) — your other apps and systems: Jira, Notion, Pipedrive, DATEV, GitHub, an MCP server or any system with an API. Genie AI connects it on a card (a key is typed into the card, never into the chat), tries it once and, if you like, brings its records into your [knowledge model](/workspaces/overview#knowledge-model). Connecting needs the right to manage integrations; without it, Genie AI asks your admins for you. Skip it if you use none of these.
+    4. **Reading into the ontology** — what reading your data into the [knowledge model](/workspaces/overview#knowledge-model) means, and the switch, which Genie AI offers as a confirmation card. Reading is on by default in a new workspace and runs on a paid workspace's credits only.
+    5. **People and teams** — the whole of [Set up access](/workspaces/members#set-up-access), step by step: people, invitations or your company directory, teams, what each team reaches, the Review and the **Start** card.
+    6. **What new people are asked** — every team's [onboarding questions](#team-questions).
+    7. **Ask your first question** — a real question, answered from the workspace's knowledge.
+    8. **Notifications** — your email and push settings for this workspace, and push for this device.
   </Tab>
   <Tab title="Joining a workspace">
     For everyone else — people the workspace invited.
@@ -43,12 +52,18 @@ Every step is finished in the chat: nothing sends you to a settings page. Before
   </Tab>
 </Tabs>
 
-A step is done when the workspace says so, not because someone ticked it: **Connect data** is done once data is coming in, **Reading into the ontology** once the knowledge model has its first entry, and **People and teams** once access has been set up. So when one admin connects Google Drive, the step reads done for every other admin too. Genie AI can't tick those for you, but it can put them off. The remaining steps are done when you finish them.
+A step is done when the workspace says so, not because someone ticked it: **Connect data** is done once data is coming in and no drive or mailbox you signed in to still has a step open, **Reading into the ontology** once the knowledge model has its first entry, and **People and teams** once access has been set up. So when one admin connects Google Drive, the step reads done for every other admin too. Genie AI can't tick those for you, but it can put them off. The remaining steps are done when you finish them.
+
+**Steps that wait for people.** While you are alone in a new workspace — nobody else is a member and no invitation is open — **People and teams** and **What new people are asked** wait: they aren't counted in the pill's total and Genie AI doesn't offer them. They aren't skipped: both come back by themselves the moment someone joins or is invited, and Genie AI opens them whenever you ask — *"invite my colleague"* is how the wait ends.
+
+**Connect apps never keeps a guide open on its own.** While the guide still asks for anything else, it is a step like the others, offered after **Connect data**. Once everything else is done or put off, an untouched **Connect apps** no longer counts — so a guide finished before the step existed stays finished. Ask Genie AI — *"can I connect Jira in the setup?"* — to open it anyway; once you've done it or put it off, it counts like any other.
 
 ## Moving through it
 
-- **Ask along the way.** Ask what a step means — *"what is the ontology? does it cost extra?"* — and Genie AI answers briefly, then comes back to the step.
-- **Finish later** in the header takes you to the workspace whenever you like. Once everything is done it reads **To the workspace**.
+- **Ask along the way.** Ask what a step means — *"what is the ontology? does it cost extra?"* — and Genie AI answers from the guide or the docs, then comes back to the step.
+- **Anything else, too.** The guide's chat is a full Genie AI chat with every tool you have anywhere else. Ask for something unrelated — *"build me an app"* — and Genie AI helps fully, then offers in one sentence to carry on with the open step.
+- **It checks what you tell it.** Say *"Drive is already connected"* or *"I got the approval"*, and Genie AI reads the status again before answering: it goes on if it's so, and otherwise says what it sees and the one next step.
+- **Leave whenever you like** through the workspace sidebar, like any chat. Home's pill shows how far you are when you get there.
 - **Ask from any chat.** In any workspace chat, ask *"What's left to set up?"* — Genie AI lists what's left, with a link to each step, and can put a step off or mark it done for you.
 
 ## Team questions
@@ -57,7 +72,7 @@ By default, joining a workspace asks you nothing beyond your name: **Your teams*
 
 <Steps>
   <Step title="An admin writes the questions">
-    On a team's page (**Workspace settings → Teams** → the team → **Onboarding questions**), or by asking Genie AI in the setup guide's step **What new people are asked**, which goes through every team. Each team can ask a few questions; the editor shows how many are left. Removing a question also removes the answers given to it.
+    On a team's page (**Workspace settings → Users**, the **Teams** tab → the team → **For new users** → **Onboarding questions**), or by asking Genie AI in the setup guide's step **What new people are asked**, which goes through every team. Each team can ask a few questions; the editor shows how many are left. Removing a question also removes the answers given to it.
   </Step>
   <Step title="New people answer them">
     In **Your teams**, Genie AI asks each team's questions in the chat and saves what you answer. Nothing is required: answer what you like. You can change your answers later by asking Genie AI.

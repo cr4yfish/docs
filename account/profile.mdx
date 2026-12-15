@@ -6,18 +6,18 @@ description: "Update your display name, contact email, and avatar, review your c
 Your account profile is where you manage your personal identity in Genie — separate from your [account settings](/account/settings), which only cover display preferences and notifications.
 
 <Note>
-  Your profile now lives under **Personal settings → Account**, next to your preferences and sign-in. Credits and credit batches are on **Plan & credits**.
+  Your profile now lives under **Personal settings → Account**, next to your preferences and sign-in. Credits and credit batches are on **Plan & credits** (`/account/settings/plan`), for paid personal plans only — it is no longer listed in the settings navigation.
 </Note>
 
 ## Opening your profile
 
-Click your **profile picture** in the top-right corner of Genie, then select **Profile** (or go directly to `/account/profile`).
+In a workspace, click the account row at the bottom of the sidebar, choose **Settings** and then **Account** under your personal pages. Elsewhere in Genie, click your **profile picture** in the top-right corner and select **Settings**.
 
 ## Profile details
 
 <Steps>
   <Step title="Update your details">
-    Edit your **display name**, **contact email**, and **avatar URL** in the form. Your account also shows read-only badges for whether your email is verified, your current plan, and two-factor authentication status, plus your detected timezone.
+    Edit your **display name** and **contact email** in the form. Your account also shows read-only badges for whether your email is verified, your current plan, and two-factor authentication status, plus your detected timezone.
   </Step>
   <Step title="Save or reset">
     Click **Save** to apply your changes, or **Reset** to discard edits and revert the form to your last saved values.
@@ -30,6 +30,16 @@ Click your **profile picture** in the top-right corner of Genie, then select **P
 
 Genie also shows which method you originally signed in with (for example Google, GitHub, or email), based on your identity provider.
 
+### Your photo
+
+The large picture at the top of **Account** is the way to change it: press it (it shows a camera badge, and **Change photo** on hover or focus) and choose **Upload a picture**, **Take from a link** or **Remove photo**.
+
+- **Upload** a JPEG, PNG, WebP or GIF. A picture that is too large is first shrunk in your browser and refused only if it still doesn't fit.
+- **From a link** shows a preview of the picture at the address you paste; **Use** loads it once and Genie keeps its own copy. The link itself is never stored or shown to anyone.
+- Genie turns the picture upright, crops it square and stores its own copy without metadata. Replacing or removing your photo deletes the earlier upload.
+
+A photo you chose wins over the picture of any sign-in method, so signing in with Google or Microsoft doesn't replace it.
+
 ## Ask Genie AI to do it for you
 
 You don't have to fill out the form yourself — you can ask **Genie AI** in any workspace chat to read or change these settings on your behalf:
@@ -38,11 +48,11 @@ You don't have to fill out the form yourself — you can ask **Genie AI** in any
 - *"Change my name to Ada Lovelace."*
 - *"Switch me to dark mode."*
 
-Genie AI can read and update your display name, contact email, avatar, and interface theme this way. It always confirms identity-related changes (name and email) with you before saving.
+Genie AI can read and update your display name, contact email, photo, and interface theme this way. For your photo it takes a link to a picture, or a picture it [drew for you in the chat](/workspaces/overview#genie-ai-draws-pictures) — *"use that picture as my profile photo"* — with the same checks and crop as an upload. It always confirms identity-related changes (name and email) with you before saving.
 
 ## Credit batches
 
-The **Credit batches** section lists each individual grant of credits in your account — your monthly plan allowance, any top-ups you've purchased, and any adjustments — with its original amount, remaining amount, status (active or expired), and expiration date (or "No expiry" where that applies). Use the pagination controls to browse older batches.
+On **Plan & credits** (paid personal plans only), the **Credit batches** section lists each individual grant of credits in your account — your monthly plan allowance, any top-ups you've purchased, and any adjustments — with its original amount, remaining amount, status (active or expired), and expiration date (or "No expiry" where that applies). Use the pagination controls to browse older batches.
 
 <Tip>
   This is the most granular view of your credits. For a simpler summary of your current balance and renewal date, see [How Genie credits work](/billing/credits).
@@ -52,7 +62,7 @@ The **Credit batches** section lists each individual grant of credits in your ac
 
 ### Signing out
 
-Click **Sign out** to end your current session on this device.
+Choose **Logout** in the account menu at the bottom of the workspace sidebar (or in your profile menu elsewhere in Genie) to end your current session on this device. The **Sign-in** section of **Account** lists your sign-in methods but no longer holds a sign-out button.
 
 ### Deleting your account
 

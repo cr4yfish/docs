@@ -6,18 +6,21 @@ description: "Verwalte deine persönlichen Anzeigeeinstellungen und Push-Benachr
 Deine Konto-Einstellungen steuern persönliche Voreinstellungen, die für deine Genie-Erfahrung auf allen Workspaces und Geräten gelten.
 
 <Note>
-  Persönliche Einstellungen bestehen jetzt aus drei Seiten — **Konto**, **Benachrichtigungen** und **Tarif & Credits** — in derselben Navigation wie die Workspace-Einstellungen. Dein Name, deine Kontakt-E-Mail und dein Profilbild, früher auf einer eigenen Profilseite, findest du jetzt unter **Konto** (siehe [Kontoprofil](/de/account/profile)).
+  Persönliche Einstellungen bestehen aus zwei Seiten — **Konto** und **Benachrichtigungen** —, die zuletzt in derselben Navigation wie die Workspace-Einstellungen stehen, unter **Persönlich · nur für dich**. Dein Name, deine Kontakt-E-Mail und dein Foto, früher auf einer eigenen Profilseite, findest du unter **Konto** (siehe [Kontoprofil](/de/account/profile)). **Tarif & Credits** steht nicht mehr in der Navigation: Den Tarif, den ein Workspace bezahlt, findest du auf den Seiten **Allgemein** und **Abrechnung** des Workspace, und ein bezahlter persönlicher Tarif wird weiterhin unter `/account/settings/plan` verwaltet.
 </Note>
 
 ## Konto-Einstellungen öffnen
 
-Bist du innerhalb eines Workspace, klicke auf die Kontozeile unten in der Seitenleiste und wähle **Einstellungen** (verwaltest du den Workspace, öffnen sich die Workspace-Einstellungen; deine persönlichen Seiten stehen zuletzt in derselben Navigation). An anderer Stelle in Genie klicke oben rechts auf dein **Profilbild** und wähle **Einstellungen**. So oder so teilen sich Workspace-Einstellungen und persönliche Einstellungen dieselbe Navigation, sodass die jeweils andere Hälfte immer einen Klick entfernt ist.
+Bist du innerhalb eines Workspace, klicke auf die Kontozeile unten in der Seitenleiste und wähle **Einstellungen** (verwaltest du den Workspace, öffnen sich die Workspace-Einstellungen; deine persönlichen Seiten stehen zuletzt in derselben Navigation). An anderer Stelle in Genie klicke oben rechts auf dein **Profilbild** und wähle **Einstellungen**. So oder so teilen sich Workspace-Einstellungen und persönliche Einstellungen dieselbe Navigation, sodass die jeweils andere Hälfte immer einen Klick entfernt ist. Ohne Workspace enthält die Navigation nur deine persönlichen Seiten.
 
-## Die drei Seiten
+**Einstellungen verlassen.** Die Einstellungen öffnen sich wie ein Fenster über der App. **Zurück** bleibt oben in der Navigation angeheftet, und **Esc** tut von überall in den Einstellungen dasselbe: Beide bringen dich zu der Seite zurück, von der aus du die Einstellungen geöffnet hast. Hast du ungespeicherte Änderungen, fragt Genie zuerst *Ungespeicherte Änderungen verwerfen?*. Auf dem Smartphone enthält die Leiste oben das Menü (☰), das die Navigation öffnet.
 
-- **Konto** — dein Profil (Foto, Name, E-Mail), **Einstellungen** (Darstellung als Hell | Dunkel-Schalter und Sprache), **Anmeldung** (Haupt-Login, verknüpfte Anmeldungen, Abmelden) und **Konto löschen**.
+## Die Seiten
+
+- **Konto** — dein Profil (Foto, Name, E-Mail), **Einstellungen** (Darstellung als Hell | Dunkel-Schalter und Sprache), **Anmeldung** (Haupt-Login und verknüpfte Anmeldungen) und **Konto löschen**. Zum Abmelden nutzt du **Abmelden** im Kontomenü unten in der Workspace-Seitenleiste oder dein Profilmenü.
 - **Benachrichtigungen** — Push für dieses Gerät, Hinweise (Antworten von Genie AI, Ordner-Sync braucht Aufmerksamkeit) sowie E-Mail und Push pro Workspace.
-- **Tarif & Credits** — dein Tarif, Credits, Transaktionen und Credit-Pakete auf einer Seite. Die Navigation zeigt diese Seite nur, wenn du einen bezahlten persönlichen Tarif hast; alle anderen werden über ihren Workspace abgerechnet.
+
+Jede persönliche Seite sagt, dass sie nur für dich gilt, in jedem Workspace.
 
 ## Anzeigeeinstellungen
 
@@ -34,7 +37,7 @@ Schalte den **Dark Mode** ein oder aus, um zwischen der hellen und dunklen Genie
 Genie kann dir auf diesem Gerät Push-Benachrichtigungen schicken — zum Beispiel wenn ein Build fertig ist, fehlschlägt oder deine Aufmerksamkeit braucht. Verwalte sie im Bereich **Benachrichtigungen**:
 
 - **Benachrichtigungen auf diesem Gerät aktivieren** — schaltet Push-Benachrichtigungen für den Browser oder das Gerät ein, das du gerade verwendest. Dein Browser fragt dich beim ersten Mal um Erlaubnis.
-- **Deine Geräte** — listet jedes Gerät auf, auf dem du Benachrichtigungen aktiviert hast, damit du siehst, wo du benachrichtigt wirst.
+- **Deine Geräte** — listet jedes Gerät auf, auf dem du Benachrichtigungen aktiviert hast, damit du siehst, wo du benachrichtigt wirst. Jedes Gerät hat sein eigenes **Entfernen**; die Liste zeigt zwei und klappt die übrigen hinter **N weitere Geräte anzeigen** ein.
 - **Testbenachrichtigung senden** — sendet eine Beispielbenachrichtigung, um die Zustellung zu prüfen, bevor du dich darauf verlässt.
 - **Deaktivieren** — schaltet Benachrichtigungen nur für das aktuelle Gerät aus; andere aktivierte Geräte sind davon nicht betroffen.
 
@@ -49,14 +52,18 @@ Zwei Schalter steuern, welche Ereignisse dich benachrichtigen:
 
 ## Benachrichtigungs-Posteingang
 
-Nachrichten innerhalb eines Workspace — von Kolleg:innen, von [Auto](/de/workspaces/auto), vom Benachrichtigungsschritt eines Genie Agents oder von Genie AI — landen in deinem **Posteingang**. Öffne ihn über die Kontozeile unten in der Workspace-Seitenleiste: **Benachrichtigungen** ist der erste Eintrag und zeigt die Zahl ungelesener Nachrichten, und solange etwas ungelesen ist, trägt dein Avatar einen kleinen, dezenten Punkt an seiner Ecke (sein Tooltip nennt die Zahl).
+Nachrichten innerhalb eines Workspace — von Kolleg:innen, von [Auto](/de/workspaces/auto), vom Benachrichtigungsschritt eines Genie Agents oder von Genie AI — landen in deinem **Posteingang**. Öffne ihn über die **Glocke** neben der Kontozeile unten in der Workspace-Seitenleiste, die die Zahl ungelesener Nachrichten an ihrer Ecke trägt, oder über **Benachrichtigungen**, den ersten Eintrag des Kontomenüs. Solange etwas ungelesen ist, trägt dein Avatar außerdem einen kleinen, dezenten Punkt an seiner Ecke (sein Tooltip nennt die Zahl). Ist die Seitenleiste auf Icons eingeklappt, ist die Glocke ausgeblendet.
 
 Der Posteingang öffnet sich als Panel über der Workspace-Seite, auf der du gerade bist, und ist wie ein Mailprogramm aufgebaut: eine **Liste** kompakter Zeilen und ein **Lesebereich** für die gewählte. Auf einem breiten Bildschirm stehen beide nebeneinander und lassen einen Streifen der Seite frei, um daneben zu klicken; auf dem Smartphone oder in einem schmalen Fenster ist das Panel einspaltig, und der Lesebereich legt sich über die Liste, mit **Zurück zum Posteingang** an dieselbe Stelle in ihr. Über der Liste wechselst du zwischen **Alle** und **Ungelesen**. Jede Zeile hat zwei Zeilen — den Titel, dann Absender, den Anfang des Textes und das Datum (bei heutigen die Uhrzeit) —, und ungelesene Zeilen sind fett mit einem Punkt. Neue Benachrichtigungen erscheinen von selbst — eine Aktualisieren-Schaltfläche gibt es nicht.
 
 - **Drück auf eine Zeile**, um sie im Lesebereich zu lesen; das markiert sie als gelesen. Solange du keine gewählt hast, sagt der Lesebereich *Wähle eine Benachrichtigung aus, um sie zu lesen*. Vom Lesebereich aus führt **Öffnen** zu dem, worum es geht (wenn sie auf etwas verweist), und **Fragen** startet einen Genie-AI-Chat darüber.
 - **Die Kopfzeile der Liste enthält die Aktionen des Posteingangs als Icons:** **Alle als gelesen markieren** (nur, solange etwas ungelesen ist), **Neue Benachrichtigung** für Mitglieder mit der Berechtigung zum Benachrichtigen (standardmäßig Owner und Admins) — schreib eine kurze Nachricht an ausgewählte Kolleg:innen oder alle im Workspace — und **Benachrichtigungseinstellungen**.
 
-Unter **Persönliche Einstellungen → Benachrichtigungen** hat jeder Workspace eine eigene Zeile mit Schaltern dafür, ob seine Benachrichtigungen dich auch per **Push** und per **E-Mail** erreichen. In jedem Fall bleibt die Nachricht im Posteingang. Genie AI kann deinen Posteingang lesen, Nachrichten als gelesen markieren, diese Schalter ändern und dir eine Benachrichtigung senden; an Kolleg:innen sendet es eine, sobald du auf einer Karte bestätigst.
+**Wartet auf dich.** Manche Benachrichtigungen warten auf deine Entscheidung: Ein Mitglied möchte eine Quelle freischalten lassen, eine Delegation muss genehmigt werden, oder eine Quellen-Anfrage ist seit drei Tagen offen. Sie gehen nur an Personen, die darüber entscheiden dürfen. Solange eine solche Zeile ungelesen ist, steht dort in warmem Bernstein *Wartet auf dich* und worum es geht, und ihr Titel nennt, wer was möchte. Im Lesebereich zeigt eine **Entscheidungskarte** die Anfrage mit **Ablehnen** und **Freischalten …** (**Genehmigen** bei einer Delegation); beim Freischalten einer Quelle fragt sie zuerst, für welche Teams. Die Karte liest die Anfrage immer neu: War ein anderer Admin schneller, sagt sie, wer entschieden hat, statt Schaltflächen zu zeigen. Eine Entscheidung, egal wo, markiert die Benachrichtigung für alle Admins als gelesen. **In Verbindungen öffnen** bringt dich zur Anfrage unter **Einstellungen → Verbindungen**. Kommt eine solche Anfrage, während du in Genie bist, erscheint unten ein kurzer Hinweis mit **Später** und **Ansehen**; mehrere auf einmal werden zu einem Hinweis mit **Alle Anfragen**. Wer gefragt hat, erfährt die Antwort mit einer eigenen Benachrichtigung.
+
+**Deine erste Synchronisierung.** Hat der erste Import eines Ordner-, Postfach- oder Chat-Syncs, den du eingerichtet hast, eine Weile gedauert, sagt dir eine Benachrichtigung, dass er fertig ist — zum Beispiel *Google Drive ist synchronisiert*.
+
+Unter **Persönliche Einstellungen → Benachrichtigungen** hat jeder Workspace eine eigene Zeile mit Schaltern dafür, ob seine Benachrichtigungen dich auch per **Push** und per **E-Mail** erreichen. In jedem Fall bleibt die Nachricht im Posteingang. Die Seite listet deine ersten 20 Workspaces (*Die ersten 20 von N*) mit **Alle anzeigen** für den Rest. Wo du über Anfragen entscheidest — du verwaltest Integrationen oder genehmigst Delegationen —, hat die Zeile eines Workspace eine eingerückte Zeile **Anfragen an Admins** mit eigenen E-Mail- und Push-Schaltern für diese Anfragen; beide sind standardmäßig an. Genie AI kann deinen Posteingang lesen, Nachrichten als gelesen markieren, diese Schalter ändern und dir eine Benachrichtigung senden; an Kolleg:innen sendet es eine, sobald du auf einer Karte bestätigst.
 
 ## Verknüpfte Anmeldungen
 
