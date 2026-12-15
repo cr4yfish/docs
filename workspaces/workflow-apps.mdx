@@ -13,15 +13,15 @@ Most projects you build in Genie have a UI — pages someone opens and clicks ar
 
 A Genie Agent is a short sequence of **steps**. Each step does one thing, and a later step can use an earlier step's result — for example, the AI step can use the email address the database step just looked up. You don't wire this up by hand: Genie figures out the order automatically from what you type.
 
-Sixteen kinds of step are available today:
+Seventeen kinds of step are available today:
 
 | Step | What it does |
 |---|---|
 | **Workspace table** | Reads or writes rows in one of your workspace's own tables — no Genie Cloud project needed. The same tables a [Genie Tool](/workspaces/genie-tools) can show. It can write thousands of rows at once, update-or-add by key fields, walk a table page by page, and group and total over every matching row (count, sum, average, median and more, by up to three fields) — see [Where the data lives](/workspaces/genie-tools#where-the-data-lives) |
-| **HTTP** | Calls an external URL — send a webhook, hit a third-party API. It can also send files kept on table rows as short-lived links — see [Send a row's files](#send-a-rows-files) |
+| **HTTP** | Calls an external URL — send a webhook, hit a third-party API. A large response is kept whole, and **pick** keeps just one part of a JSON answer — see [Large results](#large-results). It can also send files kept on table rows as short-lived links — see [Send a row's files](#send-a-rows-files) |
 | **Code** | Runs a short JavaScript or Python program over what earlier steps returned — score, join, rank or reshape rows — in an isolated sandbox with no internet access. It can also read stored files and whole workspace tables, and write tables back. See [The Code step](#the-code-step) |
 | **AI** | Asks Genie's AI to do something as one step in the flow — summarize, draft a message, make a decision |
-| **Connected app** | Calls a tool on one of your workspace's [connected integrations](/workspaces/integrations) — Linear, Notion, Outlook, and more — or on **Genie itself**, always available as a built-in connected app with nothing to set up |
+| **Connected app** | Calls a tool on one of your workspace's [connected integrations](/workspaces/integrations) — Linear, Notion, Outlook, and more — or on **Genie itself**, always available as a built-in connected app with nothing to set up. A step on a [custom API](/workspaces/integrations#connect-any-rest-api) is checked when you save: the operation must still exist and the arguments must match it. Your own custom APIs come first in the step picker |
 | **Notification** | Pushes a notification into the Genie app, to whoever ran the agent, to the agent's owner, or to the owner and the agent's [followers](#get-an-agents-notifications). Its output includes the title and message it sent, so an agent whose whole job is the notification can return what it said |
 | **Web search** | Searches the live web. **Quick** returns the results as data — titles, links, snippets — for a later step to use; **Deep** researches one question in a loop and returns a cited report, a step that takes minutes and uses credits. A time limit (up to 20 minutes) bounds a deep search, and hitting it keeps what was found |
 | **Read a webpage** | Reads one page through Genie's safe page reader (the same one Genie AI uses in chat) and returns its text |
@@ -34,6 +34,7 @@ Sixteen kinds of step are available today:
 | **Ontology** | Searches, reads, or changes your workspace's [knowledge model](/workspaces/overview#knowledge-model) — entities, relationships, and classes |
 | **Loop** | Repeats a set of steps over a list, a fixed number of times, or while a condition holds. See [Looping](#looping) |
 | **Variable** | Keeps a named value — a running total, a counter — across a loop's passes. See [Looping](#looping) |
+| **Read a large result** | Reads one page — rows or text — of an earlier step's result that was too large to travel with the run. See [Large results](#large-results) |
 
 <Note>
 **Database** and **Edge function** steps are retired for Genie Agents. An agent no longer uses a Genie Cloud database at all, so it can't fail because your workspace has none. Read and write data with **Workspace table** steps and compute with a **Code** step instead. An older agent that still has one of these steps keeps loading and drawing, but the step shows a *rebuild this step* note and fails when it runs — ask Genie AI to rebuild it. [Genie Tool](/workspaces/genie-tools) pages are not affected.
@@ -199,6 +200,25 @@ Files kept on a [workspace table row](/workspaces/genie-tools#files-on-a-row) �
 
 Inside a text the links arrive one per line (`- bug.png (image/png, link valid until …): https://…`); elsewhere as a list of name, type, link and expiry. Each link is valid for about an hour, a run sends a limited number of them (20 by default), and only files on rows the run may read in its own workspace go out. A Genie Tool page can't send files this way.
 
+## Large results
+
+A step's result that is too large to travel through the run — a long transcript, a big API response, a whole document — is no longer cut off. Genie keeps the whole of it with the run, and later steps see its first part (about 20,000 characters) and can reach the rest:
+
+| What you want | How |
+|---|---|
+| Only one part of a JSON response | **pick** on the **HTTP** step names a path, such as `data.items`; that part becomes the step's body |
+| To walk a large value in a loop | A **Read a large result** step reads one page at a time: rows from a JSON list, JSON lines or a CSV with a header line, or text. Start at `0` and hand each page's `nextOffset` to the next pass |
+| Its rows in a workspace table | A **Workspace table** insert or upsert whose values are one reference into the stored result writes every row, carrying on over as many passes as it needs, and never writes a row twice |
+
+- **HTTP responses are read as they arrive**, with no size cap of their own. A large download from a server that serves byte ranges — a `GET` whose size and version the server states — is fetched in parts over several steps and resumes from the parts already stored, so one file can take longer than a single step may run. When a response can't be fetched that way, the step's result says why. This works at the top level of an agent's own steps; inside a called agent, fetch the file at the top level and hand the result on.
+- **A Knowledge step's read hands on the whole document**, however long.
+- **The run shows what was stored.** A step's card leads with *Stored · 46 MB*, and when a run's own result is too long for its page, each cut output has **Read the rest**, one page at a time.
+- **Genie AI reads them too**: a page of a stored result's rows or text, or every row written into a workspace table.
+- **Bounded.** By default one stored value holds up to 100 MB, all values of one run 1 GB and all values of a workspace 10 GB; a value over that fails its step with a message naming the limit. Values are kept for 30 days. After that, a run shows only their first part, and a step reading one says it is no longer kept — run the agent again.
+- **How much a loop can page.** A page is what fits one step's result, and a run has at most 500 steps, so paging through steps covers a few megabytes. To move more, write the rows into a workspace table and read the table.
+
+A [Genie Tool](/workspaces/genie-tools) page has no run to keep anything with: there a large response is still cut, and a **Read a large result** step can't run. **Test this step** in the editor shows only the first part, too.
+
 ## Managing an agent
 
 The **Genie Agents** page lists every agent in your workspace — as cards or as a table, whichever you'd rather browse (switch between them from the view toggle; your choice is remembered). Each agent's settings menu (**⋯**) — on its card, its row, and the editor toolbar — gives you:
@@ -320,7 +340,7 @@ An AI step draws credits the same way sending a message in chat does. Steps that
 - A scheduled agent is checked for its next run at least every 10 minutes, so schedules finer than that aren't meaningful — Genie won't accept one.
 - Agents can call agents that call agents, up to 5 levels deep. An agent can never end up inside its own call, directly or through others — Genie refuses to save such a loop, and the agent picker greys out agents that already call this one.
 - Starting agents in the background is limited, by default: up to **50 starts per run**, and in any 24 hours up to **200 starts per person from one tool** and **1,000 starts of one agent** from tools, and as many again from other runs. A run started by a run counts one level deeper, and a chain of such starts stops at **3 levels**. An agent that runs one at a time holds up to **500 waiting runs** by default; past that a start is refused rather than queued, while mail, folder and stage-change triggers hold their new items until there is room. When a run finishes, the next waiting run starts right away, oldest first.
-- Each step hands on at most about **20,000 characters**. A longer result — a long transcript, a big API response — is cut at its end and marked as partial, so a later step or condition can tell. An **HTTP** step always keeps its status code. A document filed from a cut result ends with a note saying it is incomplete, and a **Connected app** step that needs a field lost in the cut fails instead of running without it.
+- Each step hands on about **20,000 characters** directly. A longer result — a long transcript, a big API response — is kept whole with the run, and later steps see its first part, marked as partial, so a step or condition can tell — see [Large results](#large-results). Where nothing can be kept (a Genie Tool page, a step test, or when storage can't take it), the result is cut at its end instead. An **HTTP** step always keeps its status code. A document filed from a cut result ends with a note saying it is incomplete, and a **Connected app** step that needs a field lost in the cut fails instead of running without it.
 
 ## Related pages
 

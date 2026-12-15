@@ -4,6 +4,59 @@ description: "Wöchentliche Produkt-Updates für Genie — neue Funktionen, Verb
 mode: "center"
 ---
 
+<Update label="15. Dezember 2026" description="Wöchentliches Release">
+
+Umfasst, was vom 9. bis 14. Dezember erschienen ist. SQL-Server-Warehouses und Power BI kommen zu den verknüpften Quellen, die Quellen-Seite ist neu um das gebaut, was zu tun ist, du kannst auf eine Nachricht antworten und Genie AI Bilder zeichnen lassen, Mitglieder können ihre Admins um Rechte und Quellen bitten, und Workspaces mit Tarif werden monatlich in US-Dollar abgerechnet.
+
+## Neue Funktionen
+
+- **SQL-Server-Warehouses.** Verknüpfe ein SQL-Server-Warehouse so wie Captiva One: Nichts wird kopiert, die Tabellen, die du auswählst, kommen ins Wissensmodell, und Genie übersetzt ihre technischen Namen in lesbare. Große Warehouses bekommen eine Übersicht und einen Katalog, du kannst eine Tabellenliste einfügen oder hochladen, und Genie AI kann lesendes SQL ausführen. Siehe [SQL-Server-Warehouses](/de/workspaces/integrations#sql-server-warehouses).
+- **Power BI.** Jedes Mitglied verbindet sein eigenes Power-BI-Konto. Genie AI liest dessen Workspaces, Modelle und Berichte, führt DAX-Abfragen aus und erklärt, wie ein Modell aufgebaut ist — es schreibt nie. Siehe [Power BI](/de/workspaces/integrations#power-bi).
+- **Dasselbe in zwei Quellen.** Abgleichsregeln verbinden Datensätze über verknüpfte Quellen hinweg — etwa ein Objekt im Warehouse und das passende Objekt in Captiva One. Genie schlägt Regeln vor und prüft sie, du siehst sie dir vorab an und bestätigst sie, und abgeglichene Datensätze zeigen *Auch in …*. Siehe [Dasselbe in zwei Quellen](/de/workspaces/integrations#dasselbe-in-zwei-quellen).
+- **Eine Quelle anfragen.** Mitglieder können einen Admin bitten, eine Quelle einzuschalten. Admins geben sie für alle oder für ausgewählte Teams frei und können jeden Connector auf Teams beschränken. Siehe [Eine Quelle anfragen](/de/workspaces/integrations#eine-quelle-anfragen).
+- **Dienste von Microsoft 365 und Google auswählen.** Ein Schalter pro Dienst, die Zahl der Anmeldungen, die deine Auswahl braucht, und dann Schritt für Schritt durch sie hindurch. Siehe [Auswählen, welche Dienste du verbindest](/de/workspaces/integrations#auswählen-welche-dienste-von-microsoft-365-und-google-du-verbindest).
+- **Eine fertige Anfrage für die IT.** Braucht Microsoft die Zustimmung eines Admins, gibt dir Genie eine Nachricht und einen Zustimmungslink für die IT, eine Prüfseite für die IT und verfolgt die Anfrage, bis sie zugestimmt ist. Siehe [Wenn deine IT zustimmen muss](/de/workspaces/integrations#wenn-deine-it-zustimmen-muss).
+- **E-Mail-Anhänge und Teams-Kanäle.** Ein synchronisiertes Postfach legt die Anhänge jeder Nachricht als eigene Dokumente ab, und deine eigene Teams-Kopie kann die Kanäle der Teams enthalten, in denen du bist. Siehe [Das eigene Postfach synchronisieren](/de/workspaces/integrations#das-eigene-postfach-synchronisieren).
+- **Auf eine Nachricht antworten.** Antworte auf jede Chat-Nachricht über ihr Menü; deine Nachricht zitiert das Original und springt dorthin zurück. Siehe [Auf eine Nachricht antworten](/de/workspaces/overview#auf-eine-nachricht-antworten).
+- **Genie AI zeichnet Bilder.** Für Antworten, Tools, Präsentationen, Titelbilder oder dein Profilfoto — und es kann von einem Bild ausgehen, das du angehängt hast. Siehe [Genie AI zeichnet Bilder](/de/workspaces/overview#genie-ai-zeichnet-bilder).
+- **Unter-Chats, die miteinander reden.** Unter-Chats sind als *Nur lesen* oder *Ändert* markiert, senden Zwischenstände und schreiben einander, und große Aufgaben laufen als gestaffelte Flotten auf einer Karte. Siehe [Unter-Chats](/de/workspaces/overview#genie-ai-teilt-große-fragen-in-unter-chats-auf).
+- **KI-Prüfung der Prüfliste.** Genie entscheidet die Duplikate und Vorschläge, bei denen es sicher ist, als Auto deines Workspaces — rückgängig zu machen — und überlässt den Rest einem Menschen. Siehe [Wissensmodell](/de/workspaces/overview#wissensmodell).
+- **Deine eigene Projektreihenfolge.** Ziehe Projektkarten an ihrem Griff, nutze *Ganz nach oben/unten* oder klicke mit rechts auf eine Karte; Genie AI und MCP-Clients können sie ebenfalls umordnen. Siehe [Projektseite](/de/workspaces/overview#projektseite).
+- **E-Rechnungen in Word-PDFs.** Genie AI bettet ZUGFeRD/Factur-X-XML in das PDF eines Dokuments ein und liest es in PDFs, die du anhängst. Siehe [Word-Dokumente](/de/workspaces/overview#word-dokumente).
+- **Anfragen von Mitgliedern.** *Mehr Rechte anfragen* und *Löschung anfragen* gehen an die Admins des Workspaces, die sie in einem Anfragen-Panel oder direkt aus dem Posteingang entscheiden. Siehe [Anfragen von Mitgliedern](/de/workspaces/members#anfragen-von-mitgliedern).
+- **Ein Element mit einer Person teilen.** Teile eine einzelne Klasse, einen Prozess, eine Eigenschaft oder eine Beziehung mit einer Person, mit *Darf ansehen*, *Darf bearbeiten* oder *Vollzugriff*. Siehe [Ein Element mit einer Person teilen](/de/workspaces/members#ein-element-mit-einer-person-teilen).
+- **Workspace-Abrechnung in USD.** Workspaces mit Tarif bekommen eine Monatsrechnung und werden nie durch Credits gestoppt; stattdessen begrenzt ein Monatsbudget, das du festlegst, die Ausgaben. Siehe [Workspace-Abrechnung in USD](/de/billing/plans#workspace-abrechnung-in-usd).
+- **Große Agenten-Ergebnisse bleiben ganz.** Große Schrittergebnisse, HTTP-Antworten und Knowledge-Lesevorgänge werden mit dem Lauf gespeichert, und ein Schritt *Großes Ergebnis lesen* erreicht den Rest. Siehe [Große Ergebnisse](/de/workspaces/workflow-apps#große-ergebnisse).
+- **Eigene Ansichten und Navigation in Genie Tools.** Eigener Code kann den Inhalt eines Bausteins neu zeichnen und behält dabei Seitenwechsel, Auswahl und Formulare, und die Seitenliste eines Tools kann eine Seitenleiste, eine Leiste oben oder gar nichts sein. Siehe [Wenn ein Baustein genau so aussehen soll](/de/workspaces/genie-tools#wenn-ein-baustein-genau-so-aussehen-soll).
+- **Neue MCP-Tools.** `remove_expired_workspace_invites`, `list_membership_changes`, `list_workspace_builds`, `move_workspace_build`, `arrange_workspace_builds`, `get_home_overview` und `set_home_overview_hidden`. Siehe [Workspace-Verwaltung](/de/workspaces/mcp-api#workspace-verwaltung).
+
+## Updates
+
+- **Eine neue Quellen-Seite.** *Zu erledigen*, *Verbunden* und *Weitere verbinden*, mit Paketen, einzeiligen Karten und einer Live-Statuskarte für jede Quelle. Ein verbundenes Laufwerk oder Postfach wird sofort synchronisiert, und der Posteingang sagt dir, wenn ein langer erster Import fertig ist. Siehe [Wo Integrationen liegen](/de/workspaces/integrations#wo-integrationen-liegen).
+- **Deine eigene Anmeldung.** Sieh, welches Konto eine Quelle nutzt, trenne deine eigene Anmeldung und verwalte das Teilen; Microsoft fragt nur nach dem, was eine Quelle braucht. Siehe [Geteilte vs. persönliche Verbindungen](/de/workspaces/integrations#geteilte-vs-persönliche-verbindungen).
+- **Chat-Bots unter Wissen teilen.** Der Slack-Bot, der Teams-Bot und die WhatsApp-Nummer sind umgezogen, und Beiträge aus Kanälen tragen eine Markierung *über Slack*. Siehe [Genie auf WhatsApp, Slack und Teams](/de/workspaces/chat-channels).
+- **Eine Nutzer-Seite.** Workspace-Einstellungen → **Nutzer** hat die Tabs *Nutzer* und *Teams*; Einladungen stehen in der Liste, lassen sich erneut senden oder zurückziehen, und abgelaufene auf einmal entfernen. Wer jemanden entfernt, kann ihn per E-Mail benachrichtigen. Siehe [Personen](/de/workspaces/members#personen).
+- **Admins und Admins.** Ein Admin kann einen anderen Admin in ein Team aufnehmen oder aus einem gewöhnlichen Team nehmen; nur der Eigentümer nimmt Admins aus Admins heraus. Siehe [Personen](/de/workspaces/members#personen).
+- **Neue Einstellungs-Navigation.** Einstellungen gliedern sich in Daten, Verbindungen und Administration, mit einer Ontologie-Seite, die jedes Mitglied öffnen kann, und darunter den Partnersystemen. Die persönlichen Einstellungen sind auf Konto und Benachrichtigungen geschrumpft. Siehe [Konto-Einstellungen](/de/account/settings#die-seiten).
+- **Nachrichten, während Genie antwortet.** Eine Folgenachricht erscheint sofort als deine Blase, mit *Wird gesendet*, *Zugestellt* und *Gelesen*. Siehe [Eine Nachricht senden, während Genie noch antwortet](/de/workspaces/overview#eine-nachricht-senden-während-genie-noch-antwortet).
+- **Benannte Schritte und klarere Fehler.** Schritte tragen Namen, Tool-Karten klappen hinter ihnen ein, und ein Fehler sagt, was passiert ist, und bietet die Aktion an, die hilft. Siehe [Tipp-Blase und Schrittliste](/de/workspaces/overview#tipp-blase-und-schrittliste).
+- **Der Einrichtungsassistent ist ein normaler Chat.** In deinem Verlauf angeheftet, mit allen Tools und einem neuen optionalen Schritt, um Jira, Pipedrive, DATEV oder jede API zu verbinden. Siehe [Die Schritte](/de/workspaces/setup-guide#die-schritte).
+- **Dein Workspace auf einen Blick.** Sobald die Wissenskarte weg ist, zeigt die Startseite für jede Quelle, was gelesen und synchronisiert wurde. Siehe [Startseite](/de/workspaces/overview#startseite).
+- **Titelbilder und Profilfotos.** Agenten, Tools, Apps und Vorlagen bekommen Titelbilder mit *Titelbild erzeugen*; Dokumente haben keins mehr. Lade ein Profilfoto hoch oder übernimm eins von einem Link. Siehe [Dein Foto](/de/account/profile#dein-foto).
+- **Governance.** Eine monatliche Zeile in den Budgets, Live-Zahlen in der Übersicht und ein vollständiger Pfad auf jeder Seite. Siehe [Budgets](/de/workspaces/governance#budgets).
+- **Tools füllen den Bildschirm.** Tools nutzen das ganze Fenster und füllen die Chat-Arbeitsfläche, deren Leiste Umbenennen, Öffnen und Löschen bietet. Siehe [Ein Tool bauen](/de/workspaces/genie-tools#ein-tool-bauen).
+- **Sieh, woher eine synchronisierte Zeile kommt.** In einem Genie Tool trägt eine Zeile aus einer verknüpften Quelle, einem Warehouse oder einer Datensatz-Synchronisierung ein Abzeichen für ihre Quelle und ihren Sync-Stand; **Jetzt lesen** holt sie sofort aus ihrer Quelle. Siehe [Genie Tools](/de/workspaces/genie-tools#ein-tool-bauen).
+- **Getestete REST-Operationen und seitenweise Listen** in eigenen API-Integrationen. Siehe [Jede REST-API verbinden](/de/workspaces/integrations#jede-rest-api-verbinden).
+
+## Fixes
+
+- **Postfach-Sync legt alle E-Mails ab.** Newsletter und Einladungen werden nicht mehr als *Kein Wissen* übersprungen.
+- **Die Suche in verknüpften Datensätzen fragt jede Klasse**, nicht nur die ersten acht, und eine verknüpfte Quelle wird weiter verfolgt, nachdem das Mitglied, das sie verknüpft hat, gegangen ist.
+- **Präsentationen.** Eine Folie bleibt erhalten, wenn ein Feld nicht in ihr Design passt, und eine Präsentation, die nicht gespeichert werden konnte, bleibt als *Nicht gespeichert* markiert.
+- **MCP-Anmeldung richtig beschrieben.** Zugriffstoken gelten eine Stunde, danach meldet sich der Client neu an. Siehe [Authentifizierung](/de/workspaces/mcp-api#authentifizierung).
+
+</Update>
+
 <Update label="9. Dezember 2026" description="Wöchentliches Release">
 
 Umfasst, was am 8. Dezember erschienen ist. Die Seitenleiste beginnt mit **Neuer Chat**, das Kontomenü hat nur noch drei Einträge, die Wissenskarte auf der Startseite lässt sich mit einem Klick ausblenden, und der Erstellen-Dialog sagt, für wen jede Art gedacht ist.
@@ -486,7 +539,7 @@ Umfasst, was am 19. November erschienen ist. Der Chatverlauf bekommt ein Zeilenm
 
 ## Aktualisierungen
 
-- **Einstellungen öffnen sich beim Workspace.** Die Einstellungs-Navigation führt jetzt zuerst die Abschnitte des Workspace und zuletzt deine persönlichen Seiten auf und scrollt zu der Seite, auf der du bist. **Tarif & Credits** erscheint nur mit einem bezahlten persönlichen Tarif. Siehe [Kontoeinstellungen](/de/account/settings#die-drei-seiten).
+- **Einstellungen öffnen sich beim Workspace.** Die Einstellungs-Navigation führt jetzt zuerst die Abschnitte des Workspace und zuletzt deine persönlichen Seiten auf und scrollt zu der Seite, auf der du bist. **Tarif & Credits** erscheint nur mit einem bezahlten persönlichen Tarif. Siehe [Kontoeinstellungen](/de/account/settings#konto-einstellungen-öffnen).
 - **Keine Suchzeile in der Seitenleiste.** Die Zeilen der Seitenleiste sind jetzt nur noch Orte, zu denen du gehst. Die Suche bleibt auf **⌘K** (Strg+K) oder, auf dem Handy, auf der Suchschaltfläche in der oberen Leiste. Siehe [Die Befehlspalette](/de/workspaces/overview#die-befehlspalette).
 - **Luftigerer Chatverlauf.** Die Datumsgruppen im Chatverlauf haben mehr Abstand, sodass sich eine lange Liste leichter überfliegen lässt.
 - **Umbenennen und Anpinnen über MCP.** `rename_workspace_chat` kann auch Icon und Farbe eines Chats setzen. Sowohl dieses Tool als auch `pin_workspace_chat` geben jetzt einen Fehler zurück, wenn du den Chat nur lesen kannst. Siehe [MCP API](/de/workspaces/mcp-api#workspace-chat).

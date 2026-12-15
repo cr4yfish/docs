@@ -55,20 +55,37 @@ Preise sind in Euro (€) angegeben und exklusive Steuern. Genie hat seinen Sitz
 
     - Alles aus Genie, plus:
     - **Dedizierte Workspaces** mit Rollen und Berechtigungen für dein Team
-    - **Sitzplatzbasierte Abrechnung** — eine feste monatliche Workspace-Gebühr plus eine Gebühr pro Sitzplatz für jedes Teammitglied. Jeder Sitzplatz erhält das volle Credit-Kontingent deiner gewählten Stufe (Genie, Plus, Pro oder Ultra).
+    - **Sitzplatzbasierte Abrechnung** — eine feste monatliche Workspace-Gebühr plus eine Gebühr pro Sitzplatz für jedes Teammitglied.
+    - **Eine monatliche Rechnung in USD** — Credits begrenzen einen Workspace mit Tarif nie; das macht ein Monatsbudget, das du festlegst. Siehe [Workspace-Abrechnung in USD](#workspace-abrechnung-in-usd).
     - **EU-Datenresidenz** — deine Daten verlassen nie die EU
     - **DSGVO-konform**, voll enterprise-tauglich
     - Deine Daten werden nie für KI-Training verwendet
     - Support per E-Mail, WhatsApp, Telefon und Slack
 
     <Note>
-      Starte ein Teams-Abo unter **Einstellungen → Abrechnung** in einem bestehenden Workspace, oder wähle auf der [Preisseite](https://genie.app/pricing) „Für mein Team", um gleichzeitig einen neuen Workspace anzulegen. Du legst vorab fest, wie viele Sitzplätze du kaufst — Einladungen werden derzeit nicht blockiert, wenn ein Workspace voll ist, aber jeder Sitzplatz wird weiterhin abgerechnet, halte die Anzahl also im Einklang mit deinem Team — und Workspace-Eigentümer oder Admins können jederzeit im Tab Abrechnung Sitzplätze hinzufügen oder entfernen. Wird ein Sitzplatz durch das Entfernen eines Mitglieds frei, sinkt deine Rechnung nicht automatisch — reduziere die Sitzplatzanzahl selbst, wenn du sie nicht mehr brauchst.
+      Ein Workspace ohne Tarif zeigt unter **Einstellungen → Abrechnung** eine Upgrade-Karte, die zur [Preisseite](https://genie.app/pricing) führt; dort legt „Für mein Team" auch gleich einen neuen Workspace an. Du legst vorab fest, wie viele Sitzplätze du kaufst — jeder Sitzplatz wird abgerechnet, halte die Anzahl also im Einklang mit deinem Team. Wird ein Sitzplatz durch das Entfernen eines Mitglieds frei, sinkt deine Rechnung nicht automatisch. Um den Tarif zu ändern, frage die Änderung auf der Abrechnungsseite an.
     </Note>
   </Tab>
   <Tab title="Enterprise">
     Enterprise ist für große Organisationen mit individuellen Anforderungen. [Kontaktiere uns](https://genie.app/contact), um eine maßgeschneiderte Lösung zu besprechen.
   </Tab>
 </Tabs>
+
+## Workspace-Abrechnung in USD
+
+Ein Workspace mit Tarif — Teams oder Enterprise — bekommt eine **monatliche Rechnung** vom Genie-Team, in US-Dollar. Credits lehnen seine Arbeit nie ab, stoppen oder pausieren sie nicht: Chats, Builds, Agenten und Auto laufen weiter, egal was ein Credit-Guthaben sagt. Seine Ausgaben begrenzt stattdessen ein **Monatsbudget** in USD, das der Workspace selbst festlegt.
+
+**Einstellungen → Abrechnung** liest sich von oben nach unten:
+
+1. **Status** — ein Urteil in Worten, das dringendste zuerst: Eine Zahlung ist fällig, das Budget dieses Monats ist erreicht oder fast erreicht (ab 80 %), der Tarif endet, oder alles ist in Ordnung. Darunter der Schritt, der es behebt — im Stripe-Portal bezahlen, **Budget erhöhen** oder eine Änderung beim Genie-Team anfragen.
+2. **Dieser Monat** — was der Workspace in diesem Kalendermonat (UTC) in USD ausgegeben hat und, mit Budget, ein Balken mit dem, was übrig ist. Darunter das eine Feld des Budgets: **Monatsbudget**, **Speichern** und **Kein Limit**.
+3. **Ausgaben pro Tag in diesem Monat** — ein Diagramm und eine Liste; wer das Budget ändern darf, sieht auch die fünf Personen mit den höchsten Ausgaben des Monats.
+4. **Zahlung & Rechnungen** — Karte und Rechnungsadresse (geändert im Stripe-Portal), die neuesten Rechnungen mit PDF und die Kündigung zum Ende des Zeitraums. Ein Tarif, den das Genie-Team ohne Stripe eingerichtet hat, schickt seine Rechnungen per E-Mail.
+5. **Weitere Ausgabenlimits** — ein Link zu den Tages-, Mitglieds- und Laufbudgets unter [Budgets in Governance](/de/workspaces/governance#budgets).
+
+**Das Monatsbudget** gilt für jeden Kalendermonat, bis du es änderst, und zählt ab dem 1. Ist es erreicht, pausiert KI-Arbeit, die der Workspace bezahlt, bis zum nächsten Monat, mit einer Meldung, wer es erhöhen kann. Wer die Abrechnung oder Governance verwalten darf, legt es fest, zwischen 0,01 $ und 1.000.000 $; alle, die die Abrechnung sehen dürfen, können es lesen. Standardmäßig ist keines festgelegt.
+
+Genie AI und [MCP](/de/workspaces/mcp-api#workspace-verwaltung)-Clients lesen dasselbe: die Ausgaben dieses Monats, das Budget, was übrig ist, und das Urteil; Genie AI listet außerdem die Rechnungen. Tarife, Sitzplätze und das Budget werden in der App geändert.
 
 ## Den richtigen Tarif wählen
 

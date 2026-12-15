@@ -13,15 +13,15 @@ Die meisten Projekte, die du in Genie baust, haben eine Oberfläche — Seiten, 
 
 Ein Genie Agent ist eine kurze Abfolge von **Schritten**. Jeder Schritt erledigt eine Sache, und ein späterer Schritt kann das Ergebnis eines früheren nutzen — zum Beispiel kann der KI-Schritt die E-Mail-Adresse verwenden, die der Datenbank-Schritt gerade nachgeschlagen hat. Das musst du nicht selbst verdrahten: Genie ermittelt die Reihenfolge automatisch aus dem, was du eingibst.
 
-Aktuell stehen sechzehn Arten von Schritten zur Verfügung:
+Aktuell stehen siebzehn Arten von Schritten zur Verfügung:
 
 | Schritt | Was er tut |
 |---|---|
 | **Workspace-Tabelle** | Liest oder schreibt Zeilen in einer der eigenen Tabellen deines Workspace — kein Genie-Cloud-Projekt nötig. Dieselben Tabellen, die ein [Genie Tool](/de/workspaces/genie-tools) anzeigen kann. Er kann Tausende Zeilen auf einmal schreiben, anhand von Schlüsselfeldern aktualisieren oder hinzufügen, eine Tabelle Seite für Seite durchgehen und über alle passenden Zeilen gruppieren und summieren (Anzahl, Summe, Durchschnitt, Median und mehr, nach bis zu drei Feldern) — siehe [Wo die Daten liegen](/de/workspaces/genie-tools#wo-die-daten-liegen) |
-| **HTTP** | Ruft eine externe URL auf — sendet einen Webhook, spricht eine externe API an. Er kann auch Dateien, die an Tabellenzeilen hängen, als kurzlebige Links mitsenden — siehe [Dateien einer Zeile senden](#dateien-einer-zeile-senden) |
+| **HTTP** | Ruft eine externe URL auf — sendet einen Webhook, spricht eine externe API an. Eine große Antwort wird vollständig aufbewahrt, und **pick** behält nur einen Teil einer JSON-Antwort — siehe [Große Ergebnisse](#große-ergebnisse). Er kann auch Dateien, die an Tabellenzeilen hängen, als kurzlebige Links mitsenden — siehe [Dateien einer Zeile senden](#dateien-einer-zeile-senden) |
 | **Code** | Führt ein kurzes JavaScript- oder Python-Programm über das aus, was frühere Schritte geliefert haben — Zeilen bewerten, verknüpfen, sortieren oder umformen —, in einer isolierten Sandbox ohne Internetzugang. Er kann auch gespeicherte Dateien und ganze Workspace-Tabellen lesen und Tabellen zurückschreiben. Siehe [Der Code-Schritt](#der-code-schritt) |
 | **KI** | Bittet Genies KI, als ein Schritt im Ablauf etwas zu erledigen — zusammenfassen, einen Text entwerfen, eine Entscheidung treffen |
-| **Verbundene App** | Ruft ein Tool einer der [verbundenen Integrationen](/de/workspaces/integrations) deines Workspaces auf — Linear, Notion, Outlook und mehr — oder **Genie selbst**, immer verfügbar als integrierte verbundene App, ganz ohne Einrichtung |
+| **Verbundene App** | Ruft ein Tool einer der [verbundenen Integrationen](/de/workspaces/integrations) deines Workspaces auf — Linear, Notion, Outlook und mehr — oder **Genie selbst**, immer verfügbar als integrierte verbundene App, ganz ohne Einrichtung. Ein Schritt auf einer [eigenen API](/de/workspaces/integrations#jede-rest-api-verbinden) wird beim Speichern geprüft: Die Operation muss noch existieren, und die Argumente müssen zu ihr passen. Deine eigenen APIs stehen in der Schrittauswahl ganz oben |
 | **Benachrichtigung** | Sendet eine Benachrichtigung in die Genie-App, an die Person, die den Agenten ausgeführt hat, an den Eigentümer bzw. die Eigentümerin des Agenten oder an den Eigentümer und die [Follower](#benachrichtigungen-eines-agenten-erhalten) des Agenten. Die Ausgabe enthält Titel und Nachricht, die gesendet wurden — ein Agent, dessen ganze Aufgabe die Benachrichtigung ist, kann also zurückgeben, was er gesagt hat |
 | **Websuche** | Durchsucht das lebende Web. **Schnell** liefert die Ergebnisse als Daten zurück — Titel, Links, Ausschnitte — für einen späteren Schritt; **Tief** recherchiert eine Frage in einer Schleife und liefert einen Bericht mit Quellenangaben, ein Schritt, der Minuten dauert und Credits verbraucht. Ein Zeitlimit (bis zu 20 Minuten) begrenzt eine tiefe Suche, und beim Erreichen bleibt erhalten, was gefunden wurde |
 | **Webseite lesen** | Liest eine Seite über Genies sicheren Seitenleser (denselben, den Genie AI im Chat verwendet) und liefert ihren Text zurück |
@@ -34,6 +34,7 @@ Aktuell stehen sechzehn Arten von Schritten zur Verfügung:
 | **Ontology** | Durchsucht, liest oder ändert das [Wissensmodell](/de/workspaces/overview#wissensmodell) deines Workspace — Entitäten, Beziehungen und Klassen |
 | **Schleife** | Wiederholt eine Reihe von Schritten über eine Liste, eine feste Anzahl von Malen oder solange eine Bedingung gilt. Siehe [Schleifen](#schleifen) |
 | **Variable** | Hält einen benannten Wert — eine laufende Summe, einen Zähler — über die Durchläufe einer Schleife hinweg. Siehe [Schleifen](#schleifen) |
+| **Großes Ergebnis lesen** | Liest eine Seite — Zeilen oder Text — eines früheren Ergebnisses, das zu groß war, um mit dem Lauf mitzureisen. Siehe [Große Ergebnisse](#große-ergebnisse) |
 
 <Note>
 **Datenbank**- und **Edge-Function**-Schritte gibt es für Genie Agents nicht mehr. Ein Agent nutzt überhaupt keine Genie-Cloud-Datenbank mehr und kann daher nicht scheitern, weil dein Workspace keine hat. Lies und schreibe Daten mit **Workspace-Tabelle**-Schritten und rechne stattdessen in einem **Code**-Schritt. Ein älterer Agent mit einem dieser Schritte lädt und zeichnet weiter, aber der Schritt zeigt den Hinweis *Diesen Schritt neu bauen* und schlägt im Lauf fehl — bitte Genie AI, ihn neu zu bauen. Seiten eines [Genie Tools](/de/workspaces/genie-tools) sind nicht betroffen.
@@ -199,6 +200,25 @@ Dateien, die an einer [Zeile einer Workspace-Tabelle](/de/workspaces/genie-tools
 
 In einem Text kommen die Links einer pro Zeile an (`- bug.png (image/png, link valid until …): https://…`), sonst als Liste aus Name, Typ, Link und Ablaufzeit. Jeder Link gilt etwa eine Stunde, ein Lauf sendet nur eine begrenzte Zahl davon (standardmäßig 20), und es gehen nur Dateien aus Zeilen hinaus, die der Lauf in seinem eigenen Workspace lesen darf. Eine Genie-Tool-Seite kann so keine Dateien senden.
 
+## Große Ergebnisse
+
+Ein Ergebnis, das zu groß ist, um durch den Lauf zu reisen — ein langes Transkript, eine große API-Antwort, ein ganzes Dokument —, wird nicht mehr abgeschnitten. Genie bewahrt es vollständig beim Lauf auf, und spätere Schritte sehen seinen ersten Teil (etwa 20.000 Zeichen) und kommen an den Rest:
+
+| Was du willst | Wie |
+|---|---|
+| Nur einen Teil einer JSON-Antwort | **pick** am **HTTP**-Schritt nennt einen Pfad, etwa `data.items`; dieser Teil wird zum Inhalt des Schritts |
+| Einen großen Wert in einer Schleife durchgehen | Ein Schritt **Großes Ergebnis lesen** liest eine Seite nach der anderen: Zeilen aus einer JSON-Liste, aus JSON-Zeilen oder aus einer CSV mit Kopfzeile, oder Text. Fang bei `0` an und gib das `nextOffset` jeder Seite an den nächsten Durchlauf weiter |
+| Seine Zeilen in einer Workspace-Tabelle | Ein Einfügen oder Upsert im Schritt **Workspace-Tabelle**, dessen Werte ein einziger Verweis auf das gespeicherte Ergebnis sind, schreibt jede Zeile, macht über so viele Durchgänge weiter wie nötig und schreibt keine Zeile doppelt |
+
+- **HTTP-Antworten werden gelesen, während sie ankommen**, ohne eigene Größengrenze. Einen großen Download von einem Server, der Byte-Bereiche liefert — ein `GET`, dessen Größe und Version der Server angibt —, holt Genie in Teilen über mehrere Schritte und setzt bei den schon gespeicherten Teilen wieder an, sodass eine Datei länger dauern darf, als ein einzelner Schritt laufen kann. Lässt sich eine Antwort so nicht holen, sagt das Ergebnis des Schritts warum. Das funktioniert auf der obersten Ebene der eigenen Schritte eines Agenten; in einem aufgerufenen Agenten holst du die Datei auf der obersten Ebene und reichst das Ergebnis weiter.
+- **Das Lesen im Knowledge-Schritt gibt das ganze Dokument weiter**, egal wie lang.
+- **Der Lauf zeigt, was gespeichert wurde.** Die Karte eines Schritts beginnt mit *Gespeichert · 46 MB*, und ist das Ergebnis eines Laufs selbst zu lang für seine Seite, hat jede gekürzte Ausgabe **Den Rest lesen**, eine Seite nach der anderen.
+- **Genie AI liest sie auch**: eine Seite der Zeilen oder des Texts eines gespeicherten Ergebnisses, oder jede Zeile, in eine Workspace-Tabelle geschrieben.
+- **Begrenzt.** Standardmäßig fasst ein gespeicherter Wert bis zu 100 MB, alle Werte eines Laufs 1 GB und alle Werte eines Workspaces 10 GB; ein Wert darüber lässt seinen Schritt mit einer Meldung fehlschlagen, die das Limit nennt. Werte werden 30 Tage aufbewahrt. Danach zeigt ein Lauf nur noch ihren ersten Teil, und ein Schritt, der einen liest, sagt, dass er nicht mehr aufbewahrt wird — führe den Agenten erneut aus.
+- **Wie viel eine Schleife durchblättern kann.** Eine Seite ist, was in das Ergebnis eines Schritts passt, und ein Lauf hat höchstens 500 Schritte, sodass das Blättern über Schritte einige Megabyte abdeckt. Für mehr schreibst du die Zeilen in eine Workspace-Tabelle und liest die Tabelle.
+
+Eine [Genie-Tool](/de/workspaces/genie-tools)-Seite hat keinen Lauf, bei dem etwas aufbewahrt werden könnte: Dort wird eine große Antwort weiterhin abgeschnitten, und ein Schritt **Großes Ergebnis lesen** kann nicht laufen. Auch **Diesen Schritt testen** im Editor zeigt nur den ersten Teil.
+
 ## Einen Agenten verwalten
 
 Die Seite **Genie Agents** listet jeden Agenten in deinem Workspace auf — als Karten oder als Tabelle, je nachdem, wie du lieber durchsiehst (wechsle über den Ansicht-Umschalter; deine Wahl wird gemerkt). Das Einstellungsmenü (**⋯**) jedes Agenten — auf seiner Karte, seiner Zeile und in der Editor-Werkzeugleiste — bietet:
@@ -320,7 +340,7 @@ Ein KI-Schritt verbraucht Credits genauso wie eine Nachricht im Chat. Schritte, 
 - Ein geplanter Agent wird mindestens alle 10 Minuten auf seinen nächsten Lauf geprüft — ein feinerer Zeitplan als das ist daher nicht sinnvoll, Genie akzeptiert keinen solchen.
 - Agenten können Agenten aufrufen, die wiederum Agenten aufrufen, bis zu 5 Ebenen tief. Ein Agent kann nie in seinem eigenen Aufruf landen, weder direkt noch über andere — Genie speichert eine solche Schleife nicht, und die Agentenauswahl graut Agenten aus, die diesen bereits aufrufen.
 - Agenten im Hintergrund zu starten ist begrenzt, standardmäßig: bis zu **50 Starts pro Lauf**, und in je 24 Stunden bis zu **200 Starts pro Person aus einem Tool** und **1.000 Starts eines Agenten** aus Tools, und noch einmal so viele aus anderen Läufen. Ein von einem Lauf gestarteter Lauf zählt eine Ebene tiefer, und eine Kette solcher Starts endet nach **3 Ebenen**. Ein Agent, der einen Lauf nach dem anderen ausführt, hält standardmäßig bis zu **500 wartende Läufe**; darüber hinaus wird ein Start abgelehnt statt eingereiht, während E-Mail-, Ordner- und Phasenwechsel-Auslöser ihre neuen Einträge zurückhalten, bis Platz ist. Wenn ein Lauf endet, startet der nächste wartende Lauf sofort, der älteste zuerst.
-- Jeder Schritt gibt höchstens etwa **20.000 Zeichen** weiter. Ein längeres Ergebnis — ein langes Transkript, eine große API-Antwort — wird am Ende abgeschnitten und als unvollständig markiert, sodass ein späterer Schritt oder eine Bedingung es erkennt. Ein **HTTP**-Schritt behält immer seinen Statuscode. Ein Dokument, das aus einem abgeschnittenen Ergebnis abgelegt wird, endet mit einem Hinweis, dass es unvollständig ist, und ein **Verbundene-App**-Schritt, der ein beim Abschneiden verlorenes Feld braucht, schlägt fehl, statt ohne es zu laufen.
+- Jeder Schritt gibt etwa **20.000 Zeichen** direkt weiter. Ein längeres Ergebnis — ein langes Transkript, eine große API-Antwort — wird vollständig beim Lauf aufbewahrt, und spätere Schritte sehen seinen ersten Teil, als unvollständig markiert, sodass ein Schritt oder eine Bedingung es erkennt — siehe [Große Ergebnisse](#große-ergebnisse). Wo nichts aufbewahrt werden kann (eine Genie-Tool-Seite, ein Schritttest oder wenn der Speicher es nicht annimmt), wird das Ergebnis stattdessen am Ende abgeschnitten. Ein **HTTP**-Schritt behält immer seinen Statuscode. Ein Dokument, das aus einem abgeschnittenen Ergebnis abgelegt wird, endet mit einem Hinweis, dass es unvollständig ist, und ein **Verbundene-App**-Schritt, der ein beim Abschneiden verlorenes Feld braucht, schlägt fehl, statt ohne es zu laufen.
 
 ## Verwandte Seiten
 

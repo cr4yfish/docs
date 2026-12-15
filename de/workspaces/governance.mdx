@@ -23,7 +23,7 @@ Governance liest sich als Programm in fünf Kapiteln, in der Reihenfolge, in der
 | **Beobachten** | [KI-Kosten](#ausgabenlimits), [Tracing](/de/workspaces/tracing), Aktivitäten |
 | **Prüfen** | [Compliance-Regeln](#compliance-regeln), Genie Apps (Beta) |
 
-Die **Übersicht** zeigt die Kapitel, die du öffnen darfst, als nummerierte Zeitleiste. Jede Bereichsseite nutzt die volle Breite, zeigt *Schritt n · Kapitel* über ihrem Titel und hat unten **Vorheriger Schritt** und **Nächster Schritt**, sodass du das ganze Programm der Reihe nach durchgehen kannst. Bereiche mit mehreren Teilen haben Tabs unter dem Titel: **Personenbezogene Daten** hat *Erkenner*, *Eigene Regeln* und *Fundprotokoll*; **Inhaltssicherheit** hat *Einstellungen* und *Blockierte Nachrichten*. Du siehst nur die Bereiche, die deine Berechtigungen öffnen.
+Die **Übersicht** zeigt die Kapitel, die du öffnen darfst, als nummerierte Überschriften, darüber *Braucht Aufmerksamkeit*. Unter jedem Kapitel stehen seine Bereiche als Zeilen, die du drückst: der Name, ein Satz dazu, was der Bereich tut, und eine Zeile mit aktuellen Zahlen, die einzeln laden — eine Zeile, deren Zahlen nicht laden, sagt das mit **Erneut versuchen**. Jede Bereichsseite nutzt die volle Breite, zeigt *Schritt n · Kapitel* über ihrem Titel und hat unten **Vorheriger Schritt** und **Nächster Schritt**, sodass du das ganze Programm der Reihe nach durchgehen kannst; der Link nennt den Schritt nur dort, wo er das Kapitel verlässt (*Nächster Schritt · 3 · Grenzen*). Die Einstellungsleiste oben zeigt auf jeder Governance-Seite den ganzen Pfad — *Einstellungen › Governance › Personenbezogene Daten › Fundprotokoll* —, jede Ebene ein Link zurück. Eine Detailseite (eine App, eine Regel, ein Trace) hat kein Vorheriger oder Nächster: Ihr Weg zurück ist der Bereich, zu dem sie gehört. Bereiche mit mehreren Teilen haben Tabs unter dem Titel: **Personenbezogene Daten** hat *Erkenner*, *Eigene Regeln* und *Fundprotokoll*; **Inhaltssicherheit** hat *Einstellungen* und *Blockierte Nachrichten*. Du siehst nur die Bereiche, die deine Berechtigungen öffnen.
 
 ## Projekte: Überprüfung
 
@@ -85,13 +85,14 @@ Mit **Budgets** legt ein Workspace eigene Ausgabenlimits in USD fest, zusätzlic
 
 | Budget | Was es begrenzt |
 | --- | --- |
+| **Monatlich** | Alle im Workspace zusammen, pro Kalendermonat (UTC) — dasselbe Budget wie auf der [Abrechnungsseite](/de/billing/plans#workspace-abrechnung-in-usd) |
 | **Ganzer Workspace** | Alle im Workspace zusammen, über beliebige 24 Stunden |
 | **Jedes Mitglied** | Was ein Mitglied in diesem Workspace ausgeben darf, über beliebige 24 Stunden |
 | **Jeder einzelne Lauf** | Jeden einzelnen Lauf — eine Chat-Antwort, einen Abgleich, eine Extraktion |
 
-Standardmäßig ist keines gesetzt. Ein Budget kann die Limits der Plattform nur **senken**, nie anheben: Eines über dem Limit der Plattform bleibt gespeichert, greift aber nicht, und die Seite sagt es. Ist ein Budget erreicht, werden weitere Modellaufrufe abgelehnt, bis die letzten 24 Stunden wieder Platz machen, oder der Lauf stoppt — mit einer Meldung, die das Limit nennt. Jede Zeile zeigt das geltende Limit, und die 24-Stunden-Zeilen zeigen, was der Workspace und du verbraucht habt.
+Standardmäßig ist keines gesetzt. Das Monatsbudget ist das eigene Limit des Workspaces, ohne Plattformlimit dahinter; ist es erreicht, pausiert KI-Arbeit, die der Workspace bezahlt, bis zum 1. des nächsten Monats. Die anderen Budgets können die Limits der Plattform nur **senken**, nie anheben: Eines über dem Limit der Plattform bleibt gespeichert, greift aber nicht, und die Seite sagt es. Ist ein Budget erreicht, werden weitere Modellaufrufe abgelehnt, bis die letzten 24 Stunden wieder Platz machen, oder der Lauf stoppt — mit einer Meldung, die das Limit nennt. Jede Zeile zeigt das geltende Limit, und die 24-Stunden-Zeilen zeigen, was der Workspace und du verbraucht habt.
 
-Wer Governance sehen darf, kann die Budgets lesen; Personen mit der Verwaltungsberechtigung für Governance setzen oder entfernen sie direkt. Genie AI kann sie ebenfalls lesen und schlägt eine Änderung als Bestätigungskarte vor, die du selbst drückst.
+Wer Governance sehen darf, kann die Budgets lesen; Personen mit der Verwaltungsberechtigung für Governance setzen oder entfernen sie direkt. Wer nur die Abrechnung sehen darf, sieht allein die Monatszeile, und wer die Abrechnung verwalten darf, setzt sie ebenfalls. Genie AI kann sie ebenfalls lesen und schlägt eine Änderung als Bestätigungskarte vor, die du selbst drückst.
 
 ## Ausgabenlimits
 

@@ -10,25 +10,38 @@ MCP integrations are available on the **Teams** plan. If your workspace is on a 
 </Note>
 
 <Note>
-Looking to message Genie from WhatsApp, Slack, or Microsoft Teams instead? That's a different kind of connection, added from the same **Add a source** — see [Genie on WhatsApp, Slack, and Teams](/workspaces/chat-channels).
+Looking to message Genie from WhatsApp, Slack, or Microsoft Teams instead? That's a different kind of connection: the Slack bot, Teams bot and WhatsApp number are listed under the Library's **Share knowledge** — see [Genie on WhatsApp, Slack, and Teams](/workspaces/chat-channels).
 </Note>
 
 ## Where integrations live
 
-Every connection is on the Library's **Sources** page: open **Library** in the sidebar and press **All sources** on the **Sources** box. New ones are added with **Add a source** (the **+** on that box). **Settings → Integrations** no longer exists — old links and bookmarks land on Sources. See [Knowledge base](/workspaces/overview#knowledge-base).
+Every connection is on the Library's **Sources** page (the Library is now called **Data** in the sidebar): open it and press **All sources** on the **Sources** box. It is one page to see what you have and to add more — every **Add a source** button and link lands here, and both **Settings → Integrations** and the old separate *Add a source* page redirect to it. See [Knowledge base](/workspaces/overview#knowledge-base).
 
-The **Sources** page mirrors **Add a source**: what is connected is shown as tiles in the same groups, each with its state in words — *Active*, *Running*, *Paused*, *Needs attention*, or *Unknown* when it could not be checked. Whatever needs someone comes first in its group, and a line at the top counts those and filters to them. A group shows eight tiles until you press **Show all**, and each group heading leads to the picker. Press a tile to open that connection on the same page. Record syncs and [linked sources](#linked-sources) are listed there too, and **Add a source** marks what is already connected.
+From top to bottom, the page shows:
+
+- **Upload files** and one search over everything below.
+- **To do** — sources that still need someone before Genie can read them: one approved for you that you haven't connected yet (**Connect**), one whose connection is interrupted (**Reconnect**), one whose set-up isn't finished (**Continue setup**) and, for admins, sources members [asked for](#ask-for-a-source) (**Review requests**). This block only appears when it holds something.
+- **Connected** — what is connected, syncing or paused, each with its last sync (*Today 14:10*), *Live* for a source that is read live, or how far a running fetch has got.
+- **Connect more** — the rest of the catalog: **Packages** first (Microsoft 365, Google and Slack, one tile per provider that names its services and says, for example, *1 of 2 connected*), then **Business apps**, **Databases & storage** and **Something else**.
+
+Each card is one button with the logo, the name, one status word and one action. The small print — *Approved by Anna Berger · Dec 12*, *Interrupted since Dec 13, 18:04*, or for an admin on a per-member connector *3 of 12 use it* — sits behind a small icon: hover or focus it, or tap the card. Pressing a card opens its details: the status, what to do next and, for a package, each service on its own row with its own way in. Each block shows nine cards, then **Show all**.
+
+**A source's own page.** An open source starts with a live status card: *Not started yet*, *Syncing now* (with what has come in so far — you can leave the page), *Up to date*, *Paused*, or *Sync stopped* with the cause as its headline and the fix beside it, such as signing in again. Under it are **Last synced**, **Next sync** (approximate, since syncs start every few minutes) and **How often**. A drive's card covers every folder synced from it, so one stopped folder is never hidden behind the others. Genie AI reads the same status, so *"how is my OneDrive doing?"* gets the answer the page shows.
+
+**Connecting a drive or a mailbox syncs it.** Signing in to Google Drive, OneDrive / SharePoint, Outlook or Gmail — or connecting a network drive — starts copying the whole source right away: your own drive or mailbox into your [personal area](/workspaces/overview#access-areas) (a network drive is visible to every member). Picking folders is optional and comes afterwards. A first import that runs longer than a few minutes ends with a notice in your inbox saying how many documents came in and whether any files failed.
+
+**Your progress is kept.** Halfway through connecting a SQL Server warehouse, a linked source, a business app's records or a team-chat channel pick, a reload, a navigation away or a failed step no longer starts you over: opening the guide again picks up where you left off, for a day by default, with **Start over** if you'd rather not. Passwords and keys are never kept in your browser. Genie AI can list, change or discard what you are in the middle of connecting.
 
 ## Add a preset integration
 
 Genie includes one-click presets for the most popular tools. Preset connections have their server URL, transport, and authentication type pre-configured — you just authorise and go.
 
 <Steps>
-  <Step title="Open Add a source">
-    In the **Library**, press **+** on the **Sources** box.
+  <Step title="Open Sources">
+    Open the Library's **Sources** page.
   </Step>
   <Step title="Pick a service">
-    **Add a source** lists every preset integration beside mail, files, business apps and chat apps, with a search. Click the tile for the service you want to connect; its guide opens with one **Connect** step.
+    Under **Connect more**, find the service — search, or look in its group; Microsoft 365 and Google services are inside their **Packages** tile. Click its tile; its guide opens with one **Connect** step.
   </Step>
   <Step title="Set a display name">
     The form pre-fills a display name (for example, "Linear"). The name becomes the tool prefix used by the AI — for example, `linear__create_issue`. Edit it if you need to distinguish multiple connections to the same service.
@@ -66,8 +79,8 @@ Each preset tile shows a short description of what it covers — for example, Li
 If the tool you need is not in the preset list, you can connect any MCP-compatible server manually.
 
 <Steps>
-  <Step title="Open Add a source">
-    In the **Library**, press **+** on the **Sources** box.
+  <Step title="Open Sources">
+    Open the Library's **Sources** page.
   </Step>
   <Step title="Choose MCP server">
     Pick the **MCP server** tile (search for it, or find it under *Something else*).
@@ -98,6 +111,10 @@ Open the integration's row to see its version, its operations (method, path, whe
 
 **Import operations from an OpenAPI document.** If the API publishes an OpenAPI 3 description, give Genie AI its link — *"Import the operations from https://api.example.com/openapi.json"*. Genie AI lists what the document offers, you pick the operations you want, and they are converted exactly as the document describes them (path, query and header inputs, JSON body) and saved as one new version. Operations that can't be converted faithfully are skipped, and Genie AI tells you why. An operation you already have is only overwritten when you ask for it. The document must be reachable over HTTPS on the public internet, and very large documents are read only up to a size limit.
 
+**Tested operations.** The integration's row says for each operation whether it works: *Tested*, *Test failed · HTTP 401* or *Not tested*, and how many of its operations are tested. A test by Genie AI, **Test** on the row, or an operation's first successful real run marks it tested; editing that operation makes it *Not tested* again, while editing another one changes nothing. People who manage integrations get **Test** on every operation that only reads and needs no input. In the Genie Agents editor a step shows the same mark, and a later step's references offer the fields a tested operation returned, such as `result.email`. A test remembers field names and types, never values.
+
+**Lists come in pages.** An operation that lists can say how its API pages — a cursor, a page number, an offset or a next link — and the row shows it. One call returns one page, and Genie AI asks for the next one rather than taking the first page for the whole list. A result too large for the chat is refused with a page size that fits; a step in an agent run can carry larger results.
+
 ## Authentication types
 
 <Tabs>
@@ -124,7 +141,52 @@ If you haven't connected your own account yet, that connector simply isn't avail
 
 An owner or admin can switch a connector between shared and per-member later, from its **Edit** form ("Who signs in") — no need to remove it and add it again. Switching direction never carries an existing credential across: everyone connected under the old setting needs to (re)connect under the new one.
 
-**Microsoft 365 also takes personal accounts.** When a member connects Microsoft 365, **Connect** asks whether it is a **Work or school account** or a **Personal Microsoft account** (Outlook.com, Hotmail, a personal OneDrive). A personal account reaches its own mail and OneDrive but not SharePoint sites, so SharePoint search isn't offered for it. Personal accounts only connect on per-member connectors that aren't pinned to a tenant — a shared connector, or one pinned to your organization's directory, accepts work or school accounts only.
+**Microsoft 365 also takes personal accounts.** When a member connects Microsoft 365, **Connect** asks whether it is a **Work or school account** or a **Personal Microsoft account** (Outlook.com, Hotmail, a personal OneDrive). A personal account reaches its own mail and OneDrive but not SharePoint sites, so SharePoint search isn't offered for it. Personal accounts only connect on per-member connectors that aren't pinned to a tenant — a shared connector, or one pinned to your organization's directory, accepts work or school accounts only. The first work or school sign-in by someone who manages integrations pins the Microsoft 365 connector to that organization by itself; from then on, a sign-in from another organization is refused.
+
+**Only what a source needs.** One Microsoft 365 connector serves Outlook, OneDrive & SharePoint and Teams, but connecting Outlook asks Microsoft only for mail, OneDrive & SharePoint only for files, and Teams only when you connect Teams. The permission to save drafts is asked for the first time Genie AI saves one. Each new sign-in keeps what you granted before.
+
+**See which account you connected.** On your own connection, the source's details name the account you signed in with — *Connected · anna@company.com* — and Genie AI can tell you too. Shared connectors show no account, and admins never see yours.
+
+**Disconnect your own sign-in.** On a per-member connector, **Disconnect** ends your sign-in and nobody else's. You find it on the source's set-up page under *Your account*, in the mailbox page's **⋯** menu (**Disconnect account** — apart from **Stop**, which ends the sync but keeps the sign-in), on the connector's page beside your own row, and under **Manage** on Genie AI's integration card. The confirmation names everything the sign-in serves — Microsoft 365's covers Outlook, OneDrive & SharePoint and Teams, so all three stop — and says that mail and files already synced stay in your personal area. A shared connector is removed only by an admin.
+
+**Manage sharing (admins).** An admin opening a per-member connector sees who may connect, how many members use it, and **Manage sharing**: choose who may connect — everyone or certain teams — and see **Who already uses it** (names only, visible to admins only). **End sharing** asks first, then switches the connector off: Genie stops reading through every member's sign-in, what was already brought in stays where it was filed, and switching the connector back on makes the stored sign-ins work again.
+
+## Choose which Microsoft 365 and Google services to connect
+
+**Microsoft 365** (Outlook, OneDrive & SharePoint, Teams and [Power BI](#power-bi)) and **Google** (Gmail and Google Drive) are packages: one tile on Sources, each service connected on its own with your own account. Opening one shows a switch per service you haven't connected yet, all on to begin with, and one button whose words follow your choice — **Connect all**, *Connect Outlook*, *Connect 3 more*. A line says how many sign-ins that takes: Outlook and OneDrive & SharePoint share one Microsoft sign-in, Power BI always has its own, and Teams comes last, on its own, unless your IT has already approved it — so the other services never wait on Teams. Google asks for each service separately.
+
+> *You sign in with Microsoft 3 times: once for Outlook and OneDrive & SharePoint, once for Power BI, once for Teams.*
+
+After each sign-in you come back to the same dialog at the next step (*Step 2 of 3*). A step your IT refused reads *Your IT hasn't consented yet*, with **Ask IT**; a cancelled one is offered again. On a phone the dialog opens as a sheet from the bottom. Genie AI plans the same steps in the chat and shows one connect card per step.
+
+### When your IT has to approve
+
+Many companies let only an IT admin approve apps in Microsoft 365. Genie helps you hand that over instead of failing the same way twice:
+
+- **Asked up front.** The first time someone connects the whole Microsoft 365 connector from Sources, Genie asks *Can you approve apps for your company in Microsoft 365?* **Yes** offers **Approve for the whole company**, then your own sign-in. **No** or **Not sure** offers Outlook and OneDrive & SharePoint as guides of their own — each asking only for what it reads — and **Copy link for IT**. Power BI, Gmail and Google Drive don't ask.
+- **When Microsoft refuses.** If your organization refuses your sign-in because an admin has to approve it, Genie says *Your company's Microsoft admin needs to approve Genie once* and gives you a ready request for IT: your own words, then the approval link with when it stops working, Microsoft's error code and what approving covers. **Copy message**, **Open in email**, or copy the link alone — then press **I've sent it**. Genie AI's integration card offers the same request.
+- **What IT sees.** The link opens a page for IT first: who asks and for which workspace (marked as entered, not verified, beside the verified sign-in address), the admin role needed, what Genie does with each Microsoft permission and the app id to check, then **Continue to Microsoft**. IT approves once for the whole company; each member then signs in themselves. Power BI has an approval link of its own.
+- **Following up.** After **I've sent it**, the source, the chat card and Genie AI show *Waiting for your IT admin* — with **Try connecting** at every stage, **Send a fresh link** once the link's 7 days run out, and **Stop tracking**. When IT's approval is reported, you get an inbox notice and can connect. If a colleague already asked, you see that too and needn't ask again. A reported approval is never taken as proof: Microsoft still decides when you sign in.
+
+## Ask for a source
+
+A member who may not switch on a source can ask for it. Its tile under **Connect more** offers **Ask to switch on**: a short dialog with the steps (an admin switches it on, you sign in, done) and an optional note on what it's for, up to 500 characters. The tile then says *Requested 3 days ago*, and you can withdraw a request that still waits. Once approved but not set up yet it reads *Approved*; a declined request shows the admin's reason and **Ask again**. A source the workspace already has — through a shared connector, a record sync, a linked source or a chat account — says *Switched on* and leads to its guide instead. By default each person can open up to 10 requests a day.
+
+Admins see requests on the source's tile (*2 requests*) and under the **Requests** filter on Sources, get them in their inbox (with a reminder while a request waits), and find them at the top of **Settings → Connections** under **Waiting on you**, where they approve or decline right in the row. Approving first asks **For whom?** — everyone, or chosen teams. The first admin's decision counts; a second one is told who already decided.
+
+**Limit a connector to teams.** **For whom?** on a connector's page limits it to certain teams, and its tile says *Only for Sales, Support*. A member on none of those teams can't use it — not in chat, in agents they run, in their syncs or when browsing drives — and sees *Not switched on for your team*, with the option to ask. Sources that share one sign-in are limited together: Outlook and OneDrive & SharePoint (Microsoft 365), Jira with the Atlassian connector, and Notion. What was already copied in keeps the Library's own access rules. Linked sources, chat apps, network drives and custom APIs can't be limited to teams.
+
+Genie AI can ask for, withdraw and list requests for you, and decide them and set who a connector is for if you manage integrations.
+
+## Power BI
+
+Each member connects their **own** Power BI account, and Genie AI — in chat and in the agents that member runs — reads the Power BI workspaces, semantic models and reports they can open, and runs DAX queries on them. Power BI decides what each person sees, row-level security included. It only reads: nothing is copied into the Library and nothing in Power BI changes.
+
+- **Connect.** Power BI is a service of the Microsoft 365 package on Sources. An admin adds it once; then each member signs in with their Microsoft work or school account — Power BI has no personal accounts. It is a sign-in of its own: connecting or disconnecting Power BI never touches your Microsoft 365 sign-in, nor the other way round. If your organization refuses the sign-in, you get the [request for IT](#when-your-it-has-to-approve) with Power BI's own approval link.
+- **What Genie AI reads.** Workspaces, models and reports (filtered by name and read on page by page), a report's pages, a model's tables, columns and measures, and how a model is built — relationships, measure formulas, calculated columns, tables and data sources — so it can rebuild the same joins and metrics over another source, such as a [SQL Server warehouse](#sql-server-warehouses). Passwords and keys in connection details are blanked out. Power BI shows formulas and data sources only to accounts with Write permission on the model, and Genie AI says when they were withheld. A table's Power Query isn't read.
+- **DAX queries.** One query per call, starting with `EVALUATE` or `DEFINE`. An answer holds up to 200 rows by default and says when rows were cut.
+- **What your Power BI admin needs.** For DAX, the tenant setting **Semantic model Execute Queries REST API** (Admin portal → Tenant settings → Integration settings) has to be on; listing workspaces and reports works without it. Shared workspaces need a Pro, Premium Per User or Premium/Fabric licence or capacity. Power BI's own limits apply: 100,000 rows or 1,000,000 values and 15 MB per query, and 120 queries a minute per user.
+- **Per member only.** A shared Power BI connection would show every member one account's data, so its tools refuse to run.
 
 ## Drafts in Outlook and Gmail
 
@@ -132,7 +194,7 @@ With your own Outlook or Gmail account connected, Genie AI — in chat, or in a 
 
 - **Text and attachments.** A draft's body is plain text or simple formatting — links, lists, tables. A draft can carry files from your workspace: by default up to 5 files, 10 MB each and 25 MB in total.
 - **Your own account only.** Drafts need a per-member connection; a shared connector offers none.
-- **Reconnect once for Outlook.** If you connected Microsoft 365 before drafts existed, connect again to grant the extra permission — reading keeps working in the meantime. In organizations that require admin approval for app permissions, a Microsoft 365 administrator approves it once.
+- **One more permission for Outlook.** Saving a draft needs a permission that reading doesn't. The first time, Genie AI shows a card that adds it to your Microsoft 365 sign-in — reading keeps working in the meantime. In organizations that require admin approval for app permissions, IT approves it once ([When your IT has to approve](#when-your-it-has-to-approve)).
 
 ## Files from your mail and drives
 
@@ -148,24 +210,26 @@ This works in the workspace chat for Outlook, Gmail, OneDrive, SharePoint and Go
 
 ## Sync your own mailbox
 
-Every member can mirror their **own** Outlook or Gmail mailbox into the knowledge base, so Genie AI can answer from their mail. Open the Library's **Sources** page — your mailbox is under *Copied into the Library* — or add it with **Add a source → Mail**: it has one row per mailbox, each showing its state and the next step — **Connect** your account (an owner or admin has to add the integration first if it isn't there), **Start syncing**, **Pause**, **Resume**, **Try again** after a failed run, or **Stop**. Genie AI can show the same state, and starts, pauses or stops a sync only when you press the card it offers.
+Every member can mirror their **own** Outlook or Gmail mailbox into the knowledge base, so Genie AI can answer from their mail. On the Library's **Sources** page, Outlook and Gmail are services of the Microsoft 365 and Google packages. Signing in to your mailbox starts its sync right away. The mailbox's page shows its state and the next step — **Connect** your account (an owner or admin has to add the integration first if it isn't there), **Pause**, **Resume**, **Try again** after a failed run, or **Stop** — and **Start syncing** for a sync you stopped or one the sign-in couldn't start. Genie AI can show the same state, and starts, pauses or stops a sync only when you press the card it offers.
 
 - **Only your own mail, last 90 days.** A sync reads the mailbox of whoever started it, never someone else's, and begins 90 days back. Mail folders aren't copied — every message becomes one document on a single shelf, and a message you move between folders stays the same document.
 - **Private to you.** The mail lands in your own [personal area](/workspaces/overview#access-areas): only you can see it and what Genie makes from it — not other members, and not the workspace's owners and admins. An owner can read it only through a logged access grant you're told about, or after you leave, when the owners can read and change it or hand it to a successor.
-- **Not everything is knowledge.** Newsletters and mailing lists, automated mail, calendar invitations and no-reply senders are skipped before anything is read, and show as *Not knowledge* in the sync's file list. Junk, Deleted Items, Drafts and similar folders are never read.
+- **All your mail, attachments included.** Every message is filed — newsletters, automated mail, invitations and no-reply senders too; only a message past the upload size limit is left out. Junk, Deleted Items, Drafts, Outbox and similar folders are never read. Mail an older sync skipped as *Not knowledge* is read again and shows *Waiting to be read* until then.
+- **Attachments are documents of their own.** PDFs, Office files, an attached mail (filed as `.eml`) and pictures — read by text recognition — are filed beside their message, up to 20 per message by default. Pictures pasted into a mail and small images such as a signature's logo are left out, and so are links to cloud files and file types the knowledge base can't read. An attachment goes when its message is deleted or moved to Junk or Trash. A mailbox synced before attachments existed picks up the attachments of mail it already holds.
+- **Kept current.** After the first import, new mail is read on the sync's schedule — every 30 minutes by default.
 - **Stopping keeps what was filed.** The mail already read stays in your area; starting again files it a second time.
 
-- **Time and cost, up front.** Before you start, the row says how many messages it will read, roughly how long that takes and what the import and each following month cost in credits. While it runs, it shows what is left, when it should be done and what the sync has cost so far. If a mailbox is too large to count completely, the figures say *at least*; if the count can't be finished in time it says so and offers **Try again** instead of guessing. A paused or stopped sync, or one with automatic sync off, says that new mail waits for a run to be started.
+- **Time and cost, up front.** Before you start, the row says how many messages it will read and how many of them have attachments, roughly how long that takes and what the import and each following month cost in credits, attachments included. While it runs, it shows what is left, when it should be done and what the sync has cost so far. If a mailbox is too large to count completely, the figures say *at least*; if the count can't be finished in time it says so and offers **Try again** instead of guessing. A paused or stopped sync, or one with automatic sync off, says that new mail waits for a run to be started.
 
 Mail is read into the knowledge base like any document, so it counts toward the same limits and the same credits as other synced files.
 
 ## Copy Slack and Teams channels into the Library
 
-Decisions made in team chat can become knowledge like any document. **Add a source → Chat apps** lists each platform twice: **Slack** and **Microsoft Teams** let people [message Genie](/workspaces/chat-channels), while **Slack channels** and **Microsoft Teams channels** (tagged *Copies messages*) copy what people wrote to each other into the Library.
+Decisions made in team chat can become knowledge like any document. On the Sources page, **Slack channels** and **Microsoft Teams channels** copy what people wrote to each other into the Library. They are not the bots that let people [message Genie](/workspaces/chat-channels) — those are under **Share knowledge**.
 
 1. **Connect.** Nothing new to sign in to: Slack channels are read through the workspace's Slack install, Teams channels through your Microsoft 365 organization's consent. If a permission is missing, the guide names it and links to where you install or consent again.
 2. **Choose.** Pick channels — search finds them by name, and a Teams channel also by its team — or take **All channels** (up to 200). Direct messages are never offered here — each member copies their own [into their personal area](#copy-your-own-slack-messages-and-teams-chats).
-3. **Start.** The guide sums up what happens: the Slack app joins the public channels it reads, and everything read is filed for the **whole workspace**. The last 90 days are read first; after that the copy is kept current.
+3. **Start.** The guide sums up what happens: the Slack app joins the public channels it reads, and everything read is filed for the **whole workspace**. The last 90 days are read first; after that the copy is kept current — read again every 30 minutes by default.
 
 **What becomes a document.** A Slack channel files one document per day, each thread under its first message, plus the channel's canvases. A Teams channel files one document per thread, plus the team's Planner board. Each message names its author: a workspace member is shown with the name and address your workspace holds for them; anyone else keeps the name the platform shows.
 
@@ -177,11 +241,11 @@ Reading channels uses no new kind of paid call; the documents it files cost what
 
 ## Copy your own Slack messages and Teams chats
 
-Every member can also copy their **own** direct messages into their [personal area](/workspaces/overview#access-areas), so Genie AI can answer from them for that member. **Add a source → Chat apps** lists **My Slack messages** and **My Microsoft Teams chats** beside the channel sources.
+Every member can also copy their **own** messages into their [personal area](/workspaces/overview#access-areas), so Genie AI can answer from them for that member. The Sources page lists **My Slack messages** and **My Microsoft Teams** beside the channel sources.
 
-1. **Connect.** The workspace has to be connected to Slack or Microsoft 365 first — if it isn't, the guide says an owner or admin connects it and links there. Then **Sign in** with your own account. The step says what is read, where it goes, who can see it, that the people you write with aren't asked, and how to stop. Tick *I understand who can see what is copied.* to continue.
-2. **Choose** your conversations — one-to-one and group messages; on Slack also channels you're in, picked one by one — or take **All my direct messages**, which never sweeps in a channel.
-3. **Start.** The last 90 days are read first, one document per conversation and day; after that the copy is kept current. The status offers **Sync now**, **Pause**, **Change conversations** and **Disconnect**, which asks twice, stops the sync and ends your sign-in — what was copied stays. If Slack or Microsoft stops accepting your sign-in, the row says **Sign in again**.
+1. **Connect.** Slack: the workspace has to have installed Slack first — if it hasn't, the guide says an owner or admin does that and links there. Then **Sign in** with your own account. Teams has no sign-in of its own: it is a step on your own Microsoft 365 sign-in, **Connect Teams**. That needs a Microsoft 365 connector where each member signs in with their own account (a shared one is never read for your Teams) and a work or school account. Your IT has to approve Teams once for the company; if nobody in the workspace has connected Teams yet, the guide shows the [request for IT](#when-your-it-has-to-approve) before you try. Either way, the step says what is read, where it goes, who can see it, that the people you write with aren't asked, and how to stop. Tick *I understand who can see what is copied.* to continue.
+2. **Choose** your conversations — one-to-one and group messages; on Slack also channels you're in, picked one by one; on Teams also channels of the teams you're in, up to 20 by default — or take **All my direct messages**, which never sweeps in a channel. Two members who choose the same channel each get their own copy.
+3. **Start.** The last 90 days are read first, one document per chat and day (one per thread for a Teams channel); after that the copy is kept current. The status offers **Sync now**, **Pause**, **Change conversations** and **Disconnect**, which asks twice and stops the sync — what was copied stays. On Slack it also ends your sign-in; on Teams your Microsoft 365 sign-in stays, since Outlook and OneDrive use it too. If Slack or Microsoft stops accepting your sign-in, the row says **Sign in again** (Teams: *Connect Teams on Microsoft 365 again*); once you have, a stopped Teams sync starts again right away. A passing hiccup at Microsoft is retried on the next run rather than asking you to sign in.
 
 - **Only you can see them.** Your messages, the names of the people you write with, and what Genie makes from them are visible only to you. An owner can see them only through a logged access grant you're told about, or after you leave.
 - **Nobody else drives your sync.** Owners and admins can't start, run, pause, stop or read the conversation list of anyone else's copy.
@@ -194,20 +258,20 @@ A **linked source** is a system whose records are never copied into your workspa
 
 | | Copied in | Looked up live | Linked |
 |---|---|---|---|
-| Example | A SharePoint folder, a record sync | A connector Genie AI asks | Captiva One |
+| Example | A SharePoint folder, a record sync | A connector Genie AI asks | Captiva One, a SQL Server warehouse |
 | Where the data lives | In your workspace | In the source | In the source |
 | In the knowledge model | Yes, as entities | No | Yes — as a locked area of its own |
 | Browse it like any class | Yes | No | Yes |
 
-The first linked source is **Captiva One**.
+Linked sources today are **Captiva One** and **SQL Server** warehouses ([SQL Server warehouses](#sql-server-warehouses)).
 
-**Connect one.** Open **Library → Sources → Add a source** and pick the source. Paste the connection's address and key and press **Test connection** — nothing is saved yet. Then choose which of the source's classes join, each shown with its record count, and who sees their records: **Everyone in the workspace**, **Only owners and admins**, or people and teams you pick. **Start** connects it. Records start closed: until you open them, only owners and admins can read them. Genie AI can set a source up with you too — you type the key into a card, never into the chat.
+**Connect one.** Open the Library's **Sources** page and pick the source. Paste the connection's address and key and press **Test connection** — nothing is saved yet. Then choose which of the source's classes join, each shown with its record count, and who sees their records: **Everyone in the workspace**, **Only owners and admins**, or people and teams you pick. **Start** connects it. Records start closed: until you open them, only owners and admins can read them. Genie AI can set a source up with you too — you type the key into a card, never into the chat.
 
 **A locked area.** The source's classes and relations appear in an area named after it, marked with a plug and the source's name. Nobody can change that area here — not a manager, not Genie AI, not a draft: its classes, relations and records come from the source, so you change them there. Relations from your own classes may still point at a linked class.
 
-**It follows the source.** Genie checks the source for changes regularly, and **Check for changes now** does it right away. New properties arrive on their own; a class the source stops offering is hidden. A class the source newly offers joins only when you tick it under **Change what joins**.
+**It follows the source.** Genie checks the source for changes regularly, and **Check for changes now** does it right away. New properties arrive on their own; a class the source stops offering is hidden. A class the source newly offers joins only when you tick it under **Change what joins**. The model keeps following the source even after the person who linked it leaves or loses the permission; those changes show as *System* in the activity log.
 
-**Reading records.** A linked class's records open like any others. A line above them says when they were read and whether the source answered — *Read live from Captiva One · 12 s ago*, or that the source isn't answering and you are looking at what was read earlier. Linked records also appear on the Graph page and the entity map, a record lists the records that point at it, and a record's name in a text is recognised once the workspace has read it. Genie AI reads linked records through the same access rules as everyone else.
+**Reading records.** A linked class's records open like any others. A line above them says when they were read and whether the source answered — *Read live from Captiva One · 12 s ago*, or that the source isn't answering and you are looking at what was read earlier. Linked records also appear on the Graph page and the entity map, a record lists the records that point at it, and a record's name in a text is recognised once the workspace has read it. A linked record's **Vicinity** panel draws its connections as a small canvas — the records it names, the first records that name it, and the same thing in other sources — with **As a list** for the full list. A search for records asks the linked classes in waves instead of only the first eight, and names any classes it didn't reach. Genie AI reads linked records through the same access rules as everyone else.
 
 **Fast to open.** When something changes at the source, Genie reads the pages people opened lately again in the background — the class you just changed with an action first — so the next person sees them without waiting for the source. This stays within the source's own limit of requests per minute and always gives way to people reading.
 
@@ -221,9 +285,39 @@ The first linked source is **Captiva One**.
 
 MCP clients can [read linked sources](/workspaces/mcp-api#linked-sources-read-only).
 
+### The same thing in two sources
+
+Two linked sources often hold the same real thing — a warehouse's property `249` and the Captiva One object whose warehouse key is `249`. A **match rule** says so for a pair of classes: which property on one side equals which on the other, compared exactly, ignoring case and spaces, by digits only, as a list of ids, or as a key of several columns. Neither source is changed; Genie keeps the matches on its own side.
+
+- **Where.** A linked source's page has **Matches with other sources** once the workspace has a second linked source. Each rule shows both sides, its state (proposed, confirmed, paused) and who proposed it, and a line per other source sums it up — *6 rules · 498 of 500 matched · 4 confirmed by Genie · 1 waiting for review*.
+- **Proposed for you.** When Captiva One and a warehouse are both linked, Genie proposes the rules from the keys Captiva One publishes, and confirms one itself once no value pairs two records on one side; otherwise it waits for you. **Suggest rules** asks the AI to propose rules from the two sources' models (never their records); this also runs once by itself when a workspace's second linked source connects. A rule you dismiss is never proposed again.
+- **Preview, then confirm.** **Preview** reads a few pages of each side and says, for example, *47 of 47 matched · 0 ambiguous*. Only then can you **Confirm**; Genie then reads both sides page by page in the background and shows its progress — matching two classes of a million records each takes days. **Pause**, **Edit**, **Dismiss** or **Add a rule** by hand. Several candidates sharing one value come to Review as one question.
+- **On a record.** A matched record shows **Also in {source}** with its twin's values, live line and connections, and the graph joins the two with *is the same as*. **Not the same** separates a pair, and **Match with…** pairs two records by hand; a rule never overwrites what a person decided.
+- **Who may.** Every change needs permission to manage the knowledge model, and you see matches only between classes you may see. Genie AI lists, previews, suggests and saves rules and matches records the same way, after asking you.
+
+### SQL Server warehouses
+
+A SQL Server database — often a data warehouse whose design you can't change — can be linked like Captiva One: nothing is copied, the tables you pick join the knowledge model as a locked area, and records are read live. Genie translates the warehouse's technical names into a readable model and never loses the original names.
+
+1. **Connect.** Pick **SQL Server** under **Databases & storage**. The guide shows the address to allow in your firewall and a script that creates a read-only login. Paste the connection string — Genie shows the host, database and user it read and asks for the password separately if it's missing — name the connection, choose whether the translation may look at a few sample rows, and press **Test**. Once the test passes, the connection string leaves the screen; the password is stored encrypted and never shown again.
+2. **Choose.** Tick tables and views. For a large warehouse, an overview shows each schema's tables, views, keys and estimated rows; hints at layers and naming patterns (staging, core, data-vault hubs and satellites, dimension and fact tables — each a guess with its reason); the tables the views are built on; and a shortlist of likely picks. The catalogue filters by schema, name family, kind and key, 100 a page, and can tick every match at once. **Use a list of tables** takes a list you already have — pasted, or a CSV, text or Excel file read in your browser — and says which names matched, which are ambiguous and which weren't found. Only tables with a key join the model; a line under the list says how many will. Up to 2,000 tables by default.
+3. **Start.** Genie reads the picked tables in steps, links the source and says which tables joined and why any didn't — no key, gone, or past the model's limits. If a step fails, pressing **Start** again carries on where it stopped. A translation agent then proposes readable labels in your language. As with any linked source, records start closed.
+
+**The source's page** shows its status, when the structure was last read and the next refresh, and **Tables** and **Views** tabs with each readable label beside its original name. The structure is read again every 30 minutes by default — or every hour, every 6 hours, every night, or only when you press **Refresh now**. **Change tables** adds or removes tables; a new connection string, pause and remove are in the **⋯** menu.
+
+- **Review a table.** Open a table to see its columns, keys and relations, each original name beside its label, marked by where the value came from: *1:1*, *Agent* or *You*. Edit any label or pick the key; the agent keeps what you set, and **Use the translation again** gives a field back to it. A table's **record name** can be a recipe — columns of this table or of a related one, plus text, with fallbacks — with a live preview on the first records.
+- **Translate the rest** and **Translate all again.** While tables still wait for readable labels, **Translate the rest** first shows an estimate of the AI calls and their cost, then starts the run. **Translate all again** does the same for every table and keeps the fields you set.
+- **Views without a key.** **Find key from base tables** proposes the key a view passes through from the tables it's built on, and keeps it only once the warehouse confirms it is unique.
+- **Views Genie builds.** A data-vault warehouse spreads one thing over many tables. **Suggest views** proposes views that put a hub and its satellites back together, named by the agent; nothing is published until you say so. A published view becomes a class and stands in for the tables it reads.
+- **Renamed tables and columns** show up as *gone* beside a new row. **Rebind** (**Rebind to a renamed table** for a table) moves the gone row's labels, edits and links onto the new name; nothing is rebound automatically.
+
+**Genie AI** can do all of this in the chat — connect a warehouse through a card, change the tables, read and edit translations, build and publish views — and answers sums like *"total rent of property 249 by month"* as one query in the warehouse. It can also run one **read-only SQL** statement on a linked warehouse when nothing else answers the question: owners and admins may by default, anyone else only through a role that grants it. A statement that would change anything is refused before it is sent; by default a member can run 60 an hour and an answer holds up to 200 rows. When the warehouse rejects a statement, Genie AI sees its error and fixes the statement instead of guessing.
+
+**Who may do what.** Everyone sees the page and its tables. Connecting, refreshing and the connection string need permission to manage integrations; linking, removing, editing translations and rebinding also need permission to manage the knowledge model.
+
 ## Manage connected servers
 
-Each connected server appears as a row on the Library's **Sources** page, with a plain-language status — connected, ready, not connected yet, not working, per-member, or paused — instead of raw connection details. If the status is just a sign-in away, a **Connect** button sits right on the row rather than in a menu. From the row you can:
+Each connected server has its own page on the Library's **Sources** page: a large logo and its name, a card with its **Status** in plain words, **For whom** (everyone, or the teams it is limited to), who added it and when, and its kind, then the sections **Connections** (one row per account, with its state and, when it needs one, the sign-in beside it), **Settings** and **Remove**. Members without permission to manage integrations see the settings as plain values and a note that only admins can change them. From the page you can:
 
 - **Enable / Disable** — temporarily turn a server off without removing it. Disabled servers do not provide tools to the AI.
 - **Authorize / Re-authorize** — (OAuth servers only) start or restart the OAuth flow.

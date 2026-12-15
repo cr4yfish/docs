@@ -6,18 +6,21 @@ description: "Manage your personal display preferences and push notifications, i
 Your account settings control personal preferences that apply to your Genie experience across all workspaces and devices.
 
 <Note>
-  Personal settings now have three pages — **Account**, **Notifications** and **Plan & credits** — in the same navigation as workspace settings. Your name, contact email and avatar, once on a separate profile page, are under **Account** now (see [Account profile](/account/profile)).
+  Personal settings have two pages — **Account** and **Notifications** — listed last in the same navigation as workspace settings, under **Personal · only for you**. Your name, contact email and photo, once on a separate profile page, are under **Account** (see [Account profile](/account/profile)). **Plan & credits** has left the navigation: the plan a workspace pays for is on the workspace's **General** and **Billing** pages, and a paid personal plan is still managed at `/account/settings/plan`.
 </Note>
 
 ## Opening account settings
 
-If you're inside a workspace, click the account row at the bottom of the sidebar and choose **Settings** (if you manage the workspace, it opens the workspace settings; your personal pages are listed last in the same navigation). Elsewhere in Genie, click your **profile picture** in the top-right corner and select **Settings**. Either way, both your workspace settings and your personal settings share the same navigation, so the other is always one click away.
+If you're inside a workspace, click the account row at the bottom of the sidebar and choose **Settings** (if you manage the workspace, it opens the workspace settings; your personal pages are listed last in the same navigation). Elsewhere in Genie, click your **profile picture** in the top-right corner and select **Settings**. Either way, both your workspace settings and your personal settings share the same navigation, so the other is always one click away. Without a workspace, the navigation holds only your personal pages.
 
-## The three pages
+**Leaving settings.** Settings open like a window over the app. **Back** stays pinned at the top of the navigation, and **Esc** does the same from anywhere in settings: both take you back to the page you opened settings from. If you have unsaved changes, Genie asks *Discard unsaved changes?* first. On a phone, the bar at the top holds the menu (☰) that opens the navigation.
 
-- **Account** — your profile (photo, name, email), **Preferences** (appearance as a Light | Dark toggle, and language), **Sign-in** (your main login, linked sign-ins, sign out) and **Delete account**.
+## The pages
+
+- **Account** — your profile (photo, name, email), **Preferences** (appearance as a Light | Dark toggle, and language), **Sign-in** (your main login and linked sign-ins) and **Delete account**. To sign out, use **Logout** in the account menu at the bottom of the workspace sidebar, or your profile menu.
 - **Notifications** — push for this device, alerts (Genie AI replies, folder sync needing attention) and email and push per workspace.
-- **Plan & credits** — your plan, credits, transactions and credit batches on one page. The navigation shows this page only when you have a paid personal plan; everyone else is billed through their workspace.
+
+Each personal page says it applies only to you, in every workspace.
 
 ## Display preferences
 
@@ -34,7 +37,7 @@ Toggle **Dark mode** on or off to switch between the light and dark Genie interf
 Genie can send you push notifications on this device — for example when a build finishes, fails, or needs your attention. Manage them from the **Notifications** section:
 
 - **Enable notifications on this device** — turns on push notifications for the browser or device you're currently using. Your browser will ask you to confirm permission the first time.
-- **Your devices** — lists every device you've enabled notifications on, so you can see where you'll be notified.
+- **Your devices** — lists every device you've enabled notifications on, so you can see where you'll be notified. Each device has its own **Remove**; the list shows two and folds the rest behind **Show N more devices**.
 - **Send a test notification** — sends a sample notification to confirm delivery is working before you rely on it.
 - **Turn off** — disables notifications for the current device only; other devices you've enabled aren't affected.
 
@@ -49,14 +52,18 @@ Two switches control which events notify you:
 
 ## Notification inbox
 
-Messages inside a workspace — from colleagues, from [Auto](/workspaces/auto), from a Genie Agent's notify step, or from Genie AI — land in your **inbox**. Open it from the account row at the bottom of the workspace sidebar: **Notifications** is the first entry and shows the unread count, and while anything is unread your avatar wears a small quiet dot on its corner (its tooltip gives the count).
+Messages inside a workspace — from colleagues, from [Auto](/workspaces/auto), from a Genie Agent's notify step, or from Genie AI — land in your **inbox**. Open it from the **bell** beside the account row at the bottom of the workspace sidebar, which carries the unread count on its corner, or from **Notifications**, the first entry of the account menu. While anything is unread your avatar also wears a small quiet dot on its corner (its tooltip gives the count). The bell is hidden while the sidebar is collapsed to icons.
 
 The inbox opens as a panel over whatever workspace page you are on and is laid out like a mail client: a **list** of compact rows and a **reader** for the one you chose. On a wide screen the two sit side by side, leaving a strip of the page to click out on; on a phone or a narrow window the panel is one column and the reader covers the list, with **Back to inbox** to return to the same place in it. Switch between **All** and **Unread** above the list. Each row has two lines — the title, then the sender, the start of the text and the date (the time for today's) — and unread rows are bold with a dot. New notifications appear on their own — there is no refresh button.
 
 - **Press a row** to read it in the reader; that marks it read. Until you pick one, the reader says *Select a notification to read it*. From the reader, **Open** takes you to what the notification is about (when it points somewhere) and **Ask** starts a Genie AI chat about it.
 - **The list's header holds the inbox's actions as icons:** **Mark all as read** (only while something is unread), **New notification** for members with the notify permission (owners and admins by default) — write a short message to chosen colleagues or everyone in the workspace — and **Notification settings**.
 
-Under **Personal settings → Notifications**, each workspace has its own row with switches for whether its notifications also reach you by **push** and by **email**. Either way, the message stays in the inbox. Genie AI can read your inbox, mark messages read, change these switches and send you a notification, and it can send one to colleagues once you confirm on a card.
+**Waiting on you.** Some notices wait for your decision: a member asks to enable a source, a delegation needs approving, or a source request has been open for three days. They go only to people who may decide them. While unread, such a row says *Waiting on you* in warm amber with what it is about, and its title names who asks for what. In the reader, a **decide card** shows the request with **Reject** and **Enable …** (**Approve** for a delegation); enabling a source asks first which teams it is for. The card always reads the request fresh: if another admin was faster, it says who decided instead of showing buttons. A decision anywhere marks the notice read for every admin. **Open in Connections** takes you to the request on **Settings → Connections**. While you are in Genie and such a request arrives, a short hint appears at the bottom of the screen with **Later** and **View**; several at once become one hint with **All requests**. The person who asked hears the answer as a notice of their own.
+
+**Your first sync.** When the first import of a folder, mailbox or chat sync you set up took a while, a notice tells you it's done — for example *Google Drive is synced*.
+
+Under **Personal settings → Notifications**, each workspace has its own row with switches for whether its notifications also reach you by **push** and by **email**. Either way, the message stays in the inbox. The page lists your first 20 workspaces (*The first 20 of N*) with **Show all** for the rest. Where you decide requests — you manage integrations or approve delegations — a workspace's row has an indented **Requests to admins** row with its own email and push switches for those requests; both are on by default. Genie AI can read your inbox, mark messages read, change these switches and send you a notification, and it can send one to colleagues once you confirm on a card.
 
 ## Linked sign-ins
 

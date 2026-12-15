@@ -8,7 +8,7 @@ description: "Lade Personen in deinen Workspace ein, setze sie in Teams und lass
 - **Alle** — jede Person im Workspace. Niemand wird von Hand hinzugefügt oder entfernt. Die Seite sagt, was jede Person darf, und enthält die **gemeinsamen Daten**.
 - **Admins** — die Personen, die alles dürfen, außer den Workspace zu löschen, und die alle Daten sehen. Eine von ihnen ist der **Eigentümer** des Workspace.
 
-Beides findest du unter **Workspace-Einstellungen → Personen und Zugriff**, mit zwei Seiten: **Teams** und **Personen**. Teams kann jedes Mitglied öffnen. Personen öffnet sich für alle, die Personen sehen oder einladen dürfen.
+Beides findest du unter **Workspace-Einstellungen → Nutzer**, einer Seite mit zwei Tabs: **Nutzer** (die Personen) und **Teams**. Teams kann jedes Mitglied öffnen. Der Tab Nutzer öffnet sich für alle, die Personen sehen oder einladen dürfen; für alle anderen öffnet **Nutzer** auf Teams. Alte Links zu Mitglieder, Zugriff, Rollen oder Provisioning landen hier.
 
 <Tip>
   Du nutzt Microsoft Entra ID, Okta oder ein anderes SCIM-Verzeichnis? Lass es Personen für dich hinzufügen und entfernen — siehe [Provisioning](/de/workspaces/provisioning).
@@ -16,15 +16,24 @@ Beides findest du unter **Workspace-Einstellungen → Personen und Zugriff**, mi
 
 ## Teams
 
-**Workspace-Einstellungen → Teams** listet oben **Alle** und **Admins**, dann jedes Team. Jede Zeile sagt, wie viele Personen darin sind (und ob du dabei bist), woher seine Personen kommen — hier hinzugefügt oder aus Microsoft 365 —, was es zusätzlich zu allen darf (*Nichts zusätzlich*, *Plus Abrechnung* …) und seine Daten (*Eigene Daten · von 2 weiteren Teams gesehen*, *Sieht alle Daten* …). Die Suche findet ein Team über seinen Namen, über etwas, das es darf, über eine Klasse seiner Daten oder über eine Quelle.
+Der Tab **Teams** ist eine Tabelle: **Eingebaut** — **Alle** und **Admins** —, dann **Teams**, mit der Zahl deiner Teams von der Höchstzahl, die ein Workspace haben darf (*3 / 20*). Jede Zeile zeigt den Namen des Teams (markiert mit *Dein Heimat-Team*, *Du* oder *Admin-Rechte*, wo das zutrifft), was es zusätzlich zu allen darf, wie viele Personen darin sind und seine Daten (*Gemeinsame Daten*, *Sieht alle Daten*, *Noch kein Bereich* …). Auf dem Handy rücken die Spalten unter den Namen. **Nach Namen filtern** und das Menü **Anzeigen** (**Alle**, **Meine**, **Mit Admin-Rechten**) stehen über der Tabelle; die Suche findet ein Team auch über etwas, das es darf, über eine Klasse seiner Daten oder über eine Quelle. **Neues Team** steht neben dem Titel, für alle, die Teams anlegen dürfen.
 
-Ein Abschnitt **Braucht dich** erscheint, wenn es etwas zu entscheiden gibt: neue Gruppen aus deinem Verzeichnis (**Zum Team machen** oder **Kein Team**), [Daten ohne Team](#daten-ohne-team) oder die erreichte Höchstzahl an Teams.
+Das Menü **⋯** enthält den Rest: **Starter-Teams**, [Teams, die Rollen waren](#teams-die-rollen-waren), **Dateien von vor den Teams**, **Rollen**, **Als CSV exportieren** (die Zeilen auf dem Bildschirm) und **Wie alles zusammenhängt**.
+
+Eine Zeile **Braucht dich** erscheint über der Tabelle, wenn es etwas zu entscheiden gibt: neue Gruppen aus deinem Verzeichnis (**Zum Team machen** oder **Kein Team**), [Daten ohne Team](#daten-ohne-team), ein Team, das Daten hat, aber noch keinen Bereich (**Ansehen** öffnet seinen Tab Daten), oder die erreichte Höchstzahl an Teams.
 
 Jedes Mitglied sieht jedes Team und seinen Namen — Teamnamen sind nicht geheim. Was du in einem Team siehst, folgt deinen Berechtigungen: Ein Abschnitt, den du nicht lesen darfst, sagt stattdessen, wem er gezeigt wird.
 
 ### Die Seite eines Teams
 
-Ein Team öffnet sich auf einer eigenen Seite, von oben nach unten zu lesen. Jeder Abschnitt hat einen Button **Ändern**, der den [geführten Ablauf](#ein-team-anlegen-oder-bearbeiten) genau bei dieser Frage öffnet.
+Ein Team öffnet sich auf einer eigenen Seite mit Tabs: **Übersicht**, **Nutzer**, **Rechte**, **Daten** und **Für neue Nutzer**. Der offene Tab steht in der Adresse, sodass ein Link einen bestimmten öffnen kann, und beim Wechseln wird nichts neu geladen. **Übersicht** fasst die anderen Tabs in vier Karten zusammen — seine Personen, seine Rechte, seine Daten und was neue Personen bekommen —, jede öffnet ihren Tab; darunter **Team löschen** für alle, die Teams verwalten. Die anderen Tabs enthalten die Abschnitte unten:
+
+- **Nutzer** — Personen.
+- **Rechte** — Darf, Verwaltet von, Sieht auch.
+- **Daten** — Seine Daten, Seine Dateien, Wer seine Daten sieht, Wer sein Modell ändern darf.
+- **Für neue Nutzer** — Starterpaket, Onboarding-Fragen.
+
+Jeder Abschnitt hat einen Button **Ändern**, der den [geführten Ablauf](#ein-team-anlegen-oder-bearbeiten) genau bei dieser Frage öffnet. Die Seiten von **Alle**, **Admins** und einem Team, das eine Rolle war, haben keine Tabs.
 
 | Abschnitt | Was er zeigt |
 |---|---|
@@ -34,7 +43,7 @@ Ein Team öffnet sich auf einer eigenen Seite, von oben nach unten zu lesen. Jed
 | **Wer seine Daten sieht** | Andere Teams, die die Daten des Teams sehen, mit **Darf ansehen** oder **Darf bearbeiten**, die Admins und ob alle anderen sie sehen. **Alle ansehen** listet jede Person mit dem Grund |
 | **Wer sein Modell ändern darf** | Teams, die die Klassen, Eigenschaften und Prozesse der Daten ändern dürfen — getrennt davon, ihre Datensätze zu sehen |
 | **Sieht auch** | Daten anderer Teams, die dieses Team sieht, und die gemeinsamen Daten |
-| **Personen** | Die ersten Personen im Team. **Alle ansehen** öffnet sie auf der Personen-Seite |
+| **Personen** | Die ersten Personen im Team. **Alle ansehen** öffnet sie im Tab Nutzer |
 | **Verwaltet von** | Wer Personen zum Team hinzufügen und daraus entfernen darf |
 | **Onboarding-Fragen** | Was das Team Personen fragt, die dazukommen — siehe [Team-Fragen](/de/workspaces/setup-guide#team-fragen) |
 | **Starterpaket** | Bis zu sechs **erste Fragen**, angezeigt unter **Frag zum Beispiel** auf dem leeren Bildschirm eines neuen Chats und auf der [Startseite](/de/workspaces/overview#startseite) eines neuen Mitglieds. Solange [Chat-Vorlagen](/de/workspaces/overview#chat-vorlagen) ausgeschaltet sind, fragt das Paket nicht nach Vorlagen; frühere Auswahlen bleiben erhalten |
@@ -69,7 +78,9 @@ Die Gruppe **Abrechnung** — **Abrechnung sehen** und **Abrechnung verwalten** 
 | Wer bezahlt | Abrechnung sehen und Abrechnung verwalten | Nein |
 | IT-Admin | Admins | Ja |
 
-**Abrechnung sehen** öffnet die [Abrechnungsseite](/de/workspaces/overview#workspace-abrechnung), ihre Nutzung nach App und Person und die Credit-Tools für Genie AI und [MCP](/de/workspaces/mcp-api#workspace-verwaltung). **Abrechnung verwalten** fügt Credits kaufen, den Plan ändern und das Zahlungsportal hinzu. Wer die Abrechnung sieht, aber kein Admin ist, sieht eine App, die nicht mit ihm geteilt ist, als *Gelöscht oder nicht mit dir geteilt* neben ihren Credits. Auch ein Team, das dein Verzeichnis füllt, kann die Abrechnung halten.
+**Abrechnung sehen** öffnet die [Abrechnungsseite](/de/workspaces/overview#workspace-abrechnung) — die Ausgaben dieses Monats in USD und das Monatsbudget — und die Abrechnungs-Tools für Genie AI und [MCP](/de/workspaces/mcp-api#workspace-verwaltung). **Abrechnung verwalten** fügt das Festlegen des [Monatsbudgets](/de/billing/plans#workspace-abrechnung-in-usd), das Ändern des Plans und das Zahlungsportal hinzu. Auch ein Team, das dein Verzeichnis füllt, kann die Abrechnung halten.
+
+**SQL auf einem verbundenen Data Warehouse** funktioniert genauso. Die Gruppe **Wissen** hat einen Teil, mit dem Genie AI lesendes SQL auf einem verbundenen Data Warehouse ausführen darf, und er kann jedem Team gegeben werden, ohne seine Personen zu Admins zu machen. Er ist als sensibel markiert: SQL liest jede Tabelle, die der Warehouse-Login lesen kann — an den Zugriffsregeln des Wissensmodells vorbei. Owner und Admins haben ihn; alle anderen nur über ein Team, das ihn gibt.
 
 ### Wer die Personen eines Teams verwaltet
 
@@ -77,45 +88,74 @@ Wer Teams verwalten darf, ändert, wer in einem beliebigen Team ist. Du kannst e
 
 ### Daten ohne Team
 
-Daten im Wissensmodell, die kein Team hält, erscheinen für Owner und Admins auf der Teams-Seite: *2 Datenbestände gehören keinem Team*. Öffne einen, um zu entscheiden, wem er gehört — einem bestehenden Team, einem neuen Team oder allen. Der letzte Bildschirm sagt, welche Teams und wie viele Personen ihn gewinnen oder verlieren, bevor sich etwas bewegt. Große Bestände ziehen im Hintergrund um und lassen sich anhalten, fortsetzen oder stoppen. Bis du entscheidest, werden die Daten genau wie vorher gesehen.
+Daten im Wissensmodell, die kein Team hält, erscheinen für Owner und Admins im Tab Teams: *2 Datenbestände gehören keinem Team*. Öffne einen, um zu entscheiden, wem er gehört — einem bestehenden Team, einem neuen Team oder allen. Der letzte Bildschirm sagt, welche Teams und wie viele Personen ihn gewinnen oder verlieren, bevor sich etwas bewegt. Große Bestände ziehen im Hintergrund um und lassen sich anhalten, fortsetzen oder stoppen. Bis du entscheidest, werden die Daten genau wie vorher gesehen.
 
 ### Ein Team löschen
 
-**⋯ → Löschen** auf der Seite eines Teams fragt, was mit den Daten des Teams passiert, bevor das Team geht: an ein anderes Team oder an alle übergeben. Ein Team zu löschen löscht nie Daten, und die Bestätigung sagt, wie viele Personen verlieren, was das Team ihnen erlaubt hat. Dateien in Zugriffsbereichen aus der Zeit vor den Teams stehen auf der Teams-Seite unter **Dateien von vor den Teams**.
+**Team löschen**, unten in der Übersicht eines Teams, fragt, was mit den Daten des Teams passiert, bevor das Team geht: an ein anderes Team oder an alle übergeben. Ein Team zu löschen löscht nie Daten, und die Bestätigung sagt, wie viele Personen verlieren, was das Team ihnen erlaubt hat. Dateien in Zugriffsbereichen aus der Zeit vor den Teams stehen im Tab Teams unter **⋯ → Dateien von vor den Teams**.
 
 ### Teams, die Rollen waren
 
-Benutzerdefinierte Rollen aus der Zeit vor den Teams stehen unter **Teams, die Rollen waren**, markiert mit *War eine Rolle*. Ihre Personen behalten, was sie hatten — nichts wird hinter jemandes Rücken umgewandelt. Ein solches Team hat Darf und Personen, aber keine Daten und kein Starterpaket. Drücke **Ein volles Team daraus machen**, um ihm beides zu geben; die Bestätigung sagt vorher, was sich ändert, auch dass seine Personen danach mindestens dürfen, was alle dürfen. Neue Rollen lassen sich nicht mehr anlegen: Eine neue Zusammenstellung dessen, was Personen dürfen, ist ein neues Team.
+Benutzerdefinierte Rollen aus der Zeit vor den Teams stehen im Tab Teams unter **⋯ → Teams, die Rollen waren**, 50 auf einmal, markiert mit *War eine Rolle*. Ihre Personen behalten, was sie hatten — nichts wird hinter jemandes Rücken umgewandelt. Ein solches Team hat Darf und Personen, aber keine Daten und kein Starterpaket. Drücke **Ein volles Team daraus machen**, um ihm beides zu geben; die Bestätigung sagt vorher, was sich ändert, auch dass seine Personen danach mindestens dürfen, was alle dürfen. Neue Rollen lassen sich nicht mehr anlegen: Eine neue Zusammenstellung dessen, was Personen dürfen, ist ein neues Team.
 
 ### Dein Heimat-Team
 
-**Dein Heimat-Team** ist das deiner Teams, von dem du startest: Es bestimmt das Starterpaket, mit dem sich ein neuer Chat öffnet. Du wählst es auf deiner eigenen Seite unter **Personen**. Es öffnet selbst nichts.
+**Dein Heimat-Team** ist das deiner Teams, von dem du startest: Es bestimmt das Starterpaket, mit dem sich ein neuer Chat öffnet. Du wählst es auf deiner eigenen Seite unter **Nutzer**. Es öffnet selbst nichts.
 
 Wenn du etwas teilst, wähle lieber ein Team, statt Personen einzeln zu nennen — wer später ins Team kommt, erhält dasselbe. Eine [Verzeichnisgruppe](/de/workspaces/provisioning#rollen-und-teams-aus-gruppen) kann die Personen eines Teams mit deinem Identity Provider abgleichen. Genie AI kann Teams lesen, ändern, wer in einem ist und was es darf, Daten ohne Team übergeben und dein Heimat-Team setzen — jede Änderung über eine [Bestätigungskarte](/de/workspaces/overview#bestätigungskarten).
 
 ## Personen
 
-**Workspace-Einstellungen → Personen** listet alle im Workspace in einer Tabelle — Name, Teams und der Tag des Beitritts —, 50 auf einmal, mit Suche und **Mehr anzeigen** unter den Zeilen (*50 von 1.284 angezeigt*). Gültige Einladungslinks stehen in einer eigenen Gruppe am Anfang der Tabelle, und der Name jeder Person öffnet die Seite dieser Person. Jede Zeile nennt die Teams der Person. **Alle ansehen** bei einem Team öffnet die Liste gefiltert auf dieses Team, mit einem Chip, der den Filter entfernt. Oben sagt eine Zeile, woher die Personen kommen — aus deinem Firmenverzeichnis oder aus Einladungen hier —, mit **Verwalten** für den [Verzeichnisabgleich](/de/workspaces/provisioning); **Regeln** und **Einladen** stehen neben dem Titel. Was dich braucht, steht ebenfalls dort: ein Owner oder Admin, den dein Verzeichnis entfernen wollte, und Personen, die auf einen freien Sitzplatz warten.
+Der Tab **Nutzer** listet alle im Workspace in einer Tabelle — Name, E-Mail, Teams und der Tag des Beitritts. Darüber steht nur eine Werkzeugleiste: **Nutzer suchen**, ein Filtermenü, **⋯** und **Einladen**. Die Tabelle hat Gruppen, jede mit ihrer Anzahl:
 
-**Teams aus der Liste zuweisen.** Jede Zeile zeigt die Teams der Person als Chips — **Admins** zuerst, mit einem Schild bei Teams mit Adminrechten — und, wo du sie ändern darfst, eine Team-Auswahl: eine Checkliste mit Admins und jedem Team. Filtere die Liste auf alle, auf Personen in **keinem Team**, auf **Admins** oder auf ein Team; die Zahl *Kein Team* auf der Teams-Seite öffnet die Liste mit diesem Filter. Hake mehrere Personen an, um sie in einem Zug in ein Team aufzunehmen oder herauszunehmen: Eine Leiste unten öffnet die Änderung, und danach sagt Genie, bei wie vielen Personen sich wirklich etwas geändert hat, und listet namentlich, bei wem nicht und warum. Jemanden zu Admins oder zu einem Team mit Adminrechten hinzuzufügen, fragt vorher nach, und deine eigenen Teams kannst du so nicht ändern. Wo du eine Zeile nicht ändern darfst, steht der Grund.
+- **Offene Einladungen** — persönliche Einladungen, die noch gültig sind, für alle, die einladen dürfen. Siehe [Einladungen in der Liste](#einladungen-in-der-liste).
+- **Abgelaufen** — Einladungen, die ungenutzt abgelaufen sind.
+- **Aktiv** — die Personen, 50 auf einmal, mit **Mehr anzeigen** unter den Zeilen (*50 von 1.284 angezeigt*).
 
-**Admins von Hand.** Admins ist ein Team wie jedes andere: Füge Personen auf der Admins-Seite, auf der Seite einer Person oder aus der Personenliste hinzu oder nimm sie heraus. Die Person, der der Workspace gehört, ist immer dabei. Auch für Genie AI sind **Alle** und **Admins** Teams — *„Nimm Dana zu den Admins“* funktioniert also, über eine [Bestätigungskarte](/de/workspaces/overview#bestätigungskarten).
+Der Name jeder Person öffnet ihre Seite, und jede Zeile endet mit **⋯**: **Profil öffnen**, **Teams ändern** (wo du sie in ein Team setzen darfst) und **Aus Workspace entfernen** (wo du sie entfernen darfst). Die Suche findet auch eingeladene Personen über ihre Adresse. Auf dem Handy stapelt sich eine Zeile unter dem Namen: die Adresse, dann die Teams.
+
+Das Menü **⋯** enthält alles Weitere, jeweils in einem eigenen Fenster:
+
+- **So hängt es zusammen** — Nutzer, Teams und Berechtigungen erklärt.
+- **Regeln** — die [Regeln für den ganzen Workspace](#regeln-für-den-ganzen-workspace).
+- **Einladungslinks** — die teilbaren Einladungslinks, mit **Kopieren** und **Widerrufen**.
+- **Woher Nutzer kommen** — dein Firmenverzeichnis oder Einladungen hier, mit dem Stand des [Verzeichnisabgleichs](/de/workspaces/provisioning) und dem, was dich braucht: ein Owner oder Admin, den dein Verzeichnis entfernen wollte, und Personen, die auf einen freien Sitzplatz warten.
+- **Wenn jemand geht** — die persönlichen Bereiche, die Personen zurückgelassen haben (nur für Owner). Siehe [Persönlicher Bereich](#persönlicher-bereich).
+- **Alle Änderungen** — wer beigetreten ist, entfernt wurde oder gegangen ist, das Team gewechselt hat, Admin wurde, die Eigentümerschaft übernommen oder den persönlichen Bereich einer gegangenen Person bekommen hat, die neuesten zuerst. Für alle, die das Aktivitätsprotokoll lesen dürfen.
+
+Eine Zahl am **⋯** zeigt, wenn etwas davon dich braucht. Solange jemand um mehr Rechte oder um die Löschung seines Kontos bittet, steht über der Liste ein Feld **Anfragen** — siehe [Anfragen von Mitgliedern](#anfragen-von-mitgliedern).
+
+**Teams aus der Liste zuweisen.** Jede Zeile zeigt die Teams der Person als Chips — **Admins** zuerst, mit einem Schild (es ist ein Team, keine Rolle), dann die Teams nach Namen, höchstens zwei und danach *+N*; *Nur Basis*, wenn sie in keinem Team ist. Filtere die Liste auf **Alle**, **Kein Team**, **Admins** oder ein Team; die Zahl *Kein Team* im Tab Teams öffnet die Liste mit diesem Filter, und unter **Kein Team** sagt eine Zeile, dass diese Personen nur bekommen, was Alle bekommen. Wo du die Teams einer Person ändern darfst, steht ein Kästchen am Anfang der Zeile: Hake mehrere Personen an, bis zu 50 auf einmal, um sie in einem Zug in ein Team aufzunehmen oder herauszunehmen. Eine Leiste unten öffnet die Änderung, und danach sagt Genie, bei wie vielen Personen sich wirklich etwas geändert hat, und listet namentlich, bei wem nicht und warum. Jemanden zu Admins oder zu einem Team mit Adminrechten hinzuzufügen, fragt vorher nach, und deine eigenen Teams kannst du so nicht ändern. Wo du bei einer Zeile nichts tun darfst, steht der Grund mit einem Schloss unter dem Namen — *du selbst*, *der Owner* oder *Nur der Owner entfernt andere Admins*.
+
+**Admins von Hand.** Admins ist ein Team wie jedes andere: Füge Personen auf der Admins-Seite, auf der Seite einer Person oder aus der Nutzerliste hinzu oder nimm sie heraus. Die Person, der der Workspace gehört, ist immer dabei. Ein Admin darf einen anderen Admin in ein Team setzen und aus einem gewöhnlichen Team nehmen — er behält jede Berechtigung und sieht weiter alle Daten. Nur der Owner nimmt einen Admin aus **Admins**, aus einem Team, das eine Rolle war, oder aus dem Workspace. Auch für Genie AI sind **Alle** und **Admins** Teams — *„Nimm Dana zu den Admins“* funktioniert also, über eine [Bestätigungskarte](/de/workspaces/overview#bestätigungskarten).
 
 Wer nur einladen darf, sieht die Einladungen, nicht die Liste der Personen.
 
 ### Die Seite einer Person
 
-Eine Person öffnet sich auf einer eigenen Seite. Die eigene Seite kann jede Person öffnen.
+Eine Person öffnet sich auf einer eigenen Seite. Ihr Kopf zeigt den Namen und ihre Adresse, seit wann sie Mitglied ist und wer sie eingeladen hat (*dana@example.com · seit 3. Dez. · eingeladen von Ada*). Die eigene Seite kann jede Person öffnen.
 
 | Abschnitt | Was er zeigt |
 |---|---|
-| **Teams** | Jedes Team, in dem sie ist, und woher das kommt — *Aus Microsoft 365* oder *Hier hinzugefügt von …* mit Datum. **Zu einem Team hinzufügen** und **Entfernen**, wo du darfst. Auf deiner eigenen Seite dein **Heimat-Team** |
-| **Darf** | Was alle dürfen, dann eine Zeile pro Team, das etwas hinzufügt, *über Team …*. Nur lesbar: Geändert wird es am Team |
-| **Arbeitet mit** | Die Daten ihrer Teams, was diese Teams außerdem sehen, und die gemeinsamen Daten, jeweils mit Stufe. Nur lesbar |
-| **Ausnahmen** | Was mit dieser Person allein geteilt ist — eine Klasse, Eigenschaft, Beziehung, ein Prozess oder eine Quelle. Eine Zeile öffnet den Teilen-Dialog des Elements |
+| **Teams** | *Was Dana darf und sieht, kommt über die Teams.* **Admins** ist eine eigene Zeile (*Vollzugriff*), dann jedes Team, in dem sie ist, und woher das kommt — *Aus Microsoft 365* oder *Hier hinzugefügt von …* mit Datum. **Zu Team hinzufügen** und **Aus Team nehmen**, wo du darfst (Admins und ein Team, das eine Rolle war, fragen vorher nach). Auf deiner eigenen Seite dein **Heimat-Team** |
+| **Berechtigungen** | **Basis-Berechtigungen** — was für jede Person im Workspace gilt —, dann **Vollzugriff** *über Admins* bei einem Admin und eine Zeile pro Team, das etwas hinzufügt, *über Vertrieb*. Nur lesbar: Geändert wird es am Team |
+| **Datenzugriff** | **Gemeinsame Daten** (für alle sichtbar), **Alle Daten** bei einem Admin und die Daten jedes ihrer Teams, jeweils mit Stufe. Nur lesbar |
+| **Einzelfreigaben** | Daten, die direkt mit dieser Person geteilt sind, zusätzlich zu ihren Teams — eine Klasse, Eigenschaft, Beziehung oder ein Prozess. Eine Zeile öffnet den Teilen-Dialog des Elements. Siehe [Ein Element mit einer Person teilen](#ein-element-mit-einer-person-teilen) |
 | **Aus der Zeit davor** | Was die Seiten nicht mehr anbieten, etwa eine alte Editor-Zuweisung (*Darf weniger als alle*) mit **Anheben** |
+| **Zugang** | **Aus Workspace entfernen**, [Eigentümerschaft übertragen](#eigentümerschaft-übertragen) und [Verlassen](#einen-workspace-verlassen), wo es jeweils zutrifft. Wo du die Person nicht entfernen darfst, steht warum — *Nur der Inhaber kann Admins entfernen* |
 
-Eine Person bekommt nie eigene Berechtigungen oder die ganzen Daten eines Teams: Die bekommt sie über Teams. Nur kleine Ausnahmen nennen eine Person. Die eigene synchronisierte Mail, das eigene Laufwerk und die eigenen Chats einer Person bleiben privat: Der Abschnitt **Persönlicher Bereich** der Seite sagt, wer sie sehen kann, nie, was darin steht.
+Eine Person bekommt nie eigene Berechtigungen oder die ganzen Daten eines Teams: Die bekommt sie über Teams. Nur Einzelfreigaben nennen eine Person. Die eigene synchronisierte Mail, das eigene Laufwerk und die eigenen Chats einer Person bleiben privat: Der Abschnitt **Persönlicher Bereich** der Seite sagt, wer sie sehen kann, nie, was darin steht.
+
+### Ein Element mit einer Person teilen
+
+**Einzelfreigabe hinzufügen** auf der Seite einer anderen Person öffnet ein Fenster in zwei Schritten (auf dem Handy von unten):
+
+1. **Was.** Suche nach Namen unter den Klassen, Prozessen, Eigenschaften und Beziehungen, auf die du Vollzugriff hast, mit einem Chip pro Art. Gelesen wird erst, wenn du tippst; du siehst die ersten 20 Treffer und *genauer suchen*, wenn es mehr geben kann.
+2. **Wie viel.** **Darf ansehen**, **Darf bearbeiten** (auch Datensätze ändern und anlegen) oder **Vollzugriff** — nie mehr als deine eigene Stufe. Stufen, die die eigenen Berechtigungen der Person nicht erlauben, werden gezeigt, lassen sich aber nicht wählen.
+
+**Teilen** setzt die Zeile sofort unter Einzelfreigaben. Eine Freigabe senkt nie, was die Person schon hat: Hat sie diese Stufe oder eine höhere bereits, sagt das Fenster es. Wird die Freigabe abgelehnt — weil der Workspace nur mit Teams teilt, du keinen Vollzugriff mehr hast oder das Element weg ist —, verschwindet die Zeile wieder, und das Fenster sagt warum. Solange [Nur mit Teams teilen](#regeln-für-den-ganzen-workspace) eingeschaltet ist, sagt das Fenster das gleich zu Beginn, und es lässt sich nichts teilen. Kannst du nie Vollzugriff auf Wissen haben, sagt die Seite das, statt den Button anzubieten. Auf deiner eigenen Seite führt der Button stattdessen zum Wissensmodell.
+
+Genie AI findet dieselben Elemente und gibt einer Person eines davon über eine [Bestätigungskarte](/de/workspaces/overview#bestätigungskarten).
 
 ### Persönlicher Bereich
 
@@ -124,13 +164,15 @@ Die Seite jeder Person hat einen Abschnitt **Persönlicher Bereich** — der ein
 - **Auf deiner eigenen Seite** steht *Nur du kannst deinen persönlichen Bereich sehen.* — oder, wenn ein Owner Lesezugriff hat, ein Hinweis mit jedem Owner, der ihn hat, seit wann und warum, darunter früherer Zugriff.
 - **Lesezugriff für einen Owner.** Auf der Seite eines anderen Mitglieds drückt ein Owner **Mir Lesezugriff geben …** und schreibt, warum (3–500 Zeichen). Das Mitglied wird sofort informiert und sieht Namen und Begründung des Owners, und es wird ins Aktivitätsprotokoll des Workspaces geschrieben, das dafür eingeschaltet sein muss. Der Zugriff ist nur lesend und gilt nur für den Owner selbst — in Genie oder in einer App, die er mit seinem eigenen Login verbunden hat; nie für sein Auto, seine Ziele oder delegierte Läufe.
 - **Wann er endet.** Der Owner, der ihn hat, oder ein anderer Owner beendet ihn mit Begründung; er endet auch, wenn diese Person kein Owner mehr ist oder das Mitglied geht. Das Mitglied kann ihn nicht selbst beenden, sieht aber jede Änderung.
-- **Nachdem jemand gegangen ist**, sagt die Seite der Person, dass ihr persönlicher Bereich zurückgelassen wurde. Owner können ihn lesen und ändern oder mit **Übergeben…** an ein aktuelles Mitglied weitergeben, mit Begründung. Er wird dann zum eigenen persönlichen Bereich der Nachfolgeperson — er wird nicht mehr synchronisiert, und die Owner verlieren den Zugriff; Owner können das nicht rückgängig machen. Die Übergabe wird festgehalten, und die Nachfolgeperson wird informiert. **Personen** listet unter *Nachdem jemand gegangen ist* alle, die einen persönlichen Bereich zurückgelassen haben.
+- **Nachdem jemand gegangen ist**, sagt die Seite der Person, dass ihr persönlicher Bereich zurückgelassen wurde. Owner können ihn lesen und ändern oder mit **Übergeben…** an ein aktuelles Mitglied weitergeben, mit Begründung. Er wird dann zum eigenen persönlichen Bereich der Nachfolgeperson — er wird nicht mehr synchronisiert, und die Owner verlieren den Zugriff; Owner können das nicht rückgängig machen. Die Übergabe wird festgehalten, und die Nachfolgeperson wird informiert. **⋯ → Wenn jemand geht** im Tab Nutzer listet alle, die einen persönlichen Bereich zurückgelassen haben.
 
 Nur Owner — nicht Admins — geben oder beenden Zugriff und übergeben Bereiche, und nur in der App: Genie AI und die MCP-API haben dafür keine Tools.
 
 ### Jemanden entfernen
 
-Öffne die Person und wähle im Menü **Entfernen**. Sie verliert sofort den Zugriff auf den Workspace und alle seine Projekte.
+Wähle **Aus Workspace entfernen** im Abschnitt **Zugang** der Person oder im **⋯** ihrer Zeile im Tab Nutzer. Ein Dialog sagt, was mit der Person geht — ihre Teams und wie viele Einzelfreigaben sie nennen — und dass bleibt, was sie erstellt hat. Sie verliert sofort den Zugriff auf den Workspace und alle seine Projekte.
+
+**Per E-Mail benachrichtigen.** Der Dialog bietet an, die Person per E-Mail zu informieren, standardmäßig angehakt. Die E-Mail sagt, wer sie aus welchem Workspace entfernt hat, dass ihre anderen Workspaces und ihr Konto unverändert bleiben und an wen sie sich wenden kann, falls es ein Versehen war. Sie geht an die Adresse, die die Person bei der Anmeldung bestätigt hat, in der Sprache, die sie in Genie gewählt hat (Deutsch, wenn sie nie eine gewählt hat), und der Dialog sagt, ob sie verschickt wurde. Die Entfernen-Karte von Genie AI hat dasselbe Kästchen, und das [MCP](/de/workspaces/mcp-api#workspace-verwaltung)-Tool verschickt sie, wenn es nicht anders angewiesen wird. Keine E-Mail geht raus, wenn jemand selbst geht oder dein Firmenverzeichnis die Person entfernt.
 
 <Warning>
 Das Entfernen ist sofort wirksam und kann über die UI nicht rückgängig gemacht werden. Um den Zugriff wiederherzustellen, lade die Person erneut ein.
@@ -140,7 +182,7 @@ Solange die Regel [Das Verzeichnis entscheidet über Personen und Teams](#regeln
 
 ### Einen Workspace verlassen
 
-Wenn du nicht der Hauptverantwortliche des Workspace bist, kannst du ihn auf deiner eigenen Seite unter **Personen** selbst verlassen.
+Wenn du nicht der Hauptverantwortliche des Workspace bist, kannst du ihn im Abschnitt **Zugang** deiner eigenen Seite selbst verlassen.
 
 <Warning>
 Wenn du der Hauptverantwortliche eines Workspace bist, kannst du ihn nicht verlassen, bis du die Eigentümerschaft an jemand anderen überträgst.
@@ -157,7 +199,7 @@ Der Hauptverantwortliche eines Workspace kann ihn weitergeben. Öffne die Seite 
 
 ## Personen in deinen Workspace einladen
 
-Öffne **Workspace-Einstellungen → Personen** und drücke **Einladen**. **Eine Einladung gibt, was alle dürfen — nicht mehr.** Setze Personen in Teams, nachdem sie beigetreten sind: Ihre Teams entscheiden den Rest. Der Dialog bietet zwei Wege:
+Öffne **Workspace-Einstellungen → Nutzer** und drücke **Einladen**. **Eine Einladung gibt, was alle dürfen — nicht mehr.** Setze Personen in Teams, nachdem sie beigetreten sind: Ihre Teams entscheiden den Rest. Der Dialog bietet zwei Wege:
 
 <Tabs>
   <Tab title="Per E-Mail">
@@ -177,21 +219,44 @@ Der Hauptverantwortliche eines Workspace kann ihn weitergeben. Öffne die Seite 
   </Tab>
 </Tabs>
 
-Jede Einladung, die noch gültig ist — auch die per E-Mail gesendeten —, steht unter **Einladungslinks**, bis sie angenommen wird oder abläuft. Die Personen-Seite zeigt die ersten drei; **Alle Einladungslinks** öffnet die übrigen, mit **Kopieren** und **Widerrufen**. Einladungen, die verschickt wurden, bevor Teams die Rollen ersetzt haben, gelten weiter so, wie sie verschickt wurden.
+Teilbare Links stehen im Tab Nutzer unter **⋯ → Einladungslinks**, bis sie aufgebraucht sind oder ablaufen, mit **Kopieren** und **Widerrufen**. Einladungen, die verschickt wurden, bevor Teams die Rollen ersetzt haben, gelten weiter so, wie sie verschickt wurden; eine, die weniger gibt, als alle dürfen, sagt das.
 
 <Tip>
 Erstelle einen Link mit hohem **Max. Nutzungen**-Wert für offenes Team-Onboarding (zum Beispiel zum Teilen eines Workspace-Links in einem firmenweiten Slack-Kanal) und lade bestimmte Personen per E-Mail ein.
 </Tip>
 
 <Note>
-Solange die Regel [Das Verzeichnis entscheidet über Personen und Teams](#regeln-für-den-ganzen-workspace) eingeschaltet ist, wird hier niemand eingeladen: Die Personen-Seite blendet **Einladen** aus, und Personen werden in deinem Firmenverzeichnis hinzugefügt.
+Solange die Regel [Das Verzeichnis entscheidet über Personen und Teams](#regeln-für-den-ganzen-workspace) eingeschaltet ist, wird hier niemand eingeladen: Der Tab Nutzer blendet **Einladen** aus, sagt warum, und Personen werden in deinem Firmenverzeichnis hinzugefügt.
 </Note>
+
+### Einladungen in der Liste
+
+Persönliche Einladungen — die per E-Mail an eine Adresse geschickten — stehen in der Nutzer-Tabelle über den Personen, für alle, die einladen dürfen:
+
+- **Offene Einladungen** — jede Zeile zeigt die Adresse, *Eingeladen von Ada · vor 2 Tagen*, was der Beitritt gibt, und *Gültig bis 19. Dez.* (oder *Läuft heute ab* / *Läuft morgen ab*). **Erneut senden** schickt eine neue Einladung an dieselbe Adresse, 7 Tage gültig, und der alte Link funktioniert nicht mehr. Ihr **⋯** hat **Link kopieren** — nur diese Adresse kann ihn nutzen — und **Zurückziehen**.
+- **Abgelaufen** — Einladungen, die ungenutzt abgelaufen sind, mit **Neu senden**. Das **⋯** einer Zeile entfernt sie, und **Alle entfernen** im Kopf der Gruppe entfernt nach einer Rückfrage mit der Anzahl jede abgelaufene Einladung, die niemand genutzt hat. Angenommene Einladungen bleiben: Die Seite einer Person zeigt, wer sie eingeladen hat.
+
+Eine neue Einladung an eine Adresse zieht jede frühere, ungenutzte Einladung an dieselbe Adresse zurück, egal wie sie verschickt wurde — eine Adresse hat also nie zwei gültige Links. Erneutes Senden zählt zu deinen täglichen Einladungs-E-Mails. Genie AI listet offene und abgelaufene Einladungen, sendet erneut, zieht zurück und entfernt die abgelaufenen — Letzteres über eine [Bestätigungskarte](/de/workspaces/overview#bestätigungskarten); [MCP](/de/workspaces/mcp-api#workspace-verwaltung)-Clients können sie auflisten und die abgelaufenen entfernen.
+
+### Einen Einladungslink öffnen
+
+Ein Einladungslink, per E-Mail oder geteilt, öffnet eine Seite im Look des Workspaces. **Das Öffnen verbraucht die Einladung nie** — nur **Workspace beitreten** tut das —, sodass du dich vorher gefahrlos anmelden, ein Konto erstellen oder das Konto wechseln kannst. Jede Anmeldung und Registrierung von der Seite aus bringt dich zur Einladung zurück. Die Seite sagt dir, wo du stehst:
+
+| Situation | Was du siehst |
+|---|---|
+| Nicht angemeldet | Eine Begrüßung mit **Anmelden** und **Konto erstellen** |
+| Bereit | Den Namen des Workspaces, das Konto, mit dem du angemeldet bist, **Workspace beitreten** und **Anderes Konto verwenden** |
+| Schon Mitglied | **Workspace öffnen** |
+| Die Einladung ging an eine andere Adresse | Deine eigene Adresse und **Mit anderem Konto anmelden** |
+| Deine Adresse ist noch nicht bestätigt | **Erneut prüfen** nach dem Bestätigen oder **Mit anderem Konto anmelden** |
+| Der Workspace ist voll | **Erneut prüfen**, sobald ein Admin einen Sitzplatz hinzugefügt hat, und wie lange der Link gültig bleibt |
+| Abgelaufen, aufgebraucht oder widerrufen | *Dieser Einladungslink funktioniert nicht* und der Weg zurück |
 
 Neuen Personen wird ein kurzer [Einrichtungsassistent](/de/workspaces/setup-guide) angeboten — ein Chat mit Genie AI —, der ihnen sagt, in welchen Teams sie sind, und die Onboarding-Fragen ihrer Teams stellt.
 
 ## Zugriff einrichten
 
-Eine geführte Einrichtung bringt Personen, Teams und Zugriff eines neuen Workspaces in einem Zug in Ordnung. Owner und Admins, die Mitglieder und Dokumentzugriff verwalten dürfen, starten sie oben auf der Teams-Seite oder aus dem Schritt **Personen und Teams** des [Einrichtungsassistenten](/de/workspaces/setup-guide), in dem Genie AI dich im Chat hindurchführt. Es gibt zwei Wege:
+Eine geführte Einrichtung bringt Personen, Teams und Zugriff eines neuen Workspaces in einem Zug in Ordnung. Owner und Admins, die Mitglieder und Dokumentzugriff verwalten dürfen, starten sie oben im Tab Teams oder aus dem Schritt **Personen und Teams** des [Einrichtungsassistenten](/de/workspaces/setup-guide), in dem Genie AI dich im Chat hindurchführt. Es gibt zwei Wege:
 
 - **Firmenverzeichnis** — Personen, deine verifizierte Domain, die Verzeichnisverbindung, Teams, worauf jedes Team zugreift, Prüfen.
 - **Von Hand** — Personen, Einladungen, Teams, worauf jedes Team zugreift, Prüfen.
@@ -200,9 +265,26 @@ Die Einrichtung speichert laufend und hat keinen Speichern-Button: Schließe sie
 
 **Mit einem Verzeichnis ändert sich nichts, bis du einschaltest.** Verbindest du während der Einrichtung ein Firmenverzeichnis, sendet es sofort Personen und Gruppen, damit sie gezählt werden können — aber niemand tritt bei, bekommt ein Team oder wird entfernt, bis du **Einschalten** drückst. Vorher sagt die Prüfung, wie viele Personen hereinkommen, wie viele Entfernungen aus deinem Verzeichnis ausgeführt werden, welche Gruppen ihre Teams füllen, welche Mitglieder dein Verzeichnis nicht zuordnen konnte (sie bleiben) und ob deine Sitzplätze reichen. Das Einschalten läuft im Hintergrund mit einem Fortschrittsbalken; du kannst die Seite verlassen, und **Fortsetzen** nimmt es wieder auf, wenn es mittendrin stehen geblieben ist. Wird der Zugriff nie eingeschaltet, wird das, was das Verzeichnis gesendet hat, nach 30 Tagen wieder gelöscht. Ein Verzeichnis, das schon vor der Einrichtung lief, wird nicht angehalten — es arbeitet weiter wie bisher.
 
+## Anfragen von Mitgliedern
+
+Ein Mitglied kann die Admins seines Workspaces um etwas bitten, das nur ein Admin kann:
+
+- **Mehr Rechte anfragen** — unter **Workspace-Einstellungen → Allgemein**, in der Karte **Deine Rolle**. Schreib, was du tun möchtest — *„Ich muss Projekte für den Vertrieb bearbeiten“* — und wähle optional das Team, dem du beitreten möchtest.
+- **Löschung anfragen** — unter **Konto** in deinen persönlichen Einstellungen, in der Karte **Konto löschen**. Die Anfrage geht an den ältesten Workspace, der dir nicht gehört und in dem jemand anderes sie entscheiden kann. Gibt es keinen — etwa weil du allein in deinem eigenen Workspace bist —, löschst du dein Konto wie bisher selbst, mit einer Bestätigung per E-Mail.
+
+Nach dem Senden zeigt die Karte die Anfrage als offen, mit **Zurückziehen**; eine abgelehnte zeigt die Notiz des Admins, und du kannst erneut fragen. Standardmäßig kannst du bis zu 5 Anfragen am Tag senden, eine Begründung hat höchstens 500 Zeichen, und nach einer Ablehnung wartest du 7 Tage, bevor du dasselbe noch einmal anfragst. Von jeder Art kann nur eine Anfrage gleichzeitig offen sein.
+
+**Admins entscheiden im Tab Nutzer.** Wer Personen in Teams setzen darf, entscheidet Anfragen nach mehr Rechten; wer Personen entfernen darf, entscheidet Löschungen — standardmäßig Owner und Admins. Sie bekommen eine gebündelte Benachrichtigung für alles, was sich angesammelt hat (*3 Anfragen nach mehr Rechten warten*), und das Feld **Anfragen** über der Liste zeigt die Anfragen, die sie entscheiden dürfen, die ältesten zuerst. Niemand entscheidet über die eigene Anfrage.
+
+- **Mehr Rechte annehmen**, indem du die Person in ein Team setzt — Rechte kommen aus Teams, es gibt also keine Rolle anzuheben. Das Team, um das das Mitglied gebeten hat, ist vorausgewählt, wo der Admin es wählen darf.
+- **Eine Löschung annehmen** nach einer Warnung: Das Konto wird abgeschaltet und nach 14 Tagen Karenzzeit gelöscht, in allen Workspaces. Steht der Löschung etwas im Weg, wird das gesagt, ohne die Details des Mitglieds.
+- **Ablehnen** mit einer Notiz — bei mehr Rechten optional, bei einer Löschung Pflicht, damit die Person erfährt, warum.
+
+Das Mitglied wird über die Entscheidung benachrichtigt. Eine Löschanfrage muss innerhalb von 30 Tagen beantwortet werden: Die Entscheidenden bekommen 7 Tage vor Ablauf eine Erinnerung und noch eine Nachricht, wenn die Frist verstrichen ist. Ohne Entscheidung wird nichts gelöscht. Genie AI kann Anfragen ebenfalls stellen, auflisten und entscheiden, jeweils über eine [Bestätigungskarte](/de/workspaces/overview#bestätigungskarten).
+
 ## Regeln für den ganzen Workspace
 
-**Regeln** auf der Personen-Seite hat zwei Schalter für den ganzen Workspace. Nur der Eigentümer des Workspace kann sie ändern; jeder fragt zuerst und zeigt, wer betroffen ist.
+**Regeln** im Menü **⋯** des Tabs Nutzer hat zwei Schalter für den ganzen Workspace. Nur der Eigentümer des Workspace kann sie ändern; jeder fragt zuerst und zeigt, wer betroffen ist.
 
 - **Das Verzeichnis entscheidet über Personen und Teams.** Solange die Regel eingeschaltet ist, wird hier niemand eingeladen oder entfernt, kein Team angelegt und nicht geändert, wer in einem Team ist — das alles macht dein Firmenverzeichnis. Was ein Team darf, seine Daten und sein Starterpaket bleiben änderbar. Das Einschalten entfernt die Mitglieder, die hier hinzugefügt wurden und nicht in deinem Verzeichnis sind; die Bestätigung nennt sie vorher. Eigentümer und Admins bleiben, und hier angelegte Teams bleiben, gesperrt. Die Projekte der entfernten Personen gehen an den Eigentümer des Workspace, und ein späteres Ausschalten der Regel bringt niemanden zurück. Selbst verlassen kannst du einen Workspace weiterhin. Die Regel braucht ein verbundenes Verzeichnis.
 - **Nur mit Teams teilen.** Solange die Regel eingeschaltet ist, nennen Teilen-Listen Teams und alle, nie eine einzelne Person — in jedem Teilen-Dialog, auf der Seite „Teilen“ einer App und für Genie AI. Zeilen, die bereits eine Person nennen, bleiben, bis jemand sie entfernt.
