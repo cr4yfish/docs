@@ -75,9 +75,9 @@ A rule also names **what it checks**: [Genie Agents](/workspaces/workflow-apps),
 
 **Nothing skips the checks.** Private apps, agents and tools are checked like any other. **Hide private builds** only keeps them out of Governance's lists and counts.
 
-**Runs have limits.** A workspace-wide run checks the most recently changed builds first, up to a set number of each kind, and says when it reached that number. It also stops at its spending budget or time limit and says so; nothing it didn't judge is recorded as a result, and running it again checks the rest.
+**Runs have limits.** A workspace-wide run checks the most recently changed builds first, up to a set number of each kind, and says when it reached that number. It also stops at its spending budget or time limit and says so; nothing it didn't judge is recorded as a result, and **Continue** on the run's notice checks the next agents and tools from where it stopped, each continuation a run of its own; Genie AI and [MCP](/workspaces/mcp-api) clients can continue it too. A run stopped among the apps is run again from the top.
 
-A rule's own page shows analytics — how many times it's run, how often it's failed — and its newest results for apps, agents and tools, failures first. The rules list shows what each rule checks, and a rule's failing count covers every kind. Narrow a rule to fewer kinds and the results for the kinds it no longer checks stop counting everywhere.
+A rule's own page shows analytics — how many times it's run, how often it's failed — and its newest results for apps, agents and tools, failures first; agents and tools come a page at a time, with **Show more** for the next. The rules list shows what each rule checks, and a rule's failing count covers every kind. Narrow a rule to fewer kinds and the results for the kinds it no longer checks stop counting everywhere.
 
 ## Budgets
 

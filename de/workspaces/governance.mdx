@@ -75,9 +75,9 @@ Eine Regel legt außerdem fest, **was sie prüft**: [Genie Agents](/de/workspace
 
 **Nichts überspringt die Prüfungen.** Private Apps, Agents und Tools werden wie alle anderen geprüft. **Private Builds ausblenden** hält sie nur aus den Listen und Zählungen der Governance heraus.
 
-**Läufe haben Grenzen.** Ein workspaceweiter Lauf prüft die zuletzt geänderten Builds zuerst, bis zu einer festen Anzahl je Art, und sagt, wenn er diese Anzahl erreicht hat. Er stoppt außerdem an seinem Ausgabenbudget oder Zeitlimit und sagt es; nichts, was er nicht beurteilt hat, wird als Ergebnis erfasst, und ein erneuter Lauf prüft den Rest.
+**Läufe haben Grenzen.** Ein workspaceweiter Lauf prüft die zuletzt geänderten Builds zuerst, bis zu einer festen Anzahl je Art, und sagt, wenn er diese Anzahl erreicht hat. Er stoppt außerdem an seinem Ausgabenbudget oder Zeitlimit und sagt es; nichts, was er nicht beurteilt hat, wird als Ergebnis erfasst, und **Fortsetzen** im Hinweis des Laufs prüft die nächsten Agents und Tools ab der Stelle, an der er angehalten hat — jede Fortsetzung ist ein eigener Lauf; Genie AI und [MCP](/de/workspaces/mcp-api)-Clients können ihn ebenfalls fortsetzen. Ein Lauf, der bei den Apps angehalten hat, läuft noch einmal von vorn.
 
-Die eigene Seite einer Regel zeigt Analysen — wie oft sie gelaufen ist, wie oft sie fehlgeschlagen ist — und ihre neuesten Ergebnisse für Apps, Agents und Tools, Fehlschläge zuerst. Die Regelliste zeigt, was jede Regel prüft, und die Zahl der Fehlschläge einer Regel umfasst jede Art. Schränkst du eine Regel auf weniger Arten ein, zählen die Ergebnisse der Arten, die sie nicht mehr prüft, nirgends mehr.
+Die eigene Seite einer Regel zeigt Analysen — wie oft sie gelaufen ist, wie oft sie fehlgeschlagen ist — und ihre neuesten Ergebnisse für Apps, Agents und Tools, Fehlschläge zuerst; Agents und Tools kommen seitenweise, mit **Mehr anzeigen** für die nächsten. Die Regelliste zeigt, was jede Regel prüft, und die Zahl der Fehlschläge einer Regel umfasst jede Art. Schränkst du eine Regel auf weniger Arten ein, zählen die Ergebnisse der Arten, die sie nicht mehr prüft, nirgends mehr.
 
 ## Budgets
 

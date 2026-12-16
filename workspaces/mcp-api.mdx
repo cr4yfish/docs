@@ -127,7 +127,7 @@ Browse projects, create new ones from prompts, and manage the full project lifec
 | `list_project_viewers` | Who else has a project open right now — the same presence snapshot as the viewers badge on the project page. Never lists the caller themselves; an empty list means they're the only one there |
 | `get_project_deployment_status` | Full phase-by-phase build breakdown |
 | `get_project_deployment_plan` | Files the AI planned to create or modify |
-| `get_project_messages` | Build history and chat turns |
+| `get_project_messages` | Build history and chat turns; `offset` (a previous answer's `nextOffset`) reads further back than the newest 40 |
 | `show_preview` | Deployment URL and per-page screenshots |
 | `get_project_screenshots` | Fetch actual screenshot images of a project — not just a URL — attached directly to the tool result: the deployed app's default view, and, when available, exactly what the connected user had open in their own live preview |
 | `search_project_console_logs` | Search a deployed project's live runtime telemetry — console output, errors, unhandled crashes, clicks, and page views — filtered by keyword, severity, or event type, over a configurable time window |
@@ -225,8 +225,8 @@ Material a team wants every build to respect — brand guidelines, tone of voice
 
 | Tool | What it does |
 |---|---|
-| `list_workspace_documents` | List knowledge documents, paginated and filterable by title/description/filename. Narrows by `source` (uploaded, or from a drive or mailbox), `type`, `changed` (7d, 30d or 365d), `source_type` (`original`, `secondary`, `ai_compiled`, `third_party`) and, with `folder`, `include_subfolders`. A [secondary source](/workspaces/overview#knowledge-base) carries its kind as `sourceType` |
-| `search_workspace_documents` | Search inside documents' text (hybrid semantic + keyword) and get back matching passages. A secondary source's hit is marked with its kind and the documents it was built from; `source_type` narrows the search, e.g. to `original` |
+| `list_workspace_documents` | List knowledge documents, paginated and filterable by title/description/filename. Narrows by `source` (uploaded, or from a drive or mailbox), `type`, `changed` (7d, 30d or 365d), `source_type` (`original`, `secondary`, `ai_compiled`, `third_party`) and, with `folder`, `include_subfolders`. A [secondary source](/workspaces/overview#knowledge-base) carries its kind as `sourceType`. Each row names its `author` at the source and its `owner`; `author` and `owner` (`me`, or a member's name or address) filter by them, and `facet_window` walks a Source or Type filter on to older documents |
+| `search_workspace_documents` | Search inside documents' text (hybrid semantic + keyword) and get back matching passages. A secondary source's hit is marked with its kind and the documents it was built from; `source_type` narrows the search, e.g. to `original`; `author` or `owner` narrows it to who a document comes from or whose it is; an answer's `nextOffset`, passed back as `offset`, returns the next 15 passages |
 | `read_workspace_document` | Read one document's full text in bounded, pageable slices; a truncated page returns `nextOffset`, where the next page starts. Also returns the file's stable Library `link`. Given the id of a linked source's document from a search hit, it reads that document by page instead (`from_page`, with `nextPage` where the next read starts) |
 | `add_workspace_documents` | File one or more documents (up to 10 per call) for the workspace |
 | `update_workspace_document` | Retitle, re-describe, move a document between folders via `folder`, or rewrite its full text in place via `text` (re-indexed immediately; refused on a document mirrored in from a connected cloud drive — edit it at the source instead). `source_type` (with optional `source_document_ids`) marks it original or secondary. A move stays inside the document's access area: into a folder of another area, or out of a restricted one to `unfiled`, is refused with nothing changed — a person makes that move in the Library |
@@ -289,7 +289,8 @@ See the [record syncs](/workspaces/overview#sync-records-from-a-business-app) th
 | Tool | What it does |
 |---|---|
 | `list_record_syncs` | The workspace's record syncs with their status and schedule |
-| `get_record_sync` | One sync: its kinds of records, how far each got, and any problem |
+| `get_record_sync` | One sync: its kinds of records, how far each got, and any problem — records not taken over per cause, where a run stopped, and the last *Try all again* |
+| `list_record_sync_failures` | Which records the knowledge model didn't take, 20 a page: kind, record, cause and the model's own sentence (the sentences only for people who may manage API keys) |
 
 ### Linked sources (read-only)
 
@@ -319,7 +320,7 @@ Read what the [knowledge model](/workspaces/overview#knowledge-model) knows, as 
 |---|---|
 | `list_workspace_ontology` | The schema: classes with their properties and entity counts, relationship types and layers. Pass `status: true` to also get how far reading has got, which documents failed, how many proposals wait for review and, for owners and admins, Auto's upkeep — it counts as one more report against your rate limit |
 | `search_workspace_ontology` | Search classes, stages, relationship types, layers and entities by name, plus the entities cited in the passages closest in meaning to your query |
-| `search_workspace_entities` | Find entities by name, alias, code or searchable value, optionally within one class |
+| `search_workspace_entities` | Find entities by name, alias, code or searchable value, optionally within one class; pass an answer's `nextOffset` back as `offset` for the next page |
 | `list_workspace_entities` | One class's entities as rows with their values, paged, optionally as of a date |
 | `read_workspace_entity` | One entity in full: values with their sources, names, links, conditions and history |
 | `read_my_person_entity` | Your own Person entity, once you've linked it in the app. Card suggestions need your signed-in app session, so over MCP an unlinked answer comes with none — do the linking in the app |
@@ -339,7 +340,7 @@ Create, read, search, and edit real `.xlsx` files — the same tools available t
 | `create_workspace_workbook` | Create a new workbook — sheets, data, and formulas in one call, calculated immediately |
 | `import_workspace_workbook` | File an `.xlsx` the workspace already holds — a Genie Agent's Code step output or a trigger's attachment, by its `handle` — as a workbook, byte for byte. With `source_document_id`, an exact copy of a workbook already in the Library, filed beside its source and never out of its access area. MCP has no file upload of its own |
 | `read_workspace_workbook` | An overview of every sheet, or one window of a sheet as a grid, paged for a large one |
-| `find_in_workspace_workbook` | Find cells whose value or formula matches, with the matching rows |
+| `find_in_workspace_workbook` | Find cells whose value or formula matches, with the matching rows, 100 matches a page (`offset` reads on); `formula_errors: true` lists every formula cell showing an error |
 | `edit_workspace_workbook` | Apply a batch of edits — set cells, insert/delete rows or columns, sort, merge, format, tables, cell notes and more — saved together or not at all |
 | `evaluate_workspace_workbook_formula` | Calculate one or more formulas against the workbook's current values, without saving |
 | `export_workspace_workbook_pdf` | The workbook as a PDF, printed the way Excel prints it: a download link and the page count |
@@ -602,7 +603,8 @@ Project reviews, shared-asset oversight, and natural-language compliance rules. 
 | `create_compliance_rule` | Create a rule (name, severity, a natural-language failure condition, and which builds it checks — `subject_kinds`: `agent`, `tool`, `app`), optionally from a template, with an option to check existing projects immediately. Owner/admin only |
 | `update_compliance_rule` | Change a rule's name, description, severity, failure condition, what it checks (`subject_kinds`), and/or enabled state. Owner/admin only |
 | `delete_compliance_rule` | Permanently delete a rule and its check history. Requires `confirm_delete: true`. Owner/admin only |
-| `run_compliance_checks` | Run enabled rules now: on one project (`project_slug`) or one Genie Agent or Tool (`build_kind` + `build_id`) with view access, or across the workspace with manage access. A workspace-wide run is bounded and says when it stopped at its limit. Each check costs a model call per build |
+| `run_compliance_checks` | Run enabled rules now: on one project (`project_slug`) or one Genie Agent or Tool (`build_kind` + `build_id`) with view access, or across the workspace with manage access. A workspace-wide run is bounded and says when it stopped at its limit; `continue_from` checks the next agents and tools from where it stopped. Each check costs a model call per build |
+| `list_compliance_rule_results` | One rule's newest result per Genie Agent and Genie Tool, failures first: name, passed, the checker's reasoning and the versions checked. A page at a time — pass `nextCursor` back as `cursor`. Needs permission to view Governance. Read only |
 
 ### Workspace Guardrails
 

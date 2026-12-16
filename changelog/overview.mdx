@@ -4,6 +4,53 @@ description: "Weekly product updates for Genie — new features, improvements, a
 mode: "center"
 ---
 
+<Update label="December 16, 2026" description="Weekly release">
+
+Covers what shipped December 15. Genie Tools and Agents read warehouses live with stored SQL, you choose how far back your mailbox syncs, records of a linked source can be edited from a tool, sub-chats show their work live, and syncs carry on by themselves when a source only stumbles. The Ontology is now called **Knowledge** in the app.
+
+## New features
+
+- **Warehouse SQL steps.** A Genie Tool or Agent can read a SQL Server warehouse live through one stored, read-only statement over your knowledge model's tables — KPIs, comparisons and charts sit on its rows, and each person reads with their own rights. Values are passed as typed parameters, never pasted into the SQL. See [Live figures from a warehouse](/workspaces/genie-tools#live-figures-from-a-warehouse).
+- **Choose how far back your mailbox syncs.** 90 days, 1, 5, 10 or 15 years, or all of it — with what comes in, a reference amount in euros and a tick to agree before a longer period starts. **Further back** loads older mail later, beside new mail. See [Sync your own mailbox](/workspaces/integrations#sync-your-own-mailbox).
+- **Edit a linked source's records from a tool.** A Genie Tool's grid or record card over Captiva One edits cells, adds and deletes rows through the source's own actions and reads the row back. See [Genie Tools](/workspaces/genie-tools#building-one).
+- **Sub-chats, live.** A working sub-chat shows its newest steps, its running time and what it built, fleet agents say what they are doing right now, and teammates in a shared chat can read along. See [Sub-chats](/workspaces/overview#genie-ai-splits-big-questions-into-sub-chats).
+- **Genie watches what it started.** A card follows an agent run Genie AI started until it reports back, and Genie can wait for a large reading of documents to finish and then carry on. See [Typing bubble and step list](/workspaces/overview#typing-bubble-and-step-list).
+- **Who a document comes from.** Synced documents show their sender, creator or owner at the source, and whether that person is a workspace member; a member's documents carry an **Owner** row and an *Owned by me* filter. See [Knowledge base](/workspaces/overview#knowledge-base).
+- **Follow SharePoint permissions.** Owners and admins can share a whole SharePoint library so each file is seen by the people who can open it in SharePoint, mapped onto your teams. See [Cloud drives](/workspaces/overview#cloud-drives).
+- **Records not taken over.** A record sync says how many records the knowledge model refused, why and where a run stopped, with **Try all again**. See [Sync records from a business app](/workspaces/overview#sync-records-from-a-business-app).
+- **Sources under each answer.** Steps that read live or synced records carry the source's badge, and a **Sources** line under the answer lists them. See [Typing bubble and step list](/workspaces/overview#typing-bubble-and-step-list).
+- **Take over an orphaned tool or agent.** When its owner has left, an owner, admin or member with Full access can take it over and change its sharing. See [Take over a tool or agent](/workspaces/members#take-over-a-tool-or-agent-whose-owner-left).
+
+## Updates
+
+- **Ontology is now Knowledge.** The settings page, the overview card, the reading page (*Knowledge operations*) and the Data area's tab are called **Knowledge**; *Settings → Knowledge → Partner systems* is the new path. See [Knowledge model](/workspaces/overview#knowledge-model).
+- **No document limit.** A workspace holds any number of documents (it was 50,000), files can be up to 200 MB (was 100 MB), and document counts stay exact at a million documents. See [Knowledge base](/workspaces/overview#knowledge-base).
+- **A clearer sync page.** A **Now** card says what is happening and the run's own progress, three tiles open their details in a sheet, and a set-up source opens on **Overview** and **Adjust**. Sync settings come in three tabs: Content, Access and Schedule. See [Cloud drives](/workspaces/overview#cloud-drives).
+- **Every new sync is only yours.** A new sync of any source — network drives included — is visible only to you until you share it. See [Cloud drives](/workspaces/overview#cloud-drives).
+- **Syncs carry on by themselves.** Throttling and passing errors at Google or Microsoft no longer stop a sync: it waits and resumes, and a signed-out sync starts again once you sign in. See [Cloud drives](/workspaces/overview#cloud-drives).
+- **Try all again means all.** **Try failed files again** retries every failed file, even while a run goes, and shows how far it got. See [Cloud drives](/workspaces/overview#cloud-drives).
+- **One Google connector.** Gmail and Google Drive share one Google Workspace connector and one sign-in. See [Shared vs. personal connections](/workspaces/integrations#shared-vs-personal-connections).
+- **Access in the workspace.** On a per-member connector, admins decide who may connect their own account on an **Access in the workspace** tab (formerly *Manage sharing*). See [Shared vs. personal connections](/workspaces/integrations#shared-vs-personal-connections).
+- **Two ways to add knowledge.** The upload page starts with **Upload once** and **Stay in sync** side by side. See [Knowledge base](/workspaces/overview#knowledge-base).
+- **SharePoint libraries grouped by site** in your list of syncs. See [Cloud drives](/workspaces/overview#cloud-drives).
+- **Documents still open.** Reading that waits on credits, a PII rule or the EU route says *N documents are still open* with **Read open ones now**, and large re-reads and resets carry on in the background. See [Cloud drives](/workspaces/overview#cloud-drives).
+- **Confirmation cards say what they do.** A card's button names the change — *Add 11 fields to the class Invoice* — and Genie AI writes its reply before showing one. See [Confirmation cards](/workspaces/overview#confirmation-cards).
+- **Large sheets page.** Workbooks show *Rows 201–400 of 5,000* with a pager instead of stopping at 200 rows, and workbook reviews can be continued. See [Excel workbooks](/workspaces/overview#excel-workbooks).
+- **Auto hears about finished reading.** A batch of documents finishing its reading brings Auto's next check forward. See [Auto](/workspaces/auto).
+- **Compliance runs continue.** **Continue** checks the next agents and tools, and a rule's page shows more with **Show more**. See [Compliance rules](/workspaces/governance#compliance-rules).
+- **Show older failures** on an API key's page. See [Where to manage keys](/workspaces/api-keys#where-to-manage-keys).
+- **Read on past the first page.** Document and entity search, a project's chat history, workbook search, Power BI lists and DAX results, an agent's run list and more now hand back where to continue instead of stopping. New MCP tools: `list_record_sync_failures` and `list_compliance_rule_results`. See [MCP](/workspaces/mcp-api).
+
+## Fixes
+
+- **A caught-up Outlook mailbox** ends its run as done instead of *unfinished*.
+- **Message actions** sit on the chat bubble's top corner at every width, so an open canvas no longer hides them.
+- **A refused card stays hidden.** A card Genie AI called with the wrong input no longer shows its retry note in a red box.
+- **Imported files are linked, not read row by row.** Files brought in by code steps, table steps or Genie AI link their rows to known names without a model reading each one.
+- **Counting a long mailbox history** no longer fails when Gmail sends back an empty answer — it is asked again — and a passing Gmail error no longer throws away a whole page of mail.
+
+</Update>
+
 <Update label="December 15, 2026" description="Weekly release">
 
 Covers what shipped December 9 to 14. SQL Server warehouses and Power BI join the linked sources, the Sources page is rebuilt around what needs doing, you can reply to a message and have Genie AI draw pictures, members can ask their admins for rights and sources, and paid workspaces are billed monthly in US dollars.

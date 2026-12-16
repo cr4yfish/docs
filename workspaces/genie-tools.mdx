@@ -38,6 +38,8 @@ Genie AI shows the tool working right in the chat as it builds it — a live tab
 
 **See where a synced row comes from.** A row that came from somewhere else — a linked source or warehouse, a record sync from a connected app — carries a small badge with the source's logo and a dot for its sync state (amber when the row may be out of date). A table filled live by a connected app or an API call has one badge beside the table instead. Press it for *Synced from Pipedrive*: when the row was last read, the record's version, the source's sync status and — for whoever may manage it — **Sync now**. **Read now** reads the record from its source on the spot and says which fields changed; while the dialog is open, a linked row is read again every few seconds and a changed row lights up in the grid. A record sync's fresh value arrives within minutes, and an app that can't read a single record offers **Sync now** instead. Live reads are limited per record, per person and per workspace each minute. Genie AI can check a row's source and read it again the same way. Kanban, calendar and record blocks don't show badges yet.
 
+**Edit a linked source's records in place.** A grid over a [linked source](/workspaces/integrations#linked-sources)'s class — Captiva One's properties, say — doesn't only read live, it edits too, through the source's own published actions. A cell the source lets you change has a pencil (on hover or focus, always on a touch screen), and a row's **⋯** has **Edit**: a form opens under the row with the fields one action writes. The row shows your values at once while it saves; if the source refuses — the record changed there since it was read, say — it goes back to what the source holds, says why and offers **Try again**. **Add row** and **Delete** run the class's own create and delete actions, and a column nobody can write here carries a lock that says why. A record card over a linked record offers **Edit in Captiva One** the same way. Nothing is kept in Genie: every edit goes to the source and the row is read back from it. Genie AI can make the same edits through a confirmation card.
+
 **See what Genie AI is changing.** While an edit streams in, each block Genie AI is changing is outlined on the live tool with a small *Genie AI* flag at its corner, the way a co-editor's cursor shows in a shared sheet — several blocks at once if the edit touches several. An edit to the page as a whole marks the page instead. The outline takes no room, so nothing moves.
 
 <Tip>
@@ -177,6 +179,17 @@ Every block draws its data its own way, and its settings cover most wishes. When
 3. **A Custom code block** — for a screen no block draws.
 
 **Custom code can save.** A Custom code block or a view can run the actions its block names — *mark this deal won* — through the same path as a form's submit, under your own access. It runs only when you press something in it, never on its own, on a timer or in a loop. On a page that reads your workspace's knowledge, a press first opens a dialog the page draws, naming the action, and runs only when you press **Run**. After a save the block gets the new rows in place, without reloading, so it keeps its scroll position and anything half-typed.
+
+## Live figures from a warehouse
+
+A tool can read a connected [SQL Server warehouse](/workspaces/integrations#sql-server-warehouses) live through a **warehouse SQL step**: one stored, read-only SQL statement over the tables and views your knowledge model already exposes — *rent arrears per tenant in aging buckets for one property*, for example. KPIs, comparisons, summaries, charts and exports can sit on the step's rows; when the statement returned more rows than the step keeps, they say *Over the first N rows only* instead of showing a total that looks complete.
+
+- **Values are passed, never pasted.** A tool input such as the property goes into the statement as a typed value, so nobody using the tool can change what the statement does.
+- **Only model tables.** The statement may read only tables and views that are part of the workspace's knowledge model; anything else is refused when the tool is saved, naming the table.
+- **Who may write one.** Adding or changing a warehouse SQL step needs the permission to run free SQL on warehouses — owners and admins by default. Others can still edit the rest of the tool.
+- **Each person reads with their own rights.** The step runs as whoever opens the tool, and only if they may read every table it names. A refusal says so — never an empty result that looks like *no rows*.
+
+Ask Genie AI for it in plain words; it tests the statement on the warehouse first and checks the tool before saving it. [Genie Agents](/workspaces/workflow-apps) can use the same step.
 
 ## Where the data lives
 
