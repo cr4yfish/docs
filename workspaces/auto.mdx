@@ -25,7 +25,7 @@ The page keeps Auto's results and its settings apart:
 
 - **On top**, Auto's face beside a headline that says the same in words — what it is doing right now, *Auto has 2 things for you*, *Auto is on — nothing waits for you* or *Auto is off* — with the next check and the last ones. Owners and admins find the **Quick check** and **Deep run** buttons here, with what a deep run costs, and **Turn on Auto** while it is off.
 - **Work** (open by default; its tab shows how much waits for you): what waits for you first, then for managers what waits for others, then earlier runs and decided work, newest first.
-- **Settings**: whether Auto is on and your own notification switch, [goals](#give-auto-a-goal), [what Auto may do](#decide-what-auto-may-do-alone) in short, Auto's chats with Genie AI, and — for whoever manages the knowledge model — **Ontology upkeep**: how often Auto tidies the knowledge model and what its last run did, plus the knowledge model's **AI review** — what it decided today and what waits on a person — with its pause and daily budget. These upkeep controls used to sit on the Ontology settings, which now point here. Auto's twice-daily tidying no longer merges duplicates: the AI review decides those, whether Auto is on or not.
+- **Settings**: whether Auto is on and your own notification switch, [goals](#give-auto-a-goal), [what Auto may do](#decide-what-auto-may-do-alone) in short, Auto's chats with Genie AI, and — for whoever manages the knowledge model — **Knowledge upkeep**: how often Auto tidies the knowledge model and what its last run did, plus the knowledge model's **AI review** — what it decided today and what waits on a person — with its pause and daily budget. These upkeep controls used to sit on the Knowledge settings (formerly *Ontology*), which now point here. Auto's twice-daily tidying no longer merges duplicates: the AI review decides those, whether Auto is on or not.
 
 The open tab is part of the page's address, so a link can open **Settings** directly.
 
@@ -38,7 +38,7 @@ Auto works in two steps:
 
 Owners and admins can also start either by hand with **Quick check** and **Deep run**, up to ten times a day.
 
-- **A failed agent run brings the next check forward.** When a [Genie Agent](/workspaces/workflow-apps) run fails for a new reason, Auto doesn't wait for its next scheduled check: a quick check follows within about 15 minutes. That happens at most once between two scheduled checks, and an agent Auto already knows is failing doesn't wake it again. New documents are still read at the next scheduled check.
+- **A failed agent run brings the next check forward.** When a [Genie Agent](/workspaces/workflow-apps) run fails for a new reason, Auto doesn't wait for its next scheduled check: a quick check follows within about 15 minutes. The same happens when a batch of documents has **finished reading** into the knowledge model — the check then lists *Reading finished: N documents read*. Either way it happens at most once between two scheduled checks, and an agent Auto already knows is failing doesn't wake it again. New documents alone still wait for their reading to finish.
 - **Deep runs remember.** Each deep run is told what its last runs concluded and what became of the work they left — approved, applied, dismissed or failed — so it can follow up on what it said was still open and doesn't propose again what someone just turned down.
 
 ## Work for the right person

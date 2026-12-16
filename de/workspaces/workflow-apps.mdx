@@ -13,7 +13,7 @@ Die meisten Projekte, die du in Genie baust, haben eine Oberfläche — Seiten, 
 
 Ein Genie Agent ist eine kurze Abfolge von **Schritten**. Jeder Schritt erledigt eine Sache, und ein späterer Schritt kann das Ergebnis eines früheren nutzen — zum Beispiel kann der KI-Schritt die E-Mail-Adresse verwenden, die der Datenbank-Schritt gerade nachgeschlagen hat. Das musst du nicht selbst verdrahten: Genie ermittelt die Reihenfolge automatisch aus dem, was du eingibst.
 
-Aktuell stehen siebzehn Arten von Schritten zur Verfügung:
+Aktuell stehen neunzehn Arten von Schritten zur Verfügung:
 
 | Schritt | Was er tut |
 |---|---|
@@ -34,6 +34,7 @@ Aktuell stehen siebzehn Arten von Schritten zur Verfügung:
 | **Ontology** | Durchsucht, liest oder ändert das [Wissensmodell](/de/workspaces/overview#wissensmodell) deines Workspace — Entitäten, Beziehungen und Klassen |
 | **Schleife** | Wiederholt eine Reihe von Schritten über eine Liste, eine feste Anzahl von Malen oder solange eine Bedingung gilt. Siehe [Schleifen](#schleifen) |
 | **Variable** | Hält einen benannten Wert — eine laufende Summe, einen Zähler — über die Durchläufe einer Schleife hinweg. Siehe [Schleifen](#schleifen) |
+| **Warehouse-SQL** | Führt eine gespeicherte, nur lesende SQL-Anweisung auf einem verbundenen [SQL-Server-Warehouse](/de/workspaces/integrations#sql-server-warehouses) aus, über die Tabellen, die dein Wissensmodell freigibt, und liefert ihre Zeilen zurück (bis zu 200). Werte aus früheren Schritten werden als typisierte Werte übergeben, nie in die Anweisung eingefügt. Er liest mit den Rechten der Person, der der Lauf gehört; einen hinzuzufügen oder zu ändern erfordert die Berechtigung, freies SQL auszuführen — standardmäßig Owner und Admins. Siehe [Live-Zahlen aus einem Warehouse](/de/workspaces/genie-tools#live-zahlen-aus-einem-warehouse) |
 | **Großes Ergebnis lesen** | Liest eine Seite — Zeilen oder Text — eines früheren Ergebnisses, das zu groß war, um mit dem Lauf mitzureisen. Siehe [Große Ergebnisse](#große-ergebnisse) |
 
 <Note>

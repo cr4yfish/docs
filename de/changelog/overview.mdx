@@ -4,6 +4,53 @@ description: "Wöchentliche Produkt-Updates für Genie — neue Funktionen, Verb
 mode: "center"
 ---
 
+<Update label="16. Dezember 2026" description="Wöchentliches Release">
+
+Umfasst, was am 15. Dezember erschienen ist. Genie Tools und Agents lesen Warehouses live mit gespeichertem SQL, du wählst, wie weit zurück dein Postfach synchronisiert wird, Datensätze einer verknüpften Quelle lassen sich aus einem Tool bearbeiten, Unter-Chats zeigen ihre Arbeit live, und Synchronisierungen machen von selbst weiter, wenn eine Quelle nur stolpert. Die Ontologie heißt in der App jetzt **Wissen**.
+
+## Neue Funktionen
+
+- **Warehouse-SQL-Schritte.** Ein Genie Tool oder Agent kann ein SQL-Server-Warehouse live über eine gespeicherte, nur lesende Anweisung über die Tabellen deines Wissensmodells lesen — KPIs, Vergleiche und Diagramme setzen auf ihren Zeilen auf, und jede Person liest mit ihren eigenen Rechten. Werte werden als typisierte Parameter übergeben, nie ins SQL eingefügt. Siehe [Live-Zahlen aus einem Warehouse](/de/workspaces/genie-tools#live-zahlen-aus-einem-warehouse).
+- **Wähle, wie weit zurück dein Postfach synchronisiert wird.** 90 Tage, 1, 5, 10 oder 15 Jahre oder alles — mit dem, was hereinkommt, einem Richtwert in Euro und einem Haken zur Zustimmung, bevor ein längerer Zeitraum startet. **Weiter zurück** lädt ältere Post später nach, neben neuer Post. Siehe [Das eigene Postfach synchronisieren](/de/workspaces/integrations#das-eigene-postfach-synchronisieren).
+- **Datensätze einer verknüpften Quelle aus einem Tool bearbeiten.** Das Raster oder die Datensatzkarte eines Genie Tools über Captiva One bearbeitet Zellen, fügt Zeilen hinzu und löscht sie über die eigenen Aktionen der Quelle und liest die Zeile zurück. Siehe [Genie Tools](/de/workspaces/genie-tools#ein-tool-bauen).
+- **Unter-Chats, live.** Ein arbeitender Unter-Chat zeigt seine neuesten Schritte, seine Laufzeit und was er gebaut hat, Flotten-Agents sagen, was sie gerade tun, und Teammitglieder in einem geteilten Chat können mitlesen. Siehe [Unter-Chats](/de/workspaces/overview#genie-ai-teilt-große-fragen-in-unter-chats-auf).
+- **Genie behält im Blick, was es gestartet hat.** Eine Karte verfolgt einen Agentenlauf, den Genie AI gestartet hat, bis er sich zurückmeldet, und Genie kann warten, bis ein großes Einlesen von Dokumenten fertig ist, und dann weitermachen. Siehe [Tipp-Blase und Schrittliste](/de/workspaces/overview#tipp-blase-und-schrittliste).
+- **Von wem ein Dokument stammt.** Synchronisierte Dokumente zeigen ihren Absender, Ersteller oder Eigentümer an der Quelle und ob diese Person Mitglied des Workspaces ist; die Dokumente eines Mitglieds tragen eine Zeile **Eigentümer** und einen Filter *Meine Dokumente*. Siehe [Wissensdatenbank](/de/workspaces/overview#wissensdatenbank).
+- **SharePoint-Berechtigungen folgen.** Owner und Admins können eine ganze SharePoint-Bibliothek so teilen, dass jede Datei die Personen sehen, die sie in SharePoint öffnen können, abgebildet auf deine Teams. Siehe [Cloud-Speicher](/de/workspaces/overview#cloud-speicher).
+- **Nicht übernommene Datensätze.** Eine Datensatz-Synchronisierung sagt, wie viele Datensätze das Wissensmodell abgelehnt hat, warum und wo ein Lauf angehalten hat, mit **Alle erneut versuchen**. Siehe [Einträge aus einer Business-App synchronisieren](/de/workspaces/overview#einträge-aus-einer-business-app-synchronisieren).
+- **Quellen unter jeder Antwort.** Schritte, die Live- oder synchronisierte Datensätze lesen, tragen das Abzeichen der Quelle, und eine Zeile **Quellen** unter der Antwort listet sie auf. Siehe [Tipp-Blase und Schrittliste](/de/workspaces/overview#tipp-blase-und-schrittliste).
+- **Ein verwaistes Tool oder einen Agenten übernehmen.** Hat sein Eigentümer den Workspace verlassen, kann ein Owner, Admin oder Mitglied mit Vollzugriff es übernehmen und seine Freigabe ändern. Siehe [Ein Tool oder einen Agenten übernehmen](/de/workspaces/members#ein-tool-oder-einen-agenten-übernehmen-dessen-eigentümer-gegangen-ist).
+
+## Updates
+
+- **Aus Ontologie wird Wissen.** Die Einstellungsseite, die Karte in der Übersicht, die Leseseite (*Wissens-Betrieb*) und der Tab im Bereich Daten heißen **Wissen**; *Einstellungen → Wissen → Partnersysteme* ist der neue Pfad. Siehe [Wissensmodell](/de/workspaces/overview#wissensmodell).
+- **Kein Dokumentenlimit.** Ein Workspace fasst beliebig viele Dokumente (bisher 50.000), Dateien dürfen bis zu 200 MB groß sein (bisher 100 MB), und Dokumentzahlen bleiben auch bei einer Million Dokumenten exakt. Siehe [Wissensdatenbank](/de/workspaces/overview#wissensdatenbank).
+- **Eine klarere Sync-Seite.** Eine Karte **Jetzt** sagt, was gerade passiert, und zeigt den Fortschritt des Laufs selbst, drei Kacheln öffnen ihre Details in einem Blatt, und eine eingerichtete Quelle öffnet mit **Übersicht** und **Anpassen**. Sync-Einstellungen kommen in drei Tabs: Inhalt, Zugriff und Zeitplan. Siehe [Cloud-Speicher](/de/workspaces/overview#cloud-speicher).
+- **Jede neue Synchronisierung gehört nur dir.** Eine neue Synchronisierung jeder Quelle — Netzlaufwerke eingeschlossen — ist nur für dich sichtbar, bis du sie teilst. Siehe [Cloud-Speicher](/de/workspaces/overview#cloud-speicher).
+- **Synchronisierungen machen von selbst weiter.** Drosselung und vorübergehende Fehler bei Google oder Microsoft stoppen eine Synchronisierung nicht mehr: Sie wartet und setzt fort, und eine abgemeldete Synchronisierung startet wieder, sobald du dich anmeldest. Siehe [Cloud-Speicher](/de/workspaces/overview#cloud-speicher).
+- **Alle erneut versuchen heißt alle.** **Fehlgeschlagene Dateien erneut versuchen** versucht jede fehlgeschlagene Datei erneut, auch während ein Lauf geht, und zeigt, wie weit es gekommen ist. Siehe [Cloud-Speicher](/de/workspaces/overview#cloud-speicher).
+- **Ein Google-Konnektor.** Gmail und Google Drive teilen sich einen Google-Workspace-Konnektor und eine Anmeldung. Siehe [Geteilte vs. persönliche Verbindungen](/de/workspaces/integrations#geteilte-vs-persönliche-verbindungen).
+- **Zugriff im Workspace.** Bei einem Konnektor pro Mitglied legen Admins auf einem Tab **Zugriff im Workspace** (früher *Freigabe verwalten*) fest, wer sein eigenes Konto verbinden darf. Siehe [Geteilte vs. persönliche Verbindungen](/de/workspaces/integrations#geteilte-vs-persönliche-verbindungen).
+- **Zwei Wege, Wissen hinzuzufügen.** Die Upload-Seite beginnt mit **Einmalig hochladen** und **Automatisch synchron** nebeneinander. Siehe [Wissensdatenbank](/de/workspaces/overview#wissensdatenbank).
+- **SharePoint-Bibliotheken nach Website gruppiert** in deiner Liste der Synchronisierungen. Siehe [Cloud-Speicher](/de/workspaces/overview#cloud-speicher).
+- **Noch offene Dokumente.** Ein Einlesen, das auf Credits, eine PII-Regel oder die EU-Route wartet, sagt *N Dokumente sind noch offen* mit **Offene jetzt lesen**, und große erneute Einlesevorgänge und Zurücksetzungen laufen im Hintergrund weiter. Siehe [Cloud-Speicher](/de/workspaces/overview#cloud-speicher).
+- **Bestätigungskarten sagen, was sie tun.** Der Button einer Karte nennt die Änderung — *11 Felder zur Klasse Rechnung hinzufügen* —, und Genie AI schreibt seine Antwort, bevor es eine zeigt. Siehe [Bestätigungskarten](/de/workspaces/overview#bestätigungskarten).
+- **Große Blätter blättern.** Arbeitsmappen zeigen *Zeilen 201–400 von 5.000* mit einem Blätterer, statt bei 200 Zeilen aufzuhören, und Prüfungen von Arbeitsmappen lassen sich fortsetzen. Siehe [Excel-Arbeitsmappen](/de/workspaces/overview#excel-arbeitsmappen).
+- **Auto erfährt von fertigem Einlesen.** Ist ein Stapel Dokumente fertig eingelesen, holt das Autos nächste Prüfung vor. Siehe [Auto](/de/workspaces/auto).
+- **Compliance-Läufe gehen weiter.** **Fortsetzen** prüft die nächsten Agents und Tools, und die Seite einer Regel zeigt mit **Mehr anzeigen** mehr. Siehe [Compliance-Regeln](/de/workspaces/governance#compliance-regeln).
+- **Ältere Fehler anzeigen** auf der Seite eines API-Schlüssels. Siehe [Wo Schlüssel verwaltet werden](/de/workspaces/api-keys#wo-schlüssel-verwaltet-werden).
+- **Über die erste Seite hinaus lesen.** Dokument- und Entitätssuche, der Chatverlauf eines Projekts, die Suche in Arbeitsmappen, Power-BI-Listen und DAX-Ergebnisse, die Laufliste eines Agenten und mehr geben jetzt zurück, wo es weitergeht, statt aufzuhören. Neue MCP-Tools: `list_record_sync_failures` und `list_compliance_rule_results`. Siehe [MCP](/de/workspaces/mcp-api).
+
+## Fixes
+
+- **Ein aufgeholtes Outlook-Postfach** beendet seinen Lauf als fertig statt als *Nicht fertig*.
+- **Nachrichtenaktionen** sitzen bei jeder Breite an der oberen Ecke der Chat-Blase, sodass eine offene Arbeitsfläche sie nicht mehr verdeckt.
+- **Eine abgelehnte Karte bleibt verborgen.** Eine Karte, die Genie AI mit der falschen Eingabe aufgerufen hat, zeigt ihren Hinweis zum erneuten Versuch nicht mehr in einem roten Kasten.
+- **Importierte Dateien werden verknüpft, nicht Zeile für Zeile gelesen.** Dateien, die Code-Schritte, Tabellen-Schritte oder Genie AI hereinbringen, verknüpfen ihre Zeilen mit bekannten Namen, ohne dass ein Modell jede einzelne liest.
+- **Das Zählen eines langen Postfachverlaufs** schlägt nicht mehr fehl, wenn Gmail eine leere Antwort zurückschickt — es wird erneut gefragt —, und ein vorübergehender Gmail-Fehler wirft nicht mehr eine ganze Seite Post weg.
+
+</Update>
+
 <Update label="15. Dezember 2026" description="Wöchentliches Release">
 
 Umfasst, was vom 9. bis 14. Dezember erschienen ist. SQL-Server-Warehouses und Power BI kommen zu den verknüpften Quellen, die Quellen-Seite ist neu um das gebaut, was zu tun ist, du kannst auf eine Nachricht antworten und Genie AI Bilder zeichnen lassen, Mitglieder können ihre Admins um Rechte und Quellen bitten, und Workspaces mit Tarif werden monatlich in US-Dollar abgerechnet.
